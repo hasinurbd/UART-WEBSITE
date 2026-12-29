@@ -1,5 +1,6 @@
 import { SmartLink } from '../lib/ui'
 import { DroneMark } from './Brand'
+import CardIcon from './CardIcon'
 import { ArrowRight } from './Icons'
 import Media from './Media'
 import ProjectCards from './ProjectCards'
@@ -52,7 +53,7 @@ function Card({ card, onNavigate }) {
         <span className="mt-2 text-[15px]"><ArrowRight /></span>
       </span>
       <span className={`relative mt-2.5 block max-w-[28ch] text-[14px] leading-[1.38] font-medium wrap-anywhere ${photo ? '' : 'text-muted'}`}>{card.text}</span>
-      {!photo && <DroneMark className="mt-auto h-16 w-16 origin-bottom-left text-accent transition-transform duration-500 ease-air group-hover:-rotate-6 group-hover:scale-110" weight={8} />}
+      {!photo && <CardIcon title={card.title} className="mt-auto h-14 w-14 origin-bottom-left text-accent transition-transform duration-500 ease-air group-hover:-rotate-6 group-hover:scale-110" />}
     </SmartLink>
   )
 }
