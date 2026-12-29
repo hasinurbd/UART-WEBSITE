@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { DroneMark } from './Brand'
+import { Emblem } from './Brand'
 
 /* Simplified outline of Bangladesh, [lon, lat] */
 const BANGLADESH = [[88.4, 26.6], [88.9, 26.3], [89.35, 26.05], [89.7, 26.15], [89.85, 25.9], [89.8, 25.3], [90.4, 25.15], [91.3, 25.18], [92, 25.18], [92.45, 24.95], [92.2, 24.5], [91.9, 24.25], [91.6, 24.15], [91.35, 24.05], [91.15, 23.6], [91.35, 23.15], [91.6, 22.95], [91.85, 23.4], [91.95, 23.7], [92.3, 23.65], [92.4, 23.2], [92.6, 22.2], [92.6, 21.4], [92.35, 20.8], [92.1, 21.15], [91.9, 21.7], [91.8, 22.25], [91.45, 22.75], [90.95, 22.5], [90.6, 22.1], [90.2, 21.85], [89.7, 21.8], [89.1, 21.7], [88.95, 22.2], [88.85, 22.9], [88.9, 23.2], [88.6, 23.6], [88.75, 24.1], [88.3, 24.4], [88.05, 24.65], [88.35, 24.9], [88.9, 25.2], [88.5, 25.5], [88.15, 25.8], [88.25, 26.15]]
@@ -88,7 +88,7 @@ export default function DotMap({ markers = [], className = '' }) {
       <canvas ref={ref} className="block w-full" style={{ aspectRatio: 1 / RATIO }} />
       {markers.map((m) => {
         const [x, y] = project(m)
-        return <span key={m.join()} className="absolute w-[13%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone p-[1.5%]" style={{ left: `${x * 100}%`, top: `${(y / RATIO) * 100}%` }}><DroneMark weight={9} /></span>
+        return <span key={m.join()} className="absolute w-[27%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone p-[2%]" style={{ left: `${x * 100}%`, top: `${(y / RATIO) * 100}%` }}><Emblem className="block w-full!" weight={9} /></span>
       })}
     </div>
   )

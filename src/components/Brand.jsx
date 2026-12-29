@@ -2,7 +2,7 @@ import { siteContent } from '../data/siteContent'
 
 const ROTORS = [[22, 22], [78, 22], [22, 78], [78, 78]]
 
-/** Neutral quadcopter glyph, used for placeholders and small map markers. */
+/** Neutral quadcopter glyph, used for placeholders. */
 export function DroneMark({ className = '', weight = 10 }) {
   return (
     <svg viewBox="-3 -3 106 106" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={weight} strokeLinecap="round">
