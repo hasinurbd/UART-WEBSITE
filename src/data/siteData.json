@@ -1,0 +1,1647 @@
+{
+  "site_meta": {
+    "brand_name": "UIU Aerial Robotics Team",
+    "short_name": "UART",
+    "institution": "United International University",
+    "tagline": "Engineering Tomorrow's Sky",
+    "footer_tagline": "Pioneering sustainable aviation through innovative UAV design and cutting-edge aerospace research.",
+    "footer_image": "/media/site/footer.webp",
+    "logo_url": "/media/uart-badge.webp",
+    "favicon_url": "/media/favicon.png",
+    "copyright": "© 2026 UIU Aerial Robotics Team. All rights reserved.",
+    "social_links": {
+      "facebook": "https://www.facebook.com/uiuaerialrobotics",
+      "instagram": "https://www.instagram.com/uiuaerialrobotics",
+      "youtube": "https://www.youtube.com/@uiuaerialrobotics"
+    }
+  },
+  "navigation": {
+    "primary_links": [
+      {
+        "label": "Projects",
+        "href": "/projects"
+      },
+      {
+        "label": "Advisors",
+        "href": "/advisors"
+      },
+      {
+        "label": "Team",
+        "href": "/team"
+      },
+      {
+        "label": "Join us",
+        "href": "/join"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "News",
+        "href": "/news"
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact"
+      },
+      {
+        "label": "Become a sponsor",
+        "href": "/sponsor"
+      }
+    ],
+    "footer_quick_links": [
+      "Team",
+      "Projects",
+      "Join us",
+      "Contact us",
+      "Blog",
+      "News",
+      "Gallery"
+    ]
+  },
+  "hero_section": {
+    "headline": "Engineering Tomorrow's Sky",
+    "subheadline": "Student-led aerospace engineering team at United International University — designing, building, and flying next-generation autonomous UAVs.",
+    "hero_image": [
+      "/media/site/hero-2.mp4",
+      "/media/site/hero-1.mp4",
+      "/media/site/hero-night.webp"
+    ],
+    "stats": [
+      {
+        "label": "MEMBERS",
+        "value": "20+"
+      },
+      {
+        "label": "PROJECTS",
+        "value": "6+"
+      },
+      {
+        "label": "AWARDS",
+        "value": "2+"
+      }
+    ]
+  },
+  "who_we_are_section": {
+    "title": "Who We Are",
+    "description": "UIU Aerial Robotics Team was founded by a group of engineering students with a passion for aerial robotics and UAV technologies. Our team has grown steadily and now includes members from a variety of engineering disciplines.\n\nWe focus on developing autonomous UAV technologies for participation in both national and international competitions. Leveraging our skills and experience in robotics, we are also exploring innovative solutions and entrepreneurial opportunities in the field. Beyond competition, UART provides students with practical experience in aerospace engineering, embedded systems, artificial intelligence, computer vision, and autonomous flight while driving innovation in aerial robotics and representing Bangladesh on the global stage.",
+    "highlights": [
+      {
+        "title": "6 sub-teams",
+        "description": "Web & Communication, Software & Navigation, Electrical, Mechanical, R&D, PR & Marketing."
+      },
+      {
+        "title": "20+ members",
+        "description": "Students from various engineering disciplines."
+      },
+      {
+        "title": "2 annual intakes",
+        "description": "Our recruitment opens in January and November."
+      }
+    ],
+    "image": "/media/site/team.webp",
+    "stats": [
+      {
+        "value": "3+",
+        "label": "Years of experience"
+      },
+      {
+        "value": "20+",
+        "label": "Team members"
+      },
+      {
+        "value": "6+",
+        "label": "Completed projects"
+      },
+      {
+        "value": "2+",
+        "label": "Awards won"
+      }
+    ]
+  },
+  "flagship_specs_section": {
+    "badge": "BUILT TO DOMINATE THE SKY",
+    "description": "Every gram optimized for endurance. Every line of code written for autonomy. UART's drone is engineered to lead both in the air and on the scoreboard.",
+    "image": "/media/projects/raven-cutout.webp",
+    "specs": [
+      {
+        "label": "Weight",
+        "value": "7 Kg"
+      },
+      {
+        "label": "Max Takeoff Weight",
+        "value": "13 Kg"
+      },
+      {
+        "label": "Wheelbase",
+        "value": "32 cm"
+      },
+      {
+        "label": "Telemetry Range",
+        "value": "20 km"
+      },
+      {
+        "label": "Endurance",
+        "value": "50 min"
+      },
+      {
+        "label": "Cruise Speed",
+        "value": "12 m/s"
+      },
+      {
+        "label": "Payload",
+        "value": "4 kg"
+      },
+      {
+        "label": "Top Speed",
+        "value": "20 m/s"
+      },
+      {
+        "label": "Max Altitude (Tested)",
+        "value": "120 m AGL"
+      }
+    ]
+  },
+  "engineering_section": {
+    "title": "Engineering Meets Precision",
+    "subtitle": "UIU Aerial Robotics Team",
+    "description": "Designed and built by the UIU Aerial Robotics Team, the UART UAV is a research-grade autonomous platform developed for long-endurance, AI-powered, and mission-critical operations. Every subsystem—from the hybrid airframe and modular power system to the onboard edge AI and autonomous flight software—is engineered for reliability, adaptability, and high-performance autonomous missions.",
+    "image": "/media/site/raven-exploded.mp4",
+    "points": [
+      "Hybrid aluminum & carbon fiber airframe engineered for strength, modularity, and lightweight performance.",
+      "Up to 50 minutes of autonomous flight endurance powered by a custom 6S2P Amprius lithium-ion battery system.",
+      "NVIDIA Jetson Orin NX 16GB enables real-time onboard AI, object detection, and autonomous decision-making.",
+      "Fully autonomous navigation using ArduPilot with waypoint missions, survey mapping, and precision payload delivery.",
+      "Long-range communications via 900 MHz telemetry, 2.4 GHz command & control, and 5.8 GHz HD video transmission.",
+      "Modular architecture supporting interchangeable payloads, rapid maintenance, and future hardware expansion."
+    ]
+  },
+  "vision_section": {
+    "title": "Our Vision",
+    "items": [
+      {
+        "number": "01",
+        "title": "Advancing Autonomous Aerial Robotics",
+        "description": "We develop intelligent UAV systems capable of executing complex missions with minimal human intervention through advanced autonomy, artificial intelligence, and reliable flight control.",
+        "image": "/media/site/vision-1.webp"
+      },
+      {
+        "number": "02",
+        "title": "Innovating Through Research",
+        "description": "We bridge academic research and real-world engineering by designing, testing, and validating next-generation aerial robotics technologies for practical applications.",
+        "image": "/media/site/vision-2.webp"
+      },
+      {
+        "number": "03",
+        "title": "Building Intelligent Autonomous Systems",
+        "description": "By integrating onboard AI, computer vision, and autonomous navigation, we create UAV platforms capable of perception, decision-making, and mission execution in dynamic environments.",
+        "image": "/media/site/vision-3.webp"
+      },
+      {
+        "number": "04",
+        "title": "Engineering Modular UAV Platforms",
+        "description": "We design scalable and modular aerial systems that can be rapidly adapted for mapping, inspection, surveillance, environmental monitoring, and payload delivery.",
+        "image": "/media/site/vision-4.webp"
+      },
+      {
+        "number": "05",
+        "title": "Educating the Next Generation",
+        "description": "Beyond building drones, we cultivate future engineers by providing hands-on experience in aerospace engineering, embedded systems, robotics, AI, and autonomous flight technologies.",
+        "image": "/media/site/vision-5.webp"
+      },
+      {
+        "number": "06",
+        "title": "Representing Bangladesh Globally",
+        "description": "Our mission is to establish Bangladesh as a recognized contributor to autonomous aerial robotics by competing in international competitions, advancing research, and fostering global collaboration.",
+        "image": "/media/site/vision-6.webp"
+      }
+    ]
+  },
+  "projects_section": {
+    "label": "Our Innovation Lab",
+    "title": "Featured Projects",
+    "subtitle": "Showcasing our innovative drone projects designed for research, competition, and real-world applications.",
+    "summary_counters": {
+      "total_projects": 3,
+      "active_projects": 1,
+      "completed_projects": 2,
+      "in_testing": 0
+    },
+    "filters": [
+      "Top Projects",
+      "All Projects"
+    ],
+    "projects": [
+      {
+        "name": "Raven 1.0",
+        "slug": "raven-1-0",
+        "year": "2026",
+        "status": "Active",
+        "badge": "LATEST",
+        "description": "An autonomous Unmanned Aerial Vehicle (UAV) developed for the SUAS 2026 competition.",
+        "image": "/media/projects/raven.webp",
+        "specs": {
+          "Weight": "7 kg",
+          "Max Takeoff Weight": "13 kg",
+          "Dimensions (Unfolded)": "23×23×14 in (L × W × H)",
+          "Maximum Speed": "20 m/s (Tested)",
+          "Cruise Speed": "12 m/s",
+          "Flight Endurance": "Up to 50 minutes",
+          "Propulsion System": "Electric Brushless Motors",
+          "Power System": "Lithium-ion Battery",
+          "Communication Links": "900 MHz, 2.4 GHz, 5.8 GHz",
+          "Onboard Computer": "NVIDIA Jetson Orin NX 16GB",
+          "Flight Controller": "Cube Orange+",
+          "Navigation System": "GNSS (GPS), IMU, Magnetometer, Barometer",
+          "Autopilot Software": "ArduPilot",
+          "Perception Sensors": "Siyi A8 Mini",
+          "Software Environment": "Python, C++, Bash script"
+        },
+        "about": "The UART UAV is designed around a simple philosophy: build a reliable, modular, and intelligent autonomous aerial platform. Every component is selected and integrated to maximize endurance, adaptability, and mission performance while remaining easy to maintain and upgrade.",
+        "gallery": [
+          "/media/projects/raven-1.webp",
+          "/media/projects/raven-2.webp",
+          "/media/projects/raven-3.webp",
+          "/media/projects/raven-4.webp",
+          "/media/projects/raven-5.webp",
+          "/media/projects/raven-6.webp",
+          "/media/projects/raven-7.webp",
+          "/media/projects/raven-8.webp"
+        ],
+        "video": {
+          "title": "Proof of flight readiness, SUAS 2026",
+          "url": "https://www.youtube.com/watch?v=I8id3VY7Vdg",
+          "poster": "/media/projects/raven-2.webp"
+        },
+        "documents": [
+          {
+            "label": "Mechanical",
+            "url": "https://drive.google.com/file/d/1hQJqwpcT2bh652FQ4aKtwyOmYRSgaJOY/view?usp=sharing"
+          },
+          {
+            "label": "Payload",
+            "url": "https://drive.google.com/file/d/18nwj1fJJucFo0JwKT4CIrr6Ujio__ce3/view?usp=sharing"
+          },
+          {
+            "label": "Electrical",
+            "url": "https://drive.google.com/file/d/1tn8LY9Dd8Gigprah1qoVBM8gkHYNQjVX/view?usp=sharing"
+          },
+          {
+            "label": "Communication",
+            "url": "https://drive.google.com/file/d/1PMgTPjvQkaNT2IRrN_VkESb19cUwfBTH/view?usp=sharing"
+          },
+          {
+            "label": "Software & Navigation",
+            "url": "https://drive.google.com/file/d/1PwHOi7NPTePAvZb7EpsY1nCwab-812k_/view?usp=sharing"
+          },
+          {
+            "label": "Technical Design Report",
+            "url": "https://drive.google.com/file/d/1eQ81DJ70gy6MxQ6-Mu69FbY-Aave7tP9/view?usp=sharing"
+          }
+        ],
+        "systems": [
+          {
+            "title": "Hybrid aluminum & carbon fiber airframe",
+            "text": "The UART UAV features a hybrid structural architecture combining a precision-machined aluminum center frame with carbon fiber arms and structural plates. Designed for high strength, low weight, and modularity, the airframe supports both long-endurance autonomous missions and heavy-payload operations while maintaining exceptional rigidity and reliability.",
+            "points": [
+              "Operating Weight For SUAS Around: 7 kg",
+              "Maximum Takeoff Weight (MTOW): 13 kg",
+              "Precision-machined aluminum center frame",
+              "Carbon fiber arms, top & bottom plates",
+              "Carbon fiber tube structure for maximum strength-to-weight ratio",
+              "Modular arm design for rapid maintenance",
+              "High structural rigidity with low vibration",
+              "Optimized for autonomous and payload missions"
+            ],
+            "image": "/media/projects/raven-airframe.webp"
+          },
+          {
+            "title": "Intelligent autonomous flight",
+            "text": "The UART UAV combines the Cube Orange+ flight controller with the NVIDIA Jetson Orin NX 16GB to create a powerful autonomous flight platform. While the flight controller delivers reliable and precise aircraft control, the onboard AI computer processes computer vision, object detection, mapping, and mission intelligence in real time—without relying on cloud connectivity.",
+            "points": [
+              "NVIDIA Jetson Orin NX 16GB Edge AI Computer",
+              "Cube Orange+ running ArduPilot",
+              "Real-time AI Object Detection & Target Recognition",
+              "Autonomous Waypoint Navigation",
+              "Polygon Survey & Mapping Missions",
+              "Modular AI Software Architecture",
+              "MAVLink-based AI & Flight Controller Integration",
+              "Fully Onboard Edge Computing"
+            ],
+            "image": "/media/projects/raven-jetson.webp"
+          },
+          {
+            "title": "Intelligent perception system",
+            "text": "The UART UAV combines advanced vision sensors, ranging technologies, and precision navigation into a unified perception system. Powered by onboard edge AI, the platform continuously interprets its surroundings, enabling autonomous navigation, environmental awareness, and intelligent mission execution in complex operating environments.",
+            "points": [
+              "AI-powered Object Detection & Classification",
+              "360° Environmental Awareness",
+              "Real-time Distance & Obstacle Detection",
+              "Precision Target Localization",
+              "Autonomous Survey & Mapping",
+              "GPS, IMU & Vision Sensor Fusion",
+              "Onboard Edge AI Processing",
+              "Modular Multi-Sensor Architecture"
+            ],
+            "image": "/media/projects/raven-lidar.webp"
+          },
+          {
+            "title": "Battery: powerhouse of the drone",
+            "text": "The UART UAV is powered by a modular 6S2P lithium-ion battery system utilizing Amprius SiCore SA08 high-energy-density cells. Its six interchangeable 2S battery modules deliver 451 Wh of energy, up to 108 A continuous and 172.8 A peak output, providing exceptional endurance while supporting high-performance propulsion and on-board AI computing.",
+            "points": [],
+            "image": "/media/projects/raven-battery.webp"
+          },
+          {
+            "title": "Mission capabilities",
+            "text": "",
+            "points": [
+              "Autonomous Navigation: Execute fully autonomous waypoint missions with precision takeoff, landing, and intelligent flight control using ArduPilot.",
+              "On-board Edge AI: Powered by the NVIDIA Jetson Orin NX 16GB, enabling real-time object detection, target recognition, and autonomous decision-making.",
+              "Long-Range Communications: 900 MHz telemetry, 2.4 GHz command & control, and 5.8 GHz HD video transmission for reliable long-range operations.",
+              "Autonomous Survey Mapping: Generate high-overlap aerial imagery through polygon survey missions for accurate orthomosaic and geospatial mapping.",
+              "Precision Payload Delivery: Designed for autonomous payload deployment with mission-specific release mechanisms and high positional accuracy.",
+              "Long-Endurance Flight: High-energy 6S2P Amprius lithium-ion battery system delivers up to 50 minutes of flight endurance under mission configuration."
+            ],
+            "image": ""
+          },
+          {
+            "title": "Autonomous mission planning",
+            "text": "Designed using Mission Planner, the UART UAV executes fully autonomous waypoint and survey missions. Optimized endurance routes and polygon-based mapping ensure maximum area coverage while supporting real-time AI perception and autonomous payload operations.",
+            "points": [],
+            "image": "/media/projects/raven-mission-planner.webp"
+          },
+          {
+            "title": "System architecture",
+            "text": "Enterprise-grade software integration with NVIDIA Jetson at its core, connecting advanced sensors, flight controllers, and communication systems",
+            "points": [
+              "NVIDIA Jetson Orin NX: AI brain and mission computer with onboard processing",
+              "Multi-band communications: 900 MHz / 2.4 GHz / 5.8 GHz long range radio",
+              "Advanced sensors: LiDAR, GPS and camera sensors",
+              "Flight controller: Cube Orange+ for stability & navigation"
+            ],
+            "image": "/media/projects/raven-architecture.webp"
+          }
+        ],
+        "test_data": [
+          {
+            "title": "Motor PWM outputs",
+            "text": "This graph shows the PWM signals sent by the flight controller to each motor throughout the flight. After arming (≈55 s), all four motors maintain PWM values between approximately 1350–1550 µs, with small variations due to attitude stabilization and flight control corrections. Short spikes correspond to maneuvering or disturbance rejection, while the simultaneous reduction to idle PWM at the end indicates a controlled landing and motor disarming.",
+            "image": "/media/projects/raven-test-motors.webp"
+          },
+          {
+            "title": "Battery electrical performance",
+            "text": "The battery performance remained stable throughout the flight. Battery voltage gradually decreased from approximately 22 V to 20.5 V under load, which is expected during normal discharge. Battery current remained mostly between 25–40 A, with brief peaks during higher thrust demands. Consequently, battery power varied between approximately 500–1000 W, demonstrating consistent power delivery without abnormal voltage collapse or excessive current draw. Overall, the electrical system operated within its expected performance range during the mission.",
+            "image": "/media/projects/raven-test-battery.webp"
+          },
+          {
+            "title": "Flight path overview",
+            "text": "The figure presents the trajectory recorded during a test flight conducted to evaluate the UAV's flight performance and system stability. After takeoff, the aircraft climbed to an operating altitude of approximately 20–31 m and performed a series of controlled maneuvers under normal flight conditions. The recorded flight path demonstrates stable operation, smooth altitude transitions, and a controlled landing, confirming satisfactory flight controller performance and overall airframe stability.",
+            "image": "/media/projects/raven-test-flight-path.webp"
+          },
+          {
+            "title": "Communication link health",
+            "text": "The telemetry link remained stable throughout the test flight, maintaining consistently high RSSI values that stayed well above the measured noise floor, indicating a reliable wireless connection. The transmitter buffer occupancy remained above 85% for the duration of the flight, ensuring continuous data transmission. Although 203 cumulative RX errors were recorded, they did not affect telemetry performance or result in any communication loss, demonstrating robust and reliable communication throughout the test flight.",
+            "image": "/media/projects/raven-test-link.webp"
+          },
+          {
+            "title": "Flight controller CPU load",
+            "text": "The flight controller maintained a consistently low CPU load throughout the autonomous mission, which included autonomous navigation, aerial mapping, and real-time mannequin and tent detection. CPU utilization remained stable with an average load of 33% and a peak load of 35%, indicating that the flight controller had substantial processing headroom while executing autonomous flight tasks. The low and consistent CPU usage demonstrates that the onboard control system was able to reliably manage flight stabilization, navigation, sensor processing, and communication without approaching its computational limits.",
+            "image": "/media/projects/raven-test-cpu.webp"
+          }
+        ]
+      },
+      {
+        "name": "ThunderBird",
+        "slug": "thunderbird",
+        "year": "2026",
+        "status": "Completed",
+        "badge": "PROTOTYPE",
+        "description": "Next-generation, visually guided UAV prototype engineered for cutting edge autonomous flight research.",
+        "image": "/media/projects/thunderbird.webp",
+        "specs": {
+          "Weight": "2.5 kg",
+          "Communication": "900 MHz, 2.4 GHz, 5.8 GHz",
+          "Endurance": "35 minutes",
+          "Onboard Computer": "NVIDIA Jetson Orin NX 16GB",
+          "Flight Controller": "CUAV X7+ Pro",
+          "Power System": "Lithium-ion Battery"
+        },
+        "about": "Our design philosophy is not just about the vehicle itself, but about the mission it must serve. We believe a truly innovative aerial platform must be built for adaptation.",
+        "gallery": [
+          "/media/projects/thunderbird-1.webp",
+          "/media/projects/thunderbird-2.webp",
+          "/media/projects/thunderbird-3.webp",
+          "/media/projects/thunderbird-4.webp",
+          "/media/projects/thunderbird-5.webp",
+          "/media/projects/thunderbird-6.webp"
+        ],
+        "video": {
+          "title": "Prototype Testing",
+          "url": "https://www.youtube.com/watch?v=Ie_odSa6jW0",
+          "poster": "/media/projects/thunderbird-1.webp"
+        },
+        "documents": [
+          {
+            "label": "ThunderBird System Details Report",
+            "url": "https://drive.google.com/file/d/1C1HlujV0kDY662_shUc4lJbijL9GGbxn/view?usp=sharing"
+          }
+        ],
+        "systems": [],
+        "test_data": []
+      },
+      {
+        "name": "AETHER",
+        "slug": "aether",
+        "year": "2025",
+        "status": "Completed",
+        "badge": "",
+        "description": "Advanced Electronic Tactical Hybrid Emergency Reconnaissance UAV.",
+        "image": "/media/projects/aether.webp",
+        "specs": {
+          "Range": "8–12 km",
+          "Payload Capacity": "0.5 – 1.4 kg",
+          "Endurance": "up to ~35 minutes"
+        },
+        "about": "Project AETHER is designed as a resilient, modular UAV platform for disaster response and autonomous reconnaissance, integrating real-time sensing, communication, and environmental awareness. Its architecture emphasizes scalability, redundancy, and reliable operation in harsh conditions through multi-channel communication and sensor fusion. Built for future autonomy, it supports upgrades like AI-based navigation and mission adaptability using onboard edge computing.",
+        "gallery": [
+          "/media/projects/aether-1.webp",
+          "/media/projects/aether-2.webp",
+          "/media/projects/aether-3.webp",
+          "/media/projects/aether-4.webp"
+        ],
+        "video": {
+          "title": "AETHER",
+          "url": "/media/projects/aether-film.mp4",
+          "poster": "/media/projects/aether-2.webp"
+        },
+        "documents": [
+          {
+            "label": "AETHER Systems Manual",
+            "url": "https://drive.google.com/file/d/1DhEqMxO5iuOlhus2vQK1eWrgj9lGsEJs/view?usp=sharing"
+          }
+        ],
+        "systems": [],
+        "test_data": []
+      }
+    ]
+  },
+  "news_section": {
+    "title": "News & Updates",
+    "subtitle": "Stay connected with the latest design breakthroughs, international collaborations, workshop achievements, and team milestones at UART."
+  },
+  "news_and_blog": [
+    {
+      "title": "Welcome Upgrade Energy — Our Official Technology Partner",
+      "slug": "welcome-upgrade-energy-our-official-technology-partner",
+      "date": "31 July 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/upgrade-energy.webp",
+      "content": "We are proud to welcome Upgrade Energy as our official technology partner. This collaboration will help us integrate advanced energy solutions into our platforms, further strengthening our autonomous systems. Our team is actively involved in pushing the boundaries of autonomous aerospace navigation, intelligent pathfinding algorithms, and hardware-software integration. This update represents an important milestone in our mission timeline, fostering collaborative engineering education and next-generation autonomous flight systems.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "About Energy",
+      "slug": "about-energy",
+      "date": "30 July 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/about-energy.webp",
+      "content": "Welcome to Our Valued Sponsor We are proud to welcome our newest sponsor to the UIU Aerial Robotics Team (UART). Your support empowers our mission to innovate, build, and inspire the next generation of autonomous aerial systems. At UART, we are committed to advancing autonomous aerospace navigation, intelligent pathfinding algorithms, and seamless hardware-software integration. With your partnership, we can continue transforming ambitious ideas into real-world engineering solutions while providing students with invaluable hands-on experience in cutting-edge robotics and aviation technologies. Your contribution is more than sponsorship—it is an investment in innovation, education, and the future of autonomous flight. Together, we look forward to achieving new milestones, driving technological excellence, and shaping the future of aerospace engineering. Thank you for joining us on this exciting journey. Welcome to the UART family.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Selected for SUAS 2026",
+      "slug": "selected-for-suas-2026",
+      "date": "29 July 2026",
+      "author": "UART",
+      "category": "General",
+      "image": "/media/news/suas-2026.webp",
+      "content": "We are thrilled to announce we are selected for SUAS 2026!",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Visit from Professor Dr. Syafii, Universitas Andalas",
+      "slug": "visit-from-professor-dr-syafii-universitas-andalas",
+      "date": "10 July 2026",
+      "author": "UART",
+      "category": "Visit",
+      "image": "/media/news/syafii-visit.webp",
+      "content": "We were highly honored to host Professor Dr. Syafii from Universitas Andalas, Indonesia. He visited our UIU Aerial Robotics Team and had a great time seeing our facilities and discussing our progress in autonomous aerial robotics. The positive feedback and support truly motivates us to keep pushing forward and achieving even greater milestones in autonomous aerial robotics and engineering innovation.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Amprius — Official Technology Partner",
+      "slug": "amprius-official-technology-partner",
+      "date": "17 June 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/amprius.webp",
+      "content": "We are proud to announce that Amprius Technologies has officially joined UART as our technology partner. Amprius brings cutting-edge silicon anode lithium-ion battery technology that will power the next generation of our UAV platforms with superior energy density and performance.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Autodesk — Official Sponsorship",
+      "slug": "autodesk-official-sponsorship",
+      "date": "4 June 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/autodesk.webp",
+      "content": "We are thrilled to announce that Autodesk has officially sponsored our team. Their state-of-the-art design and engineering software will empower our members to innovate and build the next generation of UAV platforms.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "SolidWorks — Official Sponsorship",
+      "slug": "solidworks-official-sponsorship",
+      "date": "3 June 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/solidworks.webp",
+      "content": "We are proud to announce our new sponsorship with SolidWorks. This partnership will provide our team with access to industry-leading 3D CAD design software, greatly accelerating our hardware development process.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Welcome Puku AI — Our Official AI Partner",
+      "slug": "welcome-puku-ai-our-official-ai-partner",
+      "date": "25 May 2026",
+      "author": "UART",
+      "category": "Sponsorship",
+      "image": "/media/news/puku-ai.webp",
+      "content": "We are excited to welcome Puku AI as our official AI partner. This partnership will empower us to integrate advanced artificial intelligence capabilities into our platforms, pushing the boundaries of autonomous innovation.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Presentation to Honorable VC & Faculty",
+      "slug": "presentation-to-honorable-vc-faculty",
+      "date": "23 May 2026",
+      "author": "UART",
+      "category": "General",
+      "image": "/media/news/vc-presentation.webp",
+      "content": "UIU Aerial Robotics Team had the opportunity to present our UAV prototype and full-scale aerial platform to our Honorable Vice Chancellor of United International University Prof. Dr. Md. Abul Kashem Mia Sir, Prof Dr. A.K.M. Muzahidul Islam Sir, and Lecturer Azizur Rahman Anik Sir. We also conducted a successful test run, demonstrating the progress and performance of our system through practical implementation and live flight testing. The positive feedback and support truly motivates us to keep pushing forward and achieving even greater milestones in autonomous aerial robotics and engineering innovation.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Honourable VC Sir Visited Our Field Test",
+      "slug": "honourable-vc-sir-visited-our-field-test",
+      "date": "21 May 2026",
+      "author": "UART",
+      "category": "Visit",
+      "image": "/media/news/vc-field-test.webp",
+      "content": "Our honourable VC sir visited our field test with our Director of UART.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "UAV Workshop Conducted",
+      "slug": "uav-workshop-conducted",
+      "date": "18 May 2026",
+      "author": "UART",
+      "category": "Workshop",
+      "image": "/media/news/uav-workshop.webp",
+      "content": "One of our core team members successfully conducted an intensive, hands-on workshop on UAV design, hardware integration, and autonomous flight controls.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Invitation from Ovitidose, Bangladesh",
+      "slug": "invitation-from-ovitidose-bangladesh",
+      "date": "6 April 2026",
+      "author": "UART",
+      "category": "Collaboration",
+      "image": "/media/news/ovitidose.webp",
+      "content": "Our team was formally invited by Ovitidose, a Bangladesh-based drone company.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Hands-on Training Session",
+      "slug": "hands-on-training-session",
+      "date": "20 March 2026",
+      "author": "UART",
+      "category": "Training",
+      "image": "/media/news/training.webp",
+      "content": "A hands-on training session was conducted by one of our team members.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Interview Sessions for Recruitment 2026 Concluded",
+      "slug": "interview-sessions-for-recruitment-2026-concluded",
+      "date": "19 January 2026",
+      "author": "UART",
+      "category": "General",
+      "image": "/media/news/interviews.webp",
+      "content": "Our interview sessions for new member recruitment 2026 have finally come to an end! It was great meeting so many passionate and curious minds, hearing your ideas, and seeing the enthusiasm you bring to robotics and innovation. A special thanks to our guiding lights, Professor Dr. A.K.M. Muzahidul Islam, Assistant Professor Dr. Riasat Azim, and Lecturer Mr. Azizur Rahman Anik sir, for inspiring and supporting us throughout the interview sessions. We're excited to move forward with the selection process and can't wait to welcome new members who share our vision. Selected candidates will receive their confirmation email within the next two days. Stay tuned for updates on the next steps and upcoming events!",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Official Visit of Loop Inc",
+      "slug": "official-visit-of-loop-inc",
+      "date": "28 November 2025",
+      "author": "UART",
+      "category": "Visit",
+      "image": "/media/news/loop-visit.webp",
+      "content": "A group of representatives from Loop Inc., Japan, visited us.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Meet UART",
+      "slug": "meet-uart",
+      "date": "28 November 2025",
+      "author": "UART",
+      "category": "General",
+      "image": "/media/news/meet-uart.webp",
+      "content": "A group of enthusiasts from UIU taking innovation to new heights.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Recruiting: 24 Hours Left",
+      "slug": "recruiting-24-hours-left",
+      "date": "19 November 2025",
+      "author": "UART",
+      "category": "Recruiting",
+      "image": "/media/news/24-hours.webp",
+      "content": "This is your last chance to join — 24 HOURS LEFT",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    },
+    {
+      "title": "Recruiting",
+      "slug": "recruiting",
+      "date": "12 November 2025",
+      "author": "UART",
+      "category": "Recruiting",
+      "image": "/media/news/recruiting.webp",
+      "content": "We are looking for new Members.",
+      "video": {
+        "title": "",
+        "url": "",
+        "poster": ""
+      }
+    }
+  ],
+  "blog_section": {
+    "title": "Knowledge & Vision",
+    "subtitle": "Thought leadership and technical breakthroughs from our team, exploring the frontiers of autonomous robotics.",
+    "posts": [
+      {
+        "title": "Systems Integration: Bringing Every Subsystem Together",
+        "slug": "systems-integration-bringing-every-subsystem-together",
+        "date": "20 July 2026",
+        "read_time": "9 min read",
+        "category": "Communication",
+        "image": "/media/blog/diagram-interconnection.webp",
+        "excerpt": "A UAV is more than the sum of its parts. Here's how UART integrates flight control, perception, mapping, and communication into one coordinated aircraft — and why integration testing has caught…",
+        "authors": [
+          "Md Ifta Faisal",
+          "Md. Israfil Hossain",
+          "Md. Biplob"
+        ],
+        "body": "![The full system interconnection diagram — how the flight controller, companion computer, sensors, and ground station are wired and linked together on the current aircraft.](/media/blog/diagram-interconnection.webp)\n\n## Where Individually Good Components Either Click or Don't\n\nEvery subsystem covered elsewhere in this series — the airframe, propulsion, electrical system, perception, mapping, and obstacle avoidance — has to operate correctly at the same time, on the same battery, during an actual mission. Integration is the point where subsystems that each passed their own tests either come together into a genuinely reliable aircraft, or expose gaps between them that no individual test would have caught. In our experience, it's also where most of the hard-won lessons on this project actually came from.\n\n## How the Pieces Are Actually Wired Together\n\nAt a hardware level, the flight controller and companion computer sit at the center of the aircraft's architecture, exchanging data with the GPS module, LiDAR, camera, and telemetry radio over a mix of UART, CAN, and Ethernet links, depending on what each connection needs in terms of bandwidth and latency. The diagram above is the actual interconnection map we work from during integration — not a simplified illustration, but the reference the team uses when tracing a wiring or communication issue back to its source.\n\n## Keeping the Ground Station Honestly in the Loop\n\nThroughout a mission, the aircraft and the ground control station exchange a continuous stream of telemetry, health data, and detection results in one direction, and mission commands and updates in the other. Neither side can afford to be more than a few seconds out of date with the other — a ground station showing stale telemetry is arguably worse than showing none, since it can give a false sense of confidence during exactly the moment something needs attention. Keeping that link fast and consistently reliable turned out to require as much testing effort as any individual onboard subsystem did.\n\n## One Continuous Loop, Not a Sequence of Isolated Tasks\n\nFrom takeoff to payload delivery, the aircraft's subsystems function as a single continuous loop rather than a series of separate stages that happen to run one after another: navigation data feeds perception, perception feeds the mapping and obstacle-avoidance logic, and every stage reports its status back to the ground station in something close to real time. Treating it this way — rather than as independent modules that just happen to share a battery — has meaningfully changed how we test the system, pushing us toward running the whole loop together far earlier in development than we originally planned.\n\n## Testing the Whole Aircraft, Not Just Its Parts\n\nIndividually reliable subsystems don't automatically add up to a reliable aircraft, which is exactly why integration testing — running every subsystem together on the bench first, then in the field — has been where we've caught the majority of our real problems: timing conflicts between services, shared resource contention on the companion computer, and edge cases that simply never appear when a component is tested in isolation. The photo below is from one of those integration sessions, the full aircraft on the bench next to its ground station controller, mid pre-flight check.\n\n![The fully integrated aircraft during a bench test, with the ground station controller alongside.](/media/blog/lidar.webp)\n\n## Closing the Loop\n\nIntegration is never really finished — every new subsystem we add, from the custom BMS discussed in the previous post to whatever comes after it, has to earn its place within this same tested architecture before it flies. That ongoing process, more than any single piece of hardware or software, is what has actually kept this aircraft improving from one test flight to the next, and it's the note we wanted to end this series on for now. We'll be back with more once we've gathered further field data to write about.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Powering Intelligence: The Electrical System, and Why We're Building Our Own BMS",
+        "slug": "powering-intelligence-the-electrical-system-and-why-we-re-building-our",
+        "date": "16 July 2026",
+        "read_time": "12 min read",
+        "category": "Electrical",
+        "image": "/media/blog/photo-motor-wiring.webp",
+        "excerpt": "Every sensor, computer, and radio onboard depends on clean, reliable power. Here's how UART engineered the aircraft's electrical backbone, and the reasoning behind our decision to start…",
+        "authors": [
+          "Probin Chandra Nath",
+          "Anika Noyshin Orthy",
+          "Abdur Rahman"
+        ],
+        "body": "![Wiring harness on the motor arm — one small, visible part of a much larger electrical system.](/media/blog/photo-motor-wiring.webp)\n\n## The System That Has to Work Even When Nobody's Watching It\n\nFlight control, perception, mapping, and communication all quietly depend on one thing operating flawlessly in the background: power. A brownout at the wrong moment can silently reset a companion computer mid-mission, or cause a sensor to drop offline in a way that's genuinely difficult to diagnose after the fact, because the symptom you see rarely points directly back to the electrical cause. We've come to treat the electrical system as a first-class engineering problem — one that gets designed deliberately alongside the airframe and software, rather than assembled from whatever off-the-shelf parts happen to fit after everything else is finished.\n\n## Principles We Didn't Want to Compromise On\n\nOur electrical design was guided by a short list of priorities we tried not to trade away for convenience: stable voltage delivery even as propulsion current draw swings during flight, real isolation between noisy power electronics and the sensitive sensor lines sitting nearby, wiring that's clear and serviceable enough to inspect quickly in the field rather than requiring a full teardown, and enough headroom in the design to add a new subsystem later without redesigning the whole power architecture from scratch. That last point mattered more than we expected once the custom BMS project (more on that below) needed its own connection into the system.\n\n![The aircraft's power distribution architecture, from the 6S2P battery pack through to each onboard subsystem.](/media/blog/image9.webp)\n\n## Battery Configuration and Why It's Arranged This Way\n\nThe aircraft runs on a 6S2P lithium-ion pack — six series groups of two parallel cells each — a configuration chosen to balance voltage, usable capacity, and physical layout within the airframe, while keeping the pack modular enough that an individual cell group can be serviced or swapped without disassembling the entire battery. That modularity turned out to matter for reasons beyond convenience: it's also what makes per-group monitoring practical, which brings us to the part of this project we're least finished with.\n\n## Distributing Power Without Cross-Contaminating It\n\nFrom the battery, power is routed through a dedicated distribution board out to every subsystem onboard — flight controller, companion computer, camera, telemetry radio, and the propulsion electronics — with each branch regulated to the specific voltage that subsystem needs, rather than sharing one raw rail across very different classes of hardware. Getting this separation right early in the design avoided a category of intermittent, hard-to-reproduce faults that we've heard about from other teams running less isolated architectures — the kind where a subsystem resets under load and nobody can say with confidence why.\n\n## Wiring Discipline, in Practice\n\nIt's easy to underestimate wiring quality until it fails mid-flight in a way that's nearly impossible to diagnose afterward. We standardized connector types across the aircraft, color-coded harnesses by function so a fault can be traced visually rather than with a multimeter, and routed cabling away from motors and ESCs wherever the airframe geometry allowed, specifically to reduce electromagnetic interference reaching sensitive sensor lines nearby.\n\n## Why We're Building This Ourselves\n\nOff-the-shelf power electronics got us to a flying, reliable aircraft, and we don't want to undersell that — they work, and they're well tested by people with far more resources than a student team. But they weren't designed around our specific pack configuration or our specific mission profile, and that gap is exactly where we've chosen to start doing in-house electronics design, beginning with a custom battery management system.\n\nThe board we're prototyping is designed to monitor each of the six 2S cell groups in the pack individually, with a dedicated connector for every group and an onboard microcontroller handling data logging and communication back to the flight stack over a simple UART interface. The current prototype, shown below, is still in an early, unvalidated stage — we're not presenting this as a finished, flight-proven component, and we want to be upfront about that.\n\n## What This Actually Buys Us\n\nThe motivation behind building this ourselves is fairly simple: off-the-shelf BMS hardware typically reports pack-level health, not per-cell-group detail, and per-cell-group visibility is exactly what would let us catch an early imbalance before it becomes a problem for whatever's drawing power downstream — in our case, that includes the ESCs driving the propulsion system. We'd rather find that kind of imbalance on the bench, with time to react, than discover it mid-flight.\n\nBefore this board goes anywhere near a real flight, it has to earn that trust the same way every other subsystem on the aircraft did — through deliberate bench testing against simulated load and imbalance conditions, not just a visual inspection of the layout. That validation work is ongoing, and we'll report back on it honestly, including if it doesn't go as planned.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Introducing Our SUAS 2026 Autonomous UAV",
+        "slug": "introducing-our-suas-2026-autonomous-uav",
+        "date": "10 July 2026",
+        "read_time": "10 min read",
+        "category": "Leadership",
+        "image": "/media/blog/image15.webp",
+        "excerpt": "An inside look at the engineering decisions, autonomous technologies, and cross-disciplinary collaboration behind UART's UAV for the SUAS 2026 competition.",
+        "authors": [
+          "Md. Israfil Hossain",
+          "Md. Biplob",
+          "Md Ifta Faisal"
+        ],
+        "body": "## Why We Build Toward Real Missions, Not Just a Competition Run\n\nAutonomous aerial systems are steadily moving from research demonstrations into operational use — disaster response teams use them to survey collapsed structures before sending in people, agricultural operations use them to track crop health across thousands of acres, and search-and-rescue teams use them to cover terrain a ground team would take hours to walk. What all of these applications share is a simple requirement: the aircraft has to make good decisions with very little human input, often in conditions nobody planned for in advance.\n\nThe Student Unmanned Aerial Systems (SUAS) competition is built around that same requirement, which is exactly why our team treats it as more than a yearly robotics challenge. Every subsystem on our aircraft — the frame, the power system, the perception pipeline, the mapping software, the obstacle-avoidance logic — has to work together well enough that the aircraft can complete an entire mission with no one touching the controls after takeoff. That is a considerably harder problem than getting a drone to fly in a straight line, and it's the problem this year's platform was built to solve.\n\nThis post is the first in a series where we're documenting the engineering behind the 2026 aircraft in detail — not just what we built, but why we made the choices we made, what worked, and what we're still not fully happy with. If you're on a similar team, or just curious how a small university club approaches a problem this size, we hope some of this is useful.\n\n## What the Mission Actually Demands\n\nOn paper, the SUAS mission reads like a checklist: fly a route, map the area, find some objects, avoid whatever gets in the way, and drop a payload where it's needed. In practice, each of those items depends on the others working correctly at the same time, under the same battery, on the same aircraft. A mapping pipeline that produces a beautiful orthomosaic is not much use if the aircraft's navigation drifted off course while capturing the images. A detection model that identifies targets with near-perfect accuracy on a bench is not much use if the companion computer it's running on overheats twenty minutes into a flight.\n\nThat interdependence is really the central engineering challenge of the whole competition, and it's why we spent as much time on integration and system-level testing as we did on any individual subsystem. A flight is only as reliable as its weakest link, and weak links tend to hide until several subsystems are running at once, under real battery drain, in real weather.\n\n![](/media/blog/image17.webp)\n\n## Reliability Over Raw Capability\n\nEarly in the design process we had to decide what we were actually optimizing for. It would have been easy to chase the most aggressive flight envelope, the fastest possible mapping pipeline, or the largest detection model we could get running on the hardware. We chose a different priority: an aircraft that finishes the mission it starts, every time, without needing a safety pilot to bail it out.\n\nThat decision shaped almost everything downstream — which airframe we picked, how conservatively we sized the battery, how much margin we built into the obstacle-avoidance logic, and even how we structured the software so that a fault in one service couldn't silently take down another. None of these choices are the most exciting thing to write about individually, but together they're the reason the aircraft behaves the same way on its fiftieth test flight as it did on its first.\n\n![](/media/blog/image7-d2w0bd.webp)\n\n## How the Subsystems Talk to Each Other\n\nRather than bolting navigation, perception, mapping, and obstacle avoidance onto the airframe as separate afterthoughts, we designed the aircraft from the start as a set of subsystems that continuously share data during flight. The flight controller handles low-level stabilization and safety limits. The companion computer runs perception and mapping. The ground control station keeps a human in the loop without being in the control path. Each of these pieces has a clearly defined job, and each one depends on the others reporting honestly and on time.\n\nThe diagram below shows roughly how information moves between these pieces on our aircraft — GPS and IMU data flowing into the flight controller, camera and LiDAR data flowing into the companion computer, and telemetry flowing back down to the ground station over the radio link.\n\n![How the flight controller, companion computer, sensors, and ground link are connected on the current airframe.](/media/blog/image1.webp)\n\n## Perception Without a Training Dataset\n\nOne of the more unusual choices on this year's aircraft is how it recognizes ground targets. Most object detection systems need a large, hand-labeled dataset before they can reliably recognize even one new object class — which is a real problem when your mission targets can change from one competition year to the next, or even one practice run to the next. Instead, our perception pipeline is built around a zero-shot vision-language model, which can be pointed at a new target simply by changing the text prompt it's given, with no retraining involved.\n\nWe go into this in much more depth in a later post, but it's worth flagging here because it changes how the whole team works. Adding a new mission target used to mean weeks of data collection; now it means editing a string.\n\n## Turning Flight Data into a Map\n\nDetection only matters if the team — and the aircraft — knows where a detected object actually is. During flight, the aircraft logs overlapping images together with precise GPS position for every frame, and that data is later assembled into a single geo-referenced map of the mission area. Getting this pipeline to produce a map that's both visually clean and positionally accurate turned out to be one of the more time-consuming parts of the whole project, and it's the subject of its own post later in this series.\n\n![](/media/blog/image10.webp)\n\n## Flying Safely Around the Unexpected\n\nNo mission area is ever fully known in advance, so the aircraft carries a LiDAR-based obstacle detection system that runs independently of the mission software. If something enters the aircraft's safety margin — a tree branch, a temporary structure, another aircraft — the flight controller adjusts course on its own and resumes the original mission once the obstacle has cleared. Keeping this system fast enough to matter, without being so twitchy that it interrupts the mission constantly, took a fair amount of tuning that we'll walk through later in this series.\n\n## The Software Holding Everything Together\n\nNone of the hardware capabilities above are useful without software to coordinate them, and that's a bigger undertaking than it might sound. We built a custom, web-based ground control station and a set of independent onboard services for mission management, perception, and mapping, rather than one large program trying to do everything at once. That separation has made the system considerably easier to debug — when something goes wrong, we can usually tell which service caused it within minutes rather than combing through one monolithic log.\n\n![The ground control station mid pre-flight check, ahead of a test flight.](/media/blog/image5.webp)\n\n## A Team Effort, Not a One-Person Project\n\nIt's worth being upfront that nothing in this series was built by one person. Mechanical members handled the airframe and propulsion; electrical members handled the power system and wiring; software and AI members handled perception, mapping, and the ground station; and everyone spent time on the bench together during integration testing. The photo below is from one of our airframe assembly sessions — the kind of session that happens a lot more often than the flight-test footage suggests.\n\n![Team members assembling the airframe ahead of a test flight.](/media/blog/image6.webp)\n\n## What Comes Next in This Series\n\nOver the next several posts, we're going to go subsystem by subsystem: the airframe, propulsion, and power system as one combined engineering story; the zero-shot perception pipeline; the aerial mapping pipeline; LiDAR-based obstacle avoidance; the ground control station and mission software; the electrical architecture and our early work on custom power electronics; and finally, how all of it comes together during integration testing.\n\nThis platform is a step in an ongoing project rather than a finished product, and we'll be honest in these posts about what still needs work — that's usually the more useful part to read anyway.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Software Behind the Aircraft: Mission Planning and Ground Control",
+        "slug": "software-behind-the-aircraft-mission-planning-and-ground-control",
+        "date": "29 June 2026",
+        "read_time": "9 min read",
+        "category": "Software",
+        "image": "/media/blog/ground-control.webp",
+        "excerpt": "Hardware is only half the story. Here's the custom ground control station and mission software that coordinates every subsystem of UART's autonomous UAV — and why we built it as several small…",
+        "authors": [
+          "Fahad Rahaman",
+          "Nusrat Jahan Ananya",
+          "Md Shazan Mahmud Arpon"
+        ],
+        "body": "## The Part of the Project That Doesn't Show Up in Flight Footage\n\nFlight control, perception, mapping, and communication all have to work together in real time during a mission, and someone on the ground needs a clear, immediate view of what the aircraft is actually doing at any given moment — not a view that's five minutes stale or buried in a raw log file. For SUAS 2026, we built a custom, web-based ground control station alongside the onboard mission software that ties every other subsystem together, and this post is about the reasoning behind how it's structured.\n\n## Designing for a Stressful Ten Minutes\n\nDuring an actual competition run, the people at the ground station need information at a glance, not a screen full of scrolling logs they have to parse under time pressure. That constraint shaped the entire interface — telemetry, mission status, and detection results are surfaced together in a single, deliberately uncluttered view, with the more detailed logs available but tucked out of the way unless something specifically needs investigating.\n\n![The ground control station mid pre-flight data check.](/media/blog/image5.webp)\n\n## Why We Split the System Into Several Services\n\nRather than writing one large program responsible for mission management, perception, mapping, and the flight-control interface all at once, we split those responsibilities into independent services that talk to each other over well-defined interfaces: a mission management service that tracks waypoints and mission state, a perception service that runs the zero-shot detection pipeline, a mapping service that handles image stitching and geo-referencing, and a flight-control interface that bridges software commands to the actual flight controller. The direct benefit of this separation is that when something breaks — and things do break, regularly, during development — we can usually isolate which service caused it within minutes, rather than combing through one undifferentiated log trying to guess where a problem originated.\n\n*Bench-testing the companion computer and mission software ahead of a flight.*\n\n## Rehearsing Before Risking a Real Flight\n\nNo software change reaches an actual flight without first being exercised against simulated telemetry. Running mission logic in simulation lets us catch integration issues, tune timing parameters, and deliberately trigger edge cases — like a simulated LiDAR obstacle appearing mid-waypoint, or a dropped telemetry packet during a detection event — without the cost or risk of testing those scenarios on a real aircraft. It's a slower way to develop than testing directly in the field, but it has caught problems that would have been considerably more expensive to discover mid-flight.\n\n## What We'd Change Next Time\n\nThe current software stack has held up well through testing, but there are a few things we'd do differently starting from scratch. Our automated pre-flight checks currently catch obvious configuration errors but miss some of the more subtle timing issues between services that only show up under real load. Failure recovery — what happens when one service crashes mid-mission rather than at startup — is an area we're actively hardening rather than one we consider solved. And our simulation environment, while useful, doesn't yet model sensor noise realistically enough to catch every issue that later shows up in the field. These are the priorities for the next development cycle, roughly in that order.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Staying Connected: Engineering Our Air-to-Ground Communication System",
+        "slug": "staying-connected-engineering-our-air-to-ground-communication-system",
+        "date": "26 June 2026",
+        "read_time": "9 min read",
+        "category": "Communication",
+        "image": "/media/blog/comm-photo-1.webp",
+        "excerpt": "An autonomous aircraft is only as trustworthy as its link to the ground. Here's how UART built a redundant telemetry and video pipeline for the SUAS 2026 UAV, and why we treat the radio link itself…",
+        "authors": [
+          "Md Ifta Faisal",
+          "Md. Israfil Hossain",
+          "Md. Biplob"
+        ],
+        "body": "![Bench-testing the aircraft's radio and antenna setup ahead of a range check.](/media/blog/comm-photo-1.webp)\n\n## Autonomy Doesn't Mean Disconnected\n\nIt's a common misconception that a fully autonomous aircraft doesn't need a strong link to the ground — that once it takes off and starts executing its mission plan, the radio link is a nice-to-have rather than a necessity. In practice, the opposite is true. Our ground control station needs a constant, trustworthy stream of telemetry to know the aircraft is healthy, and the aircraft needs to keep receiving mission updates and, if something goes wrong, an override command. A gap in that link doesn't just mean losing a live video feed for a few seconds; it means the team on the ground loses their only window into whether the autonomy stack is behaving the way it's supposed to.\n\nFor SUAS 2026, we treated the communication system as its own subsystem, engineered with the same seriousness as the flight controller or the perception pipeline, rather than as a default that comes bundled with off-the-shelf radios.\n\n## Two Links, Not One\n\nOur aircraft actually carries two independent communication paths rather than a single radio doing everything. A dedicated telemetry radio link — built around RFD 900x units on both the air and ground side — carries flight telemetry, health data, and mission commands over a long-range, low-bandwidth channel that's built to stay connected even at distance and in less-than-ideal RF conditions. Separately, a SIYI UniRC7 Pro air-and-ground pairing handles the higher-bandwidth video and data feed from the onboard camera, routed through an onboard Ethernet switch alongside the companion computer's own data.\n\nSplitting these two jobs across two separate radio systems was a deliberate choice. Telemetry is the one data stream we cannot afford to lose even for a moment, so it lives on the simplest, most robust link we could build. Video and high-bandwidth data are valuable for situational awareness, but if that link degrades under load or interference, we'd rather lose the video feed than have it compete with — and potentially disrupt — the telemetry channel keeping the ground station honestly informed about the aircraft's state.\n\n## Why Redundancy Here Isn't Optional\n\nA single point of failure in the communication chain undermines every other subsystem we've written about in this series. If the telemetry link drops, the ground control station has no way to know whether the aircraft is still executing its mission correctly, whether the obstacle-avoidance system has been triggered, or whether a battery is discharging faster than expected. Because of that, we designed the two-radio architecture specifically so that a problem with the video link — interference, range, or a hardware fault — can never take telemetry down with it, and vice versa.\n\nThis is also why the antenna setup and radio placement on the airframe got more attention than we initially expected them to need. Radio performance is affected by antenna orientation relative to the ground station, by proximity to other onboard electronics, and by the aircraft's own frame acting as a partial obstruction depending on flight attitude — all things that are easy to overlook on a datasheet and only show up once you're testing range in the field.\n\n![Testing the radio and antenna configuration during a bench session.](/media/blog/comm-photo-2.webp)\n\n## From the Bench to the Field\n\nRange and reliability testing for the communication system happened in stages. We started on the bench, confirming that both radio links held a clean connection at close range with the full electronics stack powered on — checking specifically for interference from the ESCs and motors, since switching power electronics are a common source of RF noise that doesn't show up until everything is running together. From there, we moved to controlled outdoor range tests, gradually increasing distance and checking for dropouts, latency spikes, and any correlation between orientation and signal quality.\n\nThis staged approach mirrors how we've tested every other subsystem in this series: never trusting a component because its datasheet says it should work, and always validating it against the actual conditions it will fly in.\n\n## Feeding Back Into the Ground Control Station\n\nThe communication system doesn't exist in isolation — everything it carries feeds directly into the ground control station software described earlier in this series. Telemetry from the RFD 900x link populates the live status panels operators watch during a mission, while the SIYI video link feeds the camera view operators use to sanity-check what the onboard perception pipeline is reporting. Keeping both of these paths synchronized, so that what an operator sees on screen actually corresponds to what the aircraft is doing at that moment, has been an ongoing point of attention rather than something we solved once and moved on from.\n\n![Final checks on the communication hardware before a test flight.](/media/blog/comm-photo-4-cb.webp)\n\n## What We're Still Testing\n\nThe current two-radio architecture has held up well through our range and interference testing so far, but we don't consider it finished. We're still characterizing exactly how much range margin we have under worst-case orientation, and we want more data on how the link behaves in the kind of RF-noisy environment a real competition site — with dozens of other teams' radios active at once — is likely to present. We're also evaluating whether a brief, automatic fallback behavior should trigger if the telemetry link drops for more than a few seconds mid-mission, rather than relying solely on the aircraft's onboard safety logic to handle that case silently.\n\nNone of this is dramatic engineering, and that's somewhat by design — a communication system that quietly works exactly as expected, every time, is the entire goal.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Engineering the Flight Platform: Airframe, Propulsion, and Power",
+        "slug": "engineering-the-flight-platform-airframe-propulsion-and-power",
+        "date": "10 June 2026",
+        "read_time": "13 min read",
+        "category": "Electrical",
+        "image": "/media/blog/flight-platform.webp",
+        "excerpt": "Before any autonomy software runs, the aircraft itself has to fly reliably. Here's how UART chose the airframe, propulsion system, and battery configuration for the SUAS 2026 platform…",
+        "authors": [
+          "T M Al Anam",
+          "Probin Chandra Nath",
+          "Mobassir Hossain Shahad"
+        ],
+        "body": "## The Part of the Aircraft Nobody Notices When It Works\n\nIt's easy for a flight platform to become an afterthought on a team focused on autonomy and AI — after all, a quadrotor is a quadrotor, right up until the moment vibration is corrupting your IMU readings, or the battery configuration is fifty grams too heavy to meet the competition's transport requirements. We learned to treat the airframe, propulsion, and power system as engineering problems in their own right, not just a platform to bolt sensors onto, and this post is about the reasoning behind those decisions.\n\nNothing here was chosen for the spec sheet. Every decision was made against a specific question: does this help the aircraft complete a full autonomous mission reliably, or does it just look good in a table of numbers?\n\n## Setting Goals Before Buying Parts\n\nBefore any hardware was ordered, we wrote down what we actually needed the platform to do well: stay light enough for reasonable endurance, be rigid enough that vibration wouldn't corrupt sensor data, be modular enough to repair in the field without a full rebuild, assemble quickly at a competition site, fly stably enough for autonomous mapping and detection, and stay within the competition's transport and weight rules. None of these goals point toward the single 'best' motor or the stiffest possible frame — they point toward a balanced platform, and balance is a much harder thing to design for than a single impressive number.\n\n![](/media/blog/image7b.webp)\n\n## Why We Landed on a Quadrotor X-Frame\n\nWe considered a few multirotor layouts before settling on a quadrotor in an X-configuration. Hexacopters and octocopters offer redundancy if a motor fails mid-flight, but they add weight, complexity, and more failure points in the wiring harness than we wanted to manage on a student team with limited maintenance time between test sessions. A quadrotor X-frame is mechanically simple, well understood by the flight controller firmware we're running, and easy enough to repair that a damaged arm doesn't take the aircraft out of commission for a week.\n\nThe frame itself is built from carbon fiber, chosen mainly for its strength-to-weight ratio and stiffness. A frame that flexes under load doesn't just waste energy — it also shows up as noise in the IMU and camera data, which is the last thing a perception pipeline needs to deal with. Carbon fiber's rigidity keeps that noise down without adding the weight that a comparably stiff aluminum frame would.\n\n![The quadrotor X-configuration on the bench, arms can be folded for transport.](/media/blog/image18.webp)\n\n## Designed to Come Apart\n\nCompetition days rarely go the way you rehearsed them, and neither does travel to a test site. A frame that can be broken down into its arms and central plate, packed into a case, and reassembled in the field in a matter of minutes has already saved us more than once — both from transport damage and from the kind of last-minute repair that would otherwise end a day of testing early. That modularity was a deliberate design constraint from the beginning, not something we added after the fact.\n\n## Choosing Motors and Propellers for the Mission, Not the Spec Sheet\n\nIt would have been simple to pick the motor-propeller combination with the highest thrust-to-weight ratio on paper. We didn't, because raw thrust isn't what the mission actually asks for. Most of a SUAS flight is spent in sustained hover and cruise — capturing mapping imagery, running detection, holding a stable platform for the camera — not in aggressive maneuvering. A motor that's slightly oversized relative to its propeller runs cooler and more efficiently at that cruise power setting, which matters far more over a fifteen-minute mission than a few extra grams of peak thrust.\n\nWe tested several motor-propeller pairings on the bench before settling on the current configuration, comparing hover efficiency in thrust per watt, motor temperature after sustained runs, and how responsive the pairing felt during manual control inputs. The photos below are from that testing — the same motor and propeller assembly mounted on the arm, and a closer look at the motor itself.\n\n![One of the brushless motor and carbon-fiber propeller assemblies used on the current airframe.](/media/blog/photo-motor-closeup.webp)\n\n## A Closer Look at the Mount\n\nVibration isolation between the motor and the arm turned out to matter more than we initially expected. Even a well-balanced propeller transmits some vibration into the frame, and if that vibration reaches the flight controller or camera mount unfiltered, it shows up downstream as noisy attitude estimates or blurred mapping imagery. Our current mount is a straightforward rigid clamp, which has worked well enough for the missions we've flown so far, but it's one of the components we're actively looking at improving — more on that at the end of this post.\n\n![Motor and propeller assembly mounted on the carbon-fiber arm during ground testing.](/media/blog/photo-motor-mount-1.webp)\n\n## Powering the Aircraft: Battery Configuration\n\nThe aircraft runs on a lithium-ion battery pack arranged in a 6S2P configuration — six groups of cells in series for voltage, with two cells in parallel within each group for extra capacity. That arrangement gives us a nominal voltage in the low 20s and enough capacity for a full mission with a reasonable safety margin, while staying within the pack weight the competition's transport rules allow. Battery placement also has a real effect on flight quality: keeping the pack's weight centered close to the aircraft's center of gravity noticeably improves how predictably the aircraft responds to control inputs, especially during the slower, more deliberate maneuvers mapping and detection require.\n\n![The battery pack used on the current airframe, alongside its measured specifications.](/media/blog/image8.webp)\n\n## From Battery to Everything Else\n\nRaw battery voltage isn't something you can hand directly to a companion computer or a camera — different subsystems on the aircraft need different, cleanly regulated voltages, and they need those voltages to stay stable even as the propulsion system's current draw swings around during flight. Our power architecture routes battery power through dedicated regulation stages before it reaches the flight controller, companion computer, camera system, and telemetry radio, so that a current spike from the motors doesn't show up as a voltage dip on a sensitive sensor line. Getting this separation right early saved us a number of hard-to-diagnose glitches later in development — the kind where a subsystem intermittently resets and nobody can immediately say why.\n\n## Trade-offs We're Still Weighing\n\nNone of this is finished. We're currently weighing a stiffer, slightly heavier motor mount against the vibration-isolation benefits it would bring to the camera and IMU. We're also looking at whether a marginally larger propeller, paired with a lower KV motor, would improve cruise efficiency further without hurting control authority during obstacle-avoidance maneuvers — a trade we haven't fully tested yet. And longer term, the propulsion electronics themselves are a target for in-house development, which we cover in more depth in the electrical systems post later in this series.\n\nNone of these are dramatic changes, and that's somewhat the point — at this stage in the platform's development, most of the remaining gains are in refinement rather than redesign.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Creating High-Resolution Aerial Maps for Autonomous Missions",
+        "slug": "creating-high-resolution-aerial-maps-for-autonomous-missions",
+        "date": "25 May 2026",
+        "read_time": "9 min read",
+        "category": "Software",
+        "image": "/media/blog/image10.webp",
+        "excerpt": "Situational awareness starts with a good map. Here's how UART's UAV turns hundreds of overlapping aerial photos into one geo-referenced map of the mission area…",
+        "authors": [
+          "Digonta Karmaker",
+          "Nusrat Jahan Ananya",
+          "Md Shazan Mahmud Arpon"
+        ],
+        "body": "![An overlapping aerial frame captured mid-mission — the raw material every stitched map is built from.](/media/blog/image10.webp)\n\n## A Map Is a Prerequisite, Not a Deliverable\n\nIt's tempting to think of the mission map as an output the team hands in at the end — a nice picture to include in the final report. In practice, it's closer to a prerequisite: the ground control station, the payload-delivery planning, and the mission review all depend on having an accurate, unified picture of the area the aircraft just flew over. If the map is distorted or misaligned, every decision built on top of it inherits that error.\n\nDuring flight, the aircraft captures overlapping frames continuously while logging precise GPS position for each one. The real engineering work happens afterward, turning that stack of individually unremarkable photos into a single, geometrically accurate map.\n\n## From Overlapping Frames to One Continuous Image\n\nA single aerial photo only shows a small slice of the mission area, and adjacent photos rarely line up perfectly on their own — slight changes in altitude, heading, and camera angle between frames mean the raw images need real geometric correction before they can be joined. Our pipeline detects matching visual features between neighboring frames, uses those matches to figure out how each image needs to be warped and aligned relative to its neighbors, and then blends the results together so the seams between original photos aren't visible in the final map.\n\nThe genuinely hard part isn't any single step in that process — feature matching and image warping are well-studied problems — it's making the whole chain hold together reliably across a fifteen-minute flight with variable lighting, without a human manually correcting bad matches partway through.\n\n## Why GPS Tagging Matters as Much as the Stitching Itself\n\nA visually seamless map that isn't positioned correctly in the real world is close to useless for mission planning — it might look right, but a point on the map wouldn't correspond to an actual GPS coordinate on the ground. We anchor every frame to its logged GPS position before stitching, which lets the final map preserve real-world coordinates rather than just visual continuity. That geo-referencing step is really what separates a mission-usable map from a nice-looking photo collage, and it's the piece we've spent the most time validating against known survey points on our test field.\n\n## What Actually Breaks in the Field\n\nAerial imagery captured outdoors is rarely as clean as the test data we develop against indoors. Shifting cloud cover changes exposure mid-flight; low sun angles create long, moving shadows that confuse feature matching between frames; and even small amounts of motion blur from wind gusts can throw off alignment in ways that are hard to notice until the final map shows a visible seam. We've had to build in exposure normalization across frames, automatic rejection of badly blurred images before they enter the stitching pipeline, and extra weighting in overlap regions specifically to avoid visible seams where two frames meet.\n\nNone of these fixes were obvious in advance — most came from looking at a bad map after a test flight, tracing the artifact back to a specific frame or lighting condition, and adjusting the pipeline accordingly. That iterative, mostly reactive process is a fairly accurate description of how most of this pipeline was actually built.\n\n## Where the Map Goes From Here\n\nOnce generated, the map becomes the shared reference point for the rest of the mission — the ground control station displays it, detected targets from the perception pipeline get placed on it by coordinate, and it becomes the basis for the mission summary at the end of a flight. Right now this happens as a post-processing step after landing rather than in real time, which is the single biggest limitation we're working to remove.\n\n## Limitations We're Working Through\n\nThe current pipeline runs after the aircraft has landed, largely because in-flight stitching at this resolution is more computationally demanding than our companion computer can currently sustain alongside detection and obstacle avoidance running at the same time. Moving toward incremental, in-flight stitching — even a lower-resolution live version, with the full-resolution map generated afterward — is our next major goal for this part of the system. We're also looking at whether RTK-corrected GPS would tighten our geo-referencing accuracy enough to justify the added hardware complexity, which is something we haven't fully tested yet.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Engineering a Reliable Payload Delivery Mechanism for Autonomous UAV Missions",
+        "slug": "engineering-a-reliable-payload-delivery-mechanism-for-autonomous-uav-m",
+        "date": "17 May 2026",
+        "read_time": "7 min read",
+        "category": "Mechanical",
+        "image": "/media/blog/blog11-ws-2.webp",
+        "excerpt": "How a compact dual-spool payload deployment system improves accuracy, reliability, and mission safety during autonomous aerial operations.",
+        "authors": [
+          "Digonta Karmaker",
+          "Probin Chandra Nath",
+          "Adnan Mohammad Salauddin"
+        ],
+        "body": "![Early testing of the payload mechanism, evaluating stable hover behavior during deployment.](/media/blog/blog11-ws-1.webp)\n\n## Why Payload Delivery Is More Challenging Than It Looks\n\nOne of the defining tasks in the SUAS mission is delivering a payload accurately to a designated location — on paper, a single line item next to mapping and target detection, but in practice one of the harder problems on the whole aircraft. The objective sounds simple: get something from the aircraft to the ground, at the right spot. Executing that consistently from a flying platform, with no one at the controls, is a different matter entirely.\n\nThe aircraft has to hold a stable hover in whatever wind is present that day, lower the payload smoothly enough that it doesn't swing into the airframe or drift off target, and do all of this while the flight controller is simultaneously managing position hold and the companion computer is still tracking the mission below. A payload mechanism that works perfectly on a bench, disconnected from all of that, can still fail in the air if it disturbs the aircraft's balance or reacts too slowly to matter.\n\n## Designing Around Simplicity and Reliability\n\nEarly in the design process we considered more elaborate release mechanisms — servo-actuated latches, multi-stage winches, spring-assisted drops — before settling on something considerably simpler. The final mechanism consists of two independently driven 50 mm spools, each powered directly by a dedicated gear motor, with no intermediate gearbox or clutch between the motor and the spool.\n\nThat direct-drive simplicity was a deliberate trade-off. Every additional moving part is another point of failure and another thing that can jam mid-mission, and a competition run doesn't pause for the team to troubleshoot a stuck mechanism mid-flight. By keeping the drivetrain as short as possible, we get a system that's easier to inspect, easier to repair between flights, and considerably more predictable under real-world wear than a more mechanically complex alternative would have been.\n\n![The dual-spool payload mechanism, showing the two independently driven gear motors and spool assembly.](/media/blog/blog11-ws-2.webp)\n\n## A Controlled Descent Instead of a Free Fall\n\nSimply dropping a payload from altitude is the easiest thing to build and the least reliable thing to fly. Instead, our mechanism lowers the payload gradually on its tether while the aircraft holds a stable hover overhead, giving the system time to damp out any swing before the payload reaches the ground.\n\nThis controlled-descent approach directly improves placement accuracy — a payload released in free fall inherits whatever drift or oscillation the aircraft has at that instant, while a slowly lowered payload settles into a much more predictable path. It also gives the mission software a window to abort or adjust if something looks wrong during deployment, rather than committing to an irreversible drop the moment the command is given.\n\n## Compact Enough to Fit the Airframe\n\nNone of this is useful if the mechanism doesn't fit on the aircraft without compromising everything else. The payload module mounts beneath the lower chassis using lightweight PETG retaining frames, chosen specifically because they're easy to iterate on and cheap enough to reprint after a hard landing without holding up the rest of the team.\n\nPlacement mattered as much as the mechanism itself. Mounted low and central, the module keeps the aircraft's center of gravity close to where the airframe was designed around, while still leaving clearance for the landing gear and the downward-facing sensors used for mapping and target detection.\n\n![The payload module mounted beneath the airframe's lower chassis using PETG retaining frames.](/media/blog/blog11-ws-4-k.webp)\n\n## From CAD Design to Physical Integration\n\nLike every subsystem on this aircraft, the mechanism started in CAD long before it touched the airframe. We modeled the spool geometry, motor mounts, and tether routing digitally first, checking clearances against the rest of the airframe before committing to a physical build — a step that caught several interference issues with the landing gear and payload bay walls that would have been far more expensive to discover after fabrication.\n\nOnce the design cleared CAD review, integration testing on the physical aircraft verified the things a model can't fully predict: spool operation under real motor load, tether behavior during actual descent, and fit tolerances once every part had gone through fabrication rather than existing as an idealized digital surface.\n\n![The payload mechanism during integration testing on the physical airframe, verifying clearances and spool operation.](/media/blog/blog11-ws-5.webp)\n\n## Built for Repeatable Mission Performance\n\nA mechanism that works once isn't the same as one that works every time, and repeatability was the real target throughout this design process. The payload delivery system doesn't operate in isolation — it works as part of the complete autonomous platform, triggered by the mission software once the aircraft has confirmed it's in position, and it has to perform the same way on flight fifty as it did on flight one.\n\nBalancing simplicity, weight, and deployment accuracy the way we did here is what makes that repeatability possible. A more complex mechanism might have offered marginally better precision in ideal conditions, but the direct-drive, dual-spool design has proven itself to be the version the team can trust to work the same way across an entire competition day, flight after flight.\n\n![The completed payload delivery system, integrated and ready for repeated mission testing.](/media/blog/blog11-ws-6.webp)",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Designing Safe Navigation: LiDAR-Based Obstacle Avoidance",
+        "slug": "designing-safe-navigation-lidar-based-obstacle-avoidance",
+        "date": "20 April 2026",
+        "read_time": "8 min read",
+        "category": "Software",
+        "image": "/media/blog/lidar.webp",
+        "excerpt": "Autonomy is only valuable if it's safe. Here's how UART's UAV uses LiDAR to detect obstacles in real time and adjust its own flight path — and the tuning process behind getting that balance right.",
+        "authors": [
+          "Ahmed Junaed",
+          "Nusrat Jahan Ananya",
+          "Md Shazan Mahmud Arpon"
+        ],
+        "body": "![The fully assembled quadrotor on the bench, alongside its ground station controller, ahead of a test session.](/media/blog/lidar.webp)\n\n## Why We Couldn't Assume a Clear Flight Path\n\nA fully autonomous mission can't rely on the assumption that the flight area is perfectly clear of obstacles. Trees grow, temporary structures get put up between practice sessions, and mission areas at a competition site are rarely surveyed as thoroughly as we'd like in advance. If the aircraft is going to fly without a safety pilot correcting its path in real time, it needs its own way to sense what's immediately around it and react — without waiting on a command from the ground.\n\n## Why LiDAR Over a Camera-Based Approach\n\nWe considered camera-based obstacle detection before settling on a dedicated 2D LiDAR sensor, and the deciding factor was consistency. A camera-based approach is sensitive to lighting — exactly the kind of shifting outdoor conditions our mapping pipeline already has to work around — while LiDAR returns direct, reliable distance measurements regardless of whether the sky is clear or overcast. For a safety-critical system that has to work the same way at 9 a.m. and 3 p.m., that consistency mattered more to us than the richer semantic information a camera could theoretically provide.\n\nThe sensor continuously scans the space immediately around the aircraft and feeds distance and angle measurements directly into the flight controller's safety logic — a path deliberately kept short and simple, since this is the one subsystem on the aircraft we didn't want depending on the companion computer staying responsive under load.\n\n## The Logic Behind the Reaction\n\nThe avoidance behavior itself follows a straightforward, safety-first rule: if anything enters the aircraft's defined safety margin, the flight controller adjusts the current trajectory immediately, re-checks the surrounding space, and only resumes toward the original waypoint once the obstacle has cleared. Keeping this logic simple was a deliberate choice — a safety system is not the place to introduce complexity that's hard to verify.\n\n## Getting the Sensitivity Right Took Longer Than Expected\n\nAn obstacle-avoidance system that reacts too cautiously will interrupt a mission constantly over obstacles that were never actually a threat, while one that reacts too late defeats the entire purpose of having it. Tuning that balance took considerably more iteration than we initially budgeted for. We started by bench-testing the sensor's actual range and refresh rate against the manufacturer's stated specifications, which weren't quite identical in practice. From there we ran a series of simulated obstacle encounters before ever testing with a real obstacle in the aircraft's path, and only gradually reduced the safety margin as we built confidence in the system's response time — logging every avoidance event along the way so we could review exactly how the aircraft reacted after each test flight, rather than relying on our impression of what happened in the moment.\n\n## Tuning Still in Progress\n\nThe current 2D LiDAR configuration gives the aircraft awareness in a single scanning plane, which is a meaningful limitation — an obstacle slightly above or below that plane won't be detected until it's much closer than we'd like. Moving to a 3D LiDAR configuration, or fusing the existing 2D data with the onboard camera for out-of-plane awareness, is the next real step for this subsystem. We're also still working on predictive path planning for obstacles that are themselves moving, which the current reactive-only logic doesn't handle particularly well. Safe autonomy isn't something we consider finished at any point — every test flight gives us another data point to refine the system against.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Teaching Our UAV to See: Zero-Shot Object Detection",
+        "slug": "teaching-our-uav-to-see-zero-shot-object-detection",
+        "date": "18 April 2026",
+        "read_time": "11 min read",
+        "category": "Software",
+        "image": "/media/blog/image2.webp",
+        "excerpt": "Traditional object detection needs thousands of labeled images per target. Here's why UART built its perception pipeline around zero-shot, language-guided detection instead…",
+        "authors": [
+          "Fahad Rahaman",
+          "Ahmed Junaed",
+          "Digonta Karmaker"
+        ],
+        "body": "![Live onboard detection output — the model locates mission targets directly from a text prompt, with no fixed set of trained classes.](/media/blog/image3-c7xqf.webp)\n\n## The Problem with Training a Model for a Competition\n\nThe SUAS mission asks the aircraft to identify specific ground targets, and the obvious way to do that is to train an object detector on labeled examples of those targets. The trouble is timing: mission targets and their exact appearance are often finalized close to competition day, which leaves little room for the weeks of data collection and labeling a conventional detector needs before it's reliable. Retraining from scratch every time a target changes is a real cost, not just an inconvenience, for a small student team with limited compute and limited time between practice flights.\n\nWe wanted a perception system that could adapt to a new or refined target description in the time it takes to edit a line of text, not the time it takes to collect and label a new dataset. That requirement is what led us to zero-shot, language-guided detection instead of a conventional trained classifier.\n\n## How Zero-Shot Detection Actually Works\n\nRather than learning a fixed set of object categories from labeled examples, a zero-shot detector is trained to understand the relationship between images and natural-language descriptions in general, and then applies that understanding to whatever prompt it's given at inference time. Give it the word 'tent,' and it looks for image regions that match the visual concept of a tent — without ever having seen a single labeled example of a tent during its own training. That's a meaningfully different capability from a conventional detector, which can only recognize the exact categories it was trained on.\n\nWe settled on Grounding DINO V2 for this role after comparing it against a few alternatives, largely because of its strong open-vocabulary detection accuracy and because it runs efficiently enough on our companion computer's Jetson-class hardware to keep up with live video during a mission, rather than requiring us to batch-process footage after the flight.\n\n![The Grounding DINO architecture — a text backbone and image backbone feed a shared feature enhancer and cross-modality decoder, producing detections directly from a language prompt rather than a fixed class list. (Figure adapted from the Grounding DINO paper.)](/media/blog/image2.webp)\n\n## Writing Prompts That Actually Work in the Field\n\nPrompt design turned out to be less trivial than we expected. A prompt like 'person' is often too broad and picks up background clutter; something overly specific like 'person lying face-down wearing a red shirt' can miss the target entirely if the actual scene differs even slightly from the wording. We ended up iterating on prompts the same way you'd tune any other model parameter — testing variations like 'mannequin,' 'human dummy,' and 'person lying on the ground' against the same footage, and keeping whichever phrasing produced the most consistent detections across different lighting and angles. It's a strange kind of engineering work, closer to writing careful documentation than to traditional model tuning, but it has a very real effect on detection reliability.\n\n## Filtering Out the Noise\n\nA raw detection isn't automatically a trustworthy one. Outdoor lighting changes constantly, shadows can look uncomfortably similar to real objects from directly overhead, and a single frame can produce a confident-looking false positive that the very next frame contradicts. We apply confidence thresholding to drop low-certainty detections, non-maximum suppression to collapse duplicate boxes around the same object, and a temporal consistency check across consecutive frames so that a detection has to persist for more than an instant before the mission software treats it as real. None of these techniques are novel on their own, but combined they've noticeably reduced the false-positive rate we were seeing in early field tests.\n\n## Turning a Detection into a Decision\n\nFinding an object in a video frame is only useful once its location is tied back to something the mission software can act on. Every confirmed detection is paired with the aircraft's GPS position and camera orientation at the moment of capture, which lets us place the target on the mission map, feed it into payload-delivery planning, and include it in the final mission report — turning a bounding box on a screen into a real-world coordinate the rest of the system can use.\n\n## Where the Model Still Struggles\n\nWe want to be honest about the limits of this approach rather than presenting it as a solved problem. Detection accuracy still drops noticeably in low-contrast conditions like overcast midday light with minimal shadow definition, and the model occasionally confuses visually similar objects when a prompt is ambiguous — a folded tarp has, on more than one test flight, been flagged with moderate confidence as a tent. Inference speed on the companion computer is workable but not fast enough yet for us to run detection at full camera frame rate without dropping frames, which is a real constraint during faster passes over the mission area.\n\nOur next round of work focuses on faster onboard inference, more disciplined prompt testing across a wider range of lighting conditions, and combining detection confidence over multiple frames more rigorously rather than relying on a simple persistence check. Zero-shot detection has already saved us a huge amount of dataset work, but it isn't a shortcut around careful testing — if anything, it moves the hard work from data labeling to prompt and pipeline validation.",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      },
+      {
+        "title": "Designing the Airframe: Building the Foundation of an Autonomous UAV",
+        "slug": "designing-the-airframe-building-the-foundation-of-an-autonomous-uav",
+        "date": "2 April 2026",
+        "read_time": "8 min read",
+        "category": "Mechanical",
+        "image": "/media/blog/image4.webp",
+        "excerpt": "An inside look at how the airframe balances structural strength, lightweight construction, modularity, and maintainability for autonomous missions.",
+        "authors": [
+          "Muktaderul Islam",
+          "Digonta Karmaker",
+          "Adnan Mohammad Salauddin"
+        ],
+        "body": "![Early structural development of the quadcopter airframe, showing the central hub and arm geometry before hardware integration.](/media/blog/lidar.webp)\n\n## Every Autonomous Mission Starts with the Airframe\n\nBefore a single line of navigation code runs or a camera captures its first frame, the aircraft needs somewhere to put all of that hardware — and somewhere rigid enough that it keeps working after the fiftieth hard landing, not just the first. The airframe is the structural backbone of the UAV: it carries the propulsion system, the flight controller and companion computer, the battery, the sensor suite, and the payload mechanism, all while being the one component every other subsystem quite literally depends on. If the frame flexes under load, vibrates at the wrong frequency, or comes apart during a rough landing, none of the software sophistication elsewhere on the aircraft matters.\n\nFor our SUAS 2026 platform, the airframe requirements were shaped directly by the mission profile described in the first post of this series — an aircraft that has to hover stably for payload deployment, carry a companion computer and LiDAR without excess vibration, and survive a full competition season of repeated test flights without the team rebuilding it between runs. That meant starting the frame design from mission requirements rather than from an off-the-shelf kit and hoping everything would fit.\n\n## Balancing Strength and Weight\n\nEvery gram added to the frame is a gram subtracted from flight time, so weight and stiffness were in constant tension throughout the design process. We used lightweight composite and 3D-printed structural components wherever the load path allowed it, reserving heavier material only for the high-stress joints — the motor mounts and the arm-to-hub junctions — where flex would translate directly into instability or vibration at the sensors.\n\nGetting this balance wrong in either direction causes real problems. Too much mass shortens endurance and slows the aircraft's response to obstacle-avoidance commands; too little stiffness lets the arms flex under motor torque, which shows up downstream as noisy IMU readings and a shakier video feed. We iterated through several arm cross-sections and hub designs on the bench, testing each for deflection under simulated thrust loads before committing to a layout, so that the final frame is as light as we could make it without giving up the rigidity the flight controller depends on.\n\n![The assembled airframe on the bench, showing the central hub, carbon arms, and motor mounts before final wiring.](/media/blog/image4.webp)\n\n## Designed for Modularity\n\nThe same philosophy that shaped our software architecture — independent subsystems that can be debugged and replaced without taking down the rest of the aircraft — carried over directly into the mechanical design. Each major subsystem on the frame is mounted as its own module: the battery tray, the companion-computer plate, the payload bay, and the sensor mounts can all be removed, serviced, or swapped independently, without disturbing the rest of the airframe.\n\nThis mattered more than it might sound like on paper. During a competition season, something always needs attention between flights — a motor that's running hot, a bracket that cracked on a hard landing, a sensor that needs recalibrating. A frame built as one fused structure means every one of those fixes turns into a partial teardown. Ours doesn't: a cracked arm mount can be swapped in minutes, and a companion-computer upgrade doesn't require touching the payload bay at all.\n\n![Modular mounting points allow individual arms and subsystem trays to be removed and serviced independently.](/media/blog/p1.webp)\n\n## Easy Transportation and Assembly\n\nA competition-ready UAV also has to survive being packed into a car, carried across a field, and reassembled quickly at the flight line — and that requirement shaped the frame just as much as flight performance did. The arms fold or detach for transport, and every mechanical and electrical connection was designed around quick-release fittings and keyed connectors rather than fasteners that need tools.\n\nIn practice, that means the team can break the aircraft down after a test flight, drive it back to the lab, and have it back in the air the next day without a lengthy re-integration process. It also matters on competition day itself, when setup time is limited and there's no substitute for an airframe that goes from case to flight-ready in a predictable, repeatable sequence.\n\n![The airframe partially disassembled for transport, with arms detached and stowed alongside the central hub.](/media/blog/p2.webp)\n\n## Supporting Autonomous Operations\n\nAutonomy places demands on the airframe that a manually piloted aircraft never has to meet. Every autonomous decision the aircraft makes — where it thinks it is, what it detects below, whether an obstacle is closing in — starts with sensor data, and that data is only as good as the physical platform it's captured from. A frame that transmits motor vibration into the IMU or lets the camera mount shift mid-flight quietly corrupts the inputs that the navigation and perception pipelines depend on.\n\nWe designed the frame to be as rigid and vibration-isolated as the weight budget allowed, specifically so that the GPS, IMU, camera, and LiDAR data feeding the flight controller and companion computer stay clean under real flight loads, not just on a static bench test. A stable physical platform is what lets the rest of the autonomy stack trust its own sensors — without that trust, no amount of software tuning can make the aircraft behave predictably.\n\n![Close-up of a structural joint designed to minimize vibration transfer to the sensor mounts above.](/media/blog/p3.webp)\n\n## Future Improvements\n\nThe current airframe is a solid foundation, not a finished design — which is exactly the attitude the rest of this series has taken toward the whole platform. We're already looking at further weight reduction through revised arm cross-sections, additional structural testing to push the strength-to-weight ratio further, and tighter integration between the frame and the subsystems that mount to it, so that future upgrades to the payload mechanism, sensor suite, or power system require even less rework of the surrounding structure.\n\n![The fully assembled airframe, ready for integration testing with propulsion, avionics, and payload systems installed.](/media/blog/blog10-ws-1.webp)",
+        "video": {
+          "title": "",
+          "url": "",
+          "poster": ""
+        }
+      }
+    ]
+  },
+  "advisors_section": {
+    "title": "Guided by Excellence",
+    "subtitle": "The guiding minds behind our success — providing knowledge, direction, and invaluable experience."
+  },
+  "advisors_mentioned": [
+    {
+      "name": "Dr. Md. Abul Kashem Mia",
+      "role": "Advisor",
+      "position": "Vice Chancellor, UIU",
+      "bio": "Providing visionary leadership and institutional support to foster innovation and excellence within the UART Robotics Team.",
+      "image": "/media/advisors/abul-kashem-mia.webp",
+      "email": "akmia@cse.uiu.ac.bd",
+      "linkedin": "https://www.linkedin.com/in/abul-kashem-mia-45136814"
+    },
+    {
+      "name": "Dr. A.K.M. Muzahidul Islam",
+      "role": "Director",
+      "position": "Professor, Dept. of CSE",
+      "bio": "Leading comprehensive research strategies grounded in decades of specialized experience.",
+      "image": "/media/advisors/muzahidul-islam.webp",
+      "email": "muzahid@cse.uiu.ac.bd",
+      "linkedin": "https://www.linkedin.com/in/profdrmuzahid"
+    },
+    {
+      "name": "Dr. Riasat Azim",
+      "role": "Mentor",
+      "position": "Assistant Professor, Dept. of CSE",
+      "bio": "Specializing in designing and deploying computer vision and machine learning solutions for complex, dynamic environments.",
+      "image": "/media/advisors/riasat-azim.webp",
+      "email": "riasat@cse.uiu.ac.bd",
+      "linkedin": "https://www.linkedin.com/in/riasat-azim-23812356"
+    },
+    {
+      "name": "Mr. Azizur Rahman Anik",
+      "role": "Mentor",
+      "position": "Lecturer, Dept. of CSE",
+      "bio": "Expert in applied machine learning and computer vision for real-time spatial analysis and object recognition.",
+      "image": "/media/advisors/azizur-rahman-anik.webp",
+      "email": "azizur@cse.uiu.ac.bd",
+      "linkedin": "https://www.linkedin.com/in/azizur-rahman-anik-056220260"
+    }
+  ],
+  "team_section": {
+    "title": "Architects of Flight",
+    "subtitle": "A diverse group of engineers, researchers, and innovators working together to define the future of autonomous systems.",
+    "filters": [
+      "All Team",
+      "Leadership",
+      "Electrical",
+      "Mechanical",
+      "Software & Navigation",
+      "R&D",
+      "Web & Communication",
+      "PR & Marketing"
+    ],
+    "members": [
+      {
+        "name": "T M Al Anam",
+        "badge": "Team Lead",
+        "team": "Electrical Team",
+        "department": "Department of CSE",
+        "image": "/media/team/t-m-al-anam.webp",
+        "email": "tmukit@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/tmalanam"
+      },
+      {
+        "name": "Ahmed Junaed",
+        "badge": "Co-Team Lead",
+        "team": "Software & Navigation Team",
+        "department": "Department of CSE",
+        "image": "/media/team/ahmed-junaed.webp",
+        "email": "ajunaed.work@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/ajunaed/"
+      },
+      {
+        "name": "Fahad Rahaman",
+        "badge": "Sub Team Lead",
+        "team": "Software & Navigation Team & R&D Team",
+        "department": "Department of CSE",
+        "image": "/media/team/fahad-rahaman.webp",
+        "email": "fahadrahman020@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/fahad-rahman-ovi"
+      },
+      {
+        "name": "Md Ifta Faisal",
+        "badge": "Sub Team Lead",
+        "team": "Web & Communication Team",
+        "department": "Department of CSE",
+        "image": "/media/team/md-ifta-faisal.webp",
+        "email": "iftafaisal759@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/ifta-faisal-030738255"
+      },
+      {
+        "name": "Muktaderul Islam",
+        "badge": "Sub Team Lead",
+        "team": "Mechanical Team",
+        "department": "Department of CSE",
+        "image": "/media/team/muktaderul-islam.webp",
+        "email": "mislam222147@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/muktaderul-islam-17a714357/"
+      },
+      {
+        "name": "Maysoon Zahir",
+        "badge": "Sub Team Lead",
+        "team": "PR & Marketing Team & R&D Team",
+        "department": "Department of Data Science",
+        "image": "/media/team/maysoon-zahir.webp",
+        "email": "mzahir2520045@bsds.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/maysoon-zahir-79b643242"
+      },
+      {
+        "name": "Dip Adhikary",
+        "badge": "Member",
+        "team": "PR & Marketing Team",
+        "department": "Department of EEE",
+        "image": "/media/team/dip-adhikary.webp",
+        "email": "adhdip10@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/dip-adhikary-141917335"
+      },
+      {
+        "name": "Digonta Karmaker",
+        "badge": "Member",
+        "team": "Mechanical Team & Software & Navigation Team",
+        "department": "Department of EEE",
+        "image": "/media/team/digonta-karmaker.webp",
+        "email": "dkarmaker2330144@bseee.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/digonta-karmaker-72930a37b"
+      },
+      {
+        "name": "Khalid Hasan Talha",
+        "badge": "Member",
+        "team": "Mechanical Team",
+        "department": "Department of EEE",
+        "image": "/media/team/khalid-hasan-talha.webp",
+        "email": "ktalha181034@bseee.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/khalid-hasan-talha-81597018b"
+      },
+      {
+        "name": "Adnan Mohammad Salauddin",
+        "badge": "Member",
+        "team": "Mechanical Team",
+        "department": "Department of CSE",
+        "image": "/media/team/adnan-mohammad-salauddin.webp",
+        "email": "adnanmohammad546@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/adnan-sohag-76b376276"
+      },
+      {
+        "name": "Probin Chandra Nath",
+        "badge": "Member",
+        "team": "Electrical and Mechanical Team",
+        "department": "Department of EEE",
+        "image": "/media/team/probin-chandra-nath.webp",
+        "email": "",
+        "linkedin": "https://www.linkedin.com/in/probin-nath-032985343"
+      },
+      {
+        "name": "Md. Israfil Hossain",
+        "badge": "Member",
+        "team": "R&D Team & Web & Communication Team",
+        "department": "Department of CSE",
+        "image": "/media/team/md-israfil-hossain.webp",
+        "email": "mhossain223585@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/md-israfil-hossain-869851193"
+      },
+      {
+        "name": "Abdur Rahman",
+        "badge": "Member",
+        "team": "Electrical Team",
+        "department": "Department of EEE",
+        "image": "/media/team/abdur-rahman.webp",
+        "email": "rashedur2545@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/abdur-rahman-rashed"
+      },
+      {
+        "name": "Md. Biplob",
+        "badge": "Member",
+        "team": "R&D Team & Web & Communication Team",
+        "department": "Department of CSE",
+        "image": "/media/team/md-biplob.webp",
+        "email": "mbiplob223592@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/mdbiplob"
+      },
+      {
+        "name": "Anika Noyshin Orthy",
+        "badge": "Member",
+        "team": "Electrical Team & PR & Marketing Team",
+        "department": "Department of EEE",
+        "image": "/media/team/anika-noyshin-orthy.webp",
+        "email": "aorthy2330060@bseee.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/anika-noyshin-orthy-280680242"
+      },
+      {
+        "name": "Nusrat Jahan Ananya",
+        "badge": "Member",
+        "team": "Software & Navigation Team",
+        "department": "Department of CSE",
+        "image": "/media/team/nusrat-jahan-ananya.webp",
+        "email": "nananya2430669@bscse.uiu.ac.bd",
+        "linkedin": ""
+      },
+      {
+        "name": "Md Bahauddin Sheik Bahar",
+        "badge": "Member",
+        "team": "Web & Communication Team & PR & Marketing Team",
+        "department": "Department of CSE",
+        "image": "/media/team/md-bahauddin-sheik-bahar.webp",
+        "email": "mbahar223291@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/bahauddin-sheik-bahar-6776ba152"
+      },
+      {
+        "name": "Sumaiya Sadika",
+        "badge": "Member",
+        "team": "R&D Team",
+        "department": "Department of CSE",
+        "image": "/media/team/sumaiya-sadika.webp",
+        "email": "ssadika2330926@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/sumaiya-sadika-a48b54293"
+      },
+      {
+        "name": "Mobassir Hossain Shahad",
+        "badge": "Member",
+        "team": "Electrical Team",
+        "department": "Department of EEE",
+        "image": "/media/team/mobassir-hossain-shahad.webp",
+        "email": "mshahad2330059@bseee.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/mobassir-hossain-shahad-367871392"
+      },
+      {
+        "name": "Md Shazan Mahmud Arpon",
+        "badge": "Member",
+        "team": "Software & Navigation Team",
+        "department": "Department of CSE",
+        "image": "/media/team/md-shazan-mahmud-arpon.webp",
+        "email": "marpon2410351@bscse.uiu.ac.bd",
+        "linkedin": "https://www.linkedin.com/in/md-shazan-mahmud-arpon"
+      },
+      {
+        "name": "Najifa Nawar",
+        "badge": "Member",
+        "team": "R&D Team",
+        "department": "Department of CSE",
+        "image": "/media/team/najifa-nawar.webp",
+        "email": "nawarnajifa32@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/najifa-nawar-b21137403"
+      }
+    ]
+  },
+  "join_section": {
+    "label": "UIU Aerial Robotics Team Recruitment 2027",
+    "title": "UIU Aerial Robotics Team is recruiting!",
+    "description": "Are you passionate about Aerial Robotics, Drone Technology, Autonomous Systems, and Research? Curious about shaping the future of aerial innovation? This is your chance to get involved! We are looking for dedicated and motivated individuals to join our team and contribute to the continuous development of advanced aerial robotics platforms. Together, we design, build, and optimize cutting-edge drones for research, innovation, and competitive challenges.",
+    "apply_label": "Apply now",
+    "apply_url": "",
+    "positions_title": "We are looking for members with the following skills",
+    "positions_note": "Students from all UIU departments are welcome.",
+    "positions": [
+      {
+        "name": "Web & Communication",
+        "description": "Build and maintain team website & all drone radio frequency (RF) devices",
+        "skills": [
+          "React",
+          "RF Systems",
+          "Telemetry"
+        ],
+        "open": true,
+        "requirements": [
+          "Design, build, and maintain the team's official website.",
+          "Manage and optimize long-range radio frequency (RF) communication links.",
+          "Optimize real-time telemetry and data downlink for the UAV.",
+          "Ensure reliable connection between ground station and aircraft."
+        ]
+      },
+      {
+        "name": "Mechanical",
+        "description": "3D design, fabrication & structural engineering",
+        "skills": [
+          "SolidWorks",
+          "Fusion 360",
+          "Blender3D"
+        ],
+        "open": true,
+        "requirements": [
+          "Basic mechanical knowledge (materials/instruments) is preferred."
+        ]
+      },
+      {
+        "name": "Electrical",
+        "description": "PCB design, circuits & embedded hardware",
+        "skills": [
+          "KiCad",
+          "Eagle",
+          "Altium"
+        ],
+        "open": true,
+        "requirements": [
+          "Experience with PCB design is a plus.",
+          "Knowledge of sensors and actuators."
+        ]
+      },
+      {
+        "name": "Software",
+        "description": "Robotics programming, control systems & AI",
+        "skills": [
+          "Python",
+          "C++",
+          "ROS"
+        ],
+        "open": true,
+        "requirements": [
+          "Experience with embedded systems.",
+          "Interest in computer vision or AI."
+        ]
+      },
+      {
+        "name": "Media & PR",
+        "description": "Branding, video production & social media",
+        "skills": [
+          "Photoshop",
+          "Premiere Pro",
+          "Figma"
+        ],
+        "open": true,
+        "requirements": [
+          "Photography and videography skills.",
+          "Graphic design experience is preferred.",
+          "Social media management skills."
+        ]
+      },
+      {
+        "name": "Research & Development",
+        "description": "Sponsorships, partnerships & external relations",
+        "skills": [
+          "Networking",
+          "Sponsorship",
+          "Event Planning"
+        ],
+        "open": true,
+        "requirements": [
+          "Ability to communicate and negotiate with sponsors and partners.",
+          "Experience in event coordination or campus outreach is a plus.",
+          "Strong interpersonal and presentation skills."
+        ]
+      }
+    ],
+    "reasons_title": "Build. Compete. Inspire.",
+    "reasons_note": "Join a family of passionate engineers and creators pushing the boundaries of what's possible.",
+    "reasons": [
+      {
+        "title": "Real-world experience",
+        "description": "Hands-on engineering on systems that compete internationally."
+      },
+      {
+        "title": "International competitions",
+        "description": "Represent Bangladesh & UIU."
+      },
+      {
+        "title": "Diverse collaboration",
+        "description": "Work alongside students from all departments and disciplines."
+      },
+      {
+        "title": "Skill development",
+        "description": "Gain technical and soft skills that employers value most."
+      },
+      {
+        "title": "Trophy cabinet",
+        "description": "Be part of a team with a proven record of achievement."
+      },
+      {
+        "title": "Industry network",
+        "description": "Connect with professionals, mentors, and sponsors."
+      }
+    ],
+    "steps_title": "How to apply",
+    "steps": [
+      {
+        "title": "Apply online",
+        "description": "Fill in the application form with your interests and background."
+      },
+      {
+        "title": "Review",
+        "description": "Our team reviews your application within 5 business days."
+      },
+      {
+        "title": "Interview",
+        "description": "Selected candidates are invited for a brief technical interview."
+      },
+      {
+        "title": "Welcome aboard!",
+        "description": "Successful applicants join sub-team orientation sessions."
+      }
+    ],
+    "form_title": "Ready to make history?",
+    "form_text": "Fill out the form and one of our team leads will reach out to you within 5 business days. Open to all UIU students regardless of department.",
+    "accepting": true
+  },
+  "sponsors_section": {
+    "title": "Proudly supported by",
+    "sponsors": [
+      {
+        "name": "Upgrade Energy",
+        "logo": "/media/sponsors/upgrade-energy.webp",
+        "url": ""
+      },
+      {
+        "name": "Amprius",
+        "logo": "/media/sponsors/amprius.webp",
+        "url": ""
+      },
+      {
+        "name": "About:Energy",
+        "logo": "/media/sponsors/about-energy.webp",
+        "url": ""
+      },
+      {
+        "name": "United International University",
+        "logo": "/media/sponsors/united-international-university.webp",
+        "url": ""
+      },
+      {
+        "name": "SolidWorks",
+        "logo": "/media/sponsors/solidworks.webp",
+        "url": ""
+      },
+      {
+        "name": "MATLAB",
+        "logo": "/media/sponsors/matlab.webp",
+        "url": ""
+      },
+      {
+        "name": "Autodesk",
+        "logo": "/media/sponsors/autodesk.webp",
+        "url": ""
+      },
+      {
+        "name": "Puku-ai",
+        "logo": "/media/sponsors/puku-ai.webp",
+        "url": ""
+      }
+    ],
+    "partner_title": "Become a strategic partner",
+    "partner_description": "Support the future of sustainable aviation and position your organization at the forefront of aerospace innovation. By partnering with us, you'll help shape the next generation of drone-powered aircraft.",
+    "benefits": [
+      {
+        "title": "Cutting-edge innovation",
+        "description": "Associate your brand with the latest breakthroughs in aerial robotics and autonomous systems."
+      },
+      {
+        "title": "Industry visibility",
+        "description": "Gain exposure across competitions, publications, social media, and our growing community."
+      },
+      {
+        "title": "Sustainable impact",
+        "description": "Support research that shapes the future of sustainable aviation and drone technology."
+      }
+    ],
+    "tiers": [
+      {
+        "name": "Bronze Partner",
+        "badge": "",
+        "perks": [
+          "Logo on website",
+          "Social media mention",
+          "Certificate of partnership"
+        ]
+      },
+      {
+        "name": "Silver Partner",
+        "badge": "Most popular",
+        "perks": [
+          "Logo on website & events",
+          "Social media features",
+          "Project updates & newsletter",
+          "Team presentation access"
+        ]
+      },
+      {
+        "name": "Gold Partner",
+        "badge": "",
+        "perks": [
+          "Prominent logo placement",
+          "Social media & press coverage",
+          "Meet & greet with the team",
+          "Named in all publications",
+          "Exclusive sponsor events"
+        ]
+      }
+    ],
+    "contact_note": "Whether you're interested in financial sponsorship, in-kind support, or technical collaboration, we'd love to discuss how we can work together to drive innovation in aerial robotics."
+  },
+  "contact_info": {
+    "address": "United International University, United City, Madani Ave 100ft, Dhaka, Bangladesh",
+    "maps_cta": "View on Google Maps →",
+    "email": "aerialrobotics@project.uiu.ac.bd",
+    "phone": "+880 1521-461598",
+    "maps_url": "https://maps.app.goo.gl/GYa86SyjURtjzo6S7"
+  },
+  "objective_section": {
+    "title": "Primary Objective",
+    "description": "The UIU Aerial Robotics Team (UART) is dedicated to developing intelligent autonomous aerial systems through innovation, engineering excellence, and hands-on research. Our current focus is competing in the Student Unmanned Aerial Systems (SUAS) 2026 competition, where we design, build, and validate advanced UAV technologies for complex real-world autonomous missions. Beyond competition, UART provides students with practical experience in aerospace engineering, embedded systems, artificial intelligence, computer vision, and autonomous flight while driving innovation in aerial robotics and representing Bangladesh on the global stage.",
+    "link_label": "Visit the SUAS competition",
+    "link_url": "https://suas-competition.org/competitions",
+    "image": "/media/site/suas.webp",
+    "video": {
+      "title": "Inside our drone",
+      "url": "/media/site/anatomy.mp4",
+      "poster": ""
+    }
+  },
+  "timeline_section": {
+    "title": "Mission timeline",
+    "items": [
+      {
+        "date": "September 2024",
+        "title": "Team formation",
+        "description": "The UIU Aerial Robotics Team (UART) was established to develop autonomous UAV technologies and represent Bangladesh in international aerial robotics competitions."
+      },
+      {
+        "date": "March 2025",
+        "title": "Project initiation",
+        "description": "System architecture, mission requirements, and UAV design concepts were finalized, marking the beginning of hardware and software development."
+      },
+      {
+        "date": "November 2025",
+        "title": "Prototype development",
+        "description": "Completed the first fully integrated prototype, validating the airframe, propulsion system, avionics, and autonomous flight architecture."
+      },
+      {
+        "date": "May 2026",
+        "title": "Flight testing",
+        "description": "Successfully demonstrated autonomous waypoint navigation, survey mapping, AI integration, and long-endurance flight through extensive field testing."
+      },
+      {
+        "date": "July 2026",
+        "title": "Flight readiness review",
+        "description": "Successfully submitted the SUAS 2026 Flight Readiness Review (FRR) and secured a position in the official competition flight order."
+      },
+      {
+        "date": "September 2026",
+        "title": "SUAS 2026",
+        "description": "Representing Bangladesh at the Student Unmanned Aerial Systems (SUAS) 2026 competition in Tulsa, Oklahoma, USA, showcasing our autonomous UAV platform on the international stage."
+      }
+    ]
+  },
+  "gallery_section": {
+    "title": "Our moments",
+    "subtitle": "Field tests, workshops and the people behind them.",
+    "items": [
+      {
+        "image": "/media/gallery/team.webp",
+        "caption": "Annual Team Meeting"
+      },
+      {
+        "image": "/media/gallery/ramadan.webp",
+        "caption": "Annual Iftar Gathering"
+      },
+      {
+        "image": "/media/gallery/b14.webp",
+        "caption": "Raven 1.0 Field Operations"
+      },
+      {
+        "image": "/media/gallery/meeting-1.webp",
+        "caption": "Training Session"
+      },
+      {
+        "image": "/media/gallery/b12.webp",
+        "caption": "Raven1.0 Showcase"
+      },
+      {
+        "image": "/media/gallery/b4.webp",
+        "caption": "UIU Campus Flight"
+      },
+      {
+        "image": "/media/gallery/meeting-2.webp",
+        "caption": "Mentorship Session"
+      },
+      {
+        "image": "/media/gallery/b1.webp",
+        "caption": "Field Test at UIU"
+      },
+      {
+        "image": "/media/gallery/b2.webp",
+        "caption": "Drone on Field"
+      },
+      {
+        "image": "/media/gallery/b3.webp",
+        "caption": "Flight Test"
+      },
+      {
+        "image": "/media/gallery/b5.webp",
+        "caption": "Sky Flight"
+      },
+      {
+        "image": "/media/gallery/b8.webp",
+        "caption": "Project ThunderBird"
+      },
+      {
+        "image": "/media/gallery/b9.webp",
+        "caption": "Flight Preparation"
+      },
+      {
+        "image": "/media/gallery/b10.webp",
+        "caption": "Team Inspection"
+      },
+      {
+        "image": "/media/gallery/b11.webp",
+        "caption": "Field Operation"
+      },
+      {
+        "image": "/media/gallery/b6.webp",
+        "caption": "Raven1.0"
+      },
+      {
+        "image": "/media/gallery/b7.webp",
+        "caption": "Raven 1.0"
+      },
+      {
+        "image": "/media/gallery/d-1.webp",
+        "caption": "ThunderBird Prototype Testing"
+      },
+      {
+        "image": "/media/gallery/d-2.webp",
+        "caption": "ThunderBird Prototype"
+      },
+      {
+        "image": "/media/gallery/d-3.webp",
+        "caption": "ThunderBird Prototype Field Test"
+      },
+      {
+        "image": "/media/gallery/d-4.webp",
+        "caption": "ThunderBird Prototype Testing"
+      },
+      {
+        "image": "/media/gallery/d-5.webp",
+        "caption": "ThunderBird Prototype"
+      },
+      {
+        "image": "/media/gallery/d-6.webp",
+        "caption": "ThunderBird Prototype Flight"
+      },
+      {
+        "image": "/media/gallery/d-7.webp",
+        "caption": "ThunderBird Prototype Action"
+      },
+      {
+        "image": "/media/gallery/d-8.webp",
+        "caption": "ThunderBird Prototype Mission"
+      },
+      {
+        "image": "/media/gallery/d-9.webp",
+        "caption": "ThunderBird Prototype Test"
+      },
+      {
+        "image": "/media/gallery/d-10.webp",
+        "caption": "ThunderBird"
+      }
+    ]
+  },
+  "legal_pages": [
+    {
+      "title": "Privacy Policy",
+      "slug": "privacy-policy",
+      "body": "Your privacy is important to us. We collect only necessary data to improve our services and ensure a safe experience. All personal information is handled securely and will not be shared with third parties without your consent.\n\nBy using our website, you agree to this privacy policy and consent to data collection as described.\n\nWe may update this policy from time to time. Any updates will be posted here, and we encourage you to review it regularly."
+    },
+    {
+      "title": "Terms of Service",
+      "slug": "terms-of-service",
+      "body": "By using this website, you agree to comply with our terms and conditions. The services provided are for informational purposes and may be updated without notice.\n\nUsers are responsible for maintaining the confidentiality of any account credentials and for all activities under their account.\n\nWe reserve the right to suspend or terminate accounts that violate our policies or misuse the platform."
+    },
+    {
+      "title": "Cookie Policy",
+      "slug": "cookie-policy",
+      "body": "This website uses cookies to enhance your experience. Cookies are small files stored on your device to help remember your preferences and improve functionality.\n\nYou can control or disable cookies in your browser settings, but some features may not function properly without them.\n\nBy continuing to use this site, you consent to the use of cookies as described in this policy."
+    }
+  ]
+}

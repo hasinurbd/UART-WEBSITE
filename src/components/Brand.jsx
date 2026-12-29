@@ -1,0 +1,20 @@
+import { siteContent } from '../data/siteContent'
+
+const ROTORS = [[22, 22], [78, 22], [22, 78], [78, 78]]
+
+/** Neutral quadcopter glyph, used for placeholders and small map markers. */
+export function DroneMark({ className = '', weight = 10 }) {
+  return (
+    <svg viewBox="-3 -3 106 106" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={weight} strokeLinecap="round">
+      {ROTORS.map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="17.5" />)}
+      <path d="M35 35 65 65M65 35 35 65" />
+    </svg>
+  )
+}
+
+/** The logo from site_meta.logo_url, or the drone glyph until there is one. */
+export function Emblem({ className = '', weight }) {
+  const { emblem } = siteContent.brand
+  if (emblem) return <img src={emblem} alt="" draggable={false} className={`w-auto object-contain ${className}`} />
+  return <DroneMark className={className} weight={weight} />
+}

@@ -1,0 +1,5 @@
+Options -Indexes -ExecCGI
+# Nothing in here may ever run as code
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh|html?|svg|js)$">
+  Require all denied
+</FilesMatch>
