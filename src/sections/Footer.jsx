@@ -1,10 +1,11 @@
 /* The footer is a sheet that lifts like a curtain and uncovers the picture behind it */
 import { useLayoutEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { siteContent } from '../data/siteContent'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
 import { Emblem } from '../components/Brand'
-import { ArrowRight } from '../components/Icons'
+import { ArrowRight, ToTop } from '../components/Icons'
 
 /** Sizes the wordmark so logo + name always span the full width, whatever their proportions. */
 function Wordmark() {
@@ -45,6 +46,7 @@ function Wordmark() {
 
 export default function Footer() {
   const { footer: c, contact } = siteContent
+  const { pathname } = useLocation()
   return (
     <footer className="relative overflow-clip bg-paper [--round:clamp(36px,4.200vw,84px)]">
       <div className="relative z-10 rounded-b-[var(--round)] bg-paper px-5 pt-20 pb-[clamp(32px,4vw,80px)] md:px-16 md:pt-28">
@@ -77,7 +79,11 @@ export default function Footer() {
       </div>
       {/* The picture stays pinned to the bottom of the screen while the sheet above lifts off it.
           It reaches up behind the sheet's rounded corners. */}
-      <div className="sticky bottom-0 -mt-[var(--round)] h-[calc(47svh+var(--round))] min-h-[340px] overflow-hidden bg-[#040819]"><Media {...c.scene} /></div>
+      <div className="sticky bottom-0 -mt-[var(--round)] h-[calc(47svh+var(--round))] min-h-[340px] overflow-hidden bg-[#040819]">
+        <Media {...c.scene} />
+        {/* A link to the page you are already on glides to its top */}
+        <SmartLink page href={pathname} className="absolute bottom-4 left-4 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-[#040819] shadow-lg md:left-16"><ToTop /> Back to top</SmartLink>
+      </div>
     </footer>
   )
 }

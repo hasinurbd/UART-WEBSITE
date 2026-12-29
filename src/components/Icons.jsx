@@ -10,6 +10,9 @@ export const ArrowRight = ({ className = 'h-[1em] w-[1em]' }) => (
 export const ArrowUp = ({ className = 'h-[1em] w-[1em]' }) => (
   <span className="arrow arrow-up shrink-0"><S className={className}><path d="M6 18 18 6M8 6h10v10" /></S></span>
 )
+export const ToTop = ({ className = 'h-[1em] w-[1em]' }) => (
+  <span className="arrow arrow-top shrink-0"><S className={className} strokeWidth="2.200"><path d="M12 20V4M6 10l6-6 6 6" /></S></span>
+)
 export const Search = ({ className }) => <S className={className} strokeWidth="2.200"><circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" /></S>
 export const Sun = ({ className }) => <S className={className} strokeWidth="2"><circle cx="12" cy="12" r="4" /><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100" /></S>
 export const Moon = ({ className }) => <S className={className} strokeWidth="2"><path d="M20 14.500A8.200 8.200 0 0 1 9.500 4 8.200 8.200 0 1 0 20 14.500Z" /></S>

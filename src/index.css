@@ -72,6 +72,7 @@
 /* Arrows slide on hover of the link/card that owns them */
 .arrow { display: inline-block; transition: transform 0.35s var(--ease-air); }
 :where(a, button):hover > .arrow-right, .group:hover .arrow-right { transform: translateX(4px); }
+:where(a, button):hover > .arrow-top { transform: translateY(-3px); }
 :where(a, button):hover > .arrow-up, .group:hover .arrow-up { transform: translate(3px, -3px); }
 
 @keyframes drift {
