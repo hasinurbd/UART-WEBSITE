@@ -241,7 +241,7 @@ function build(data) {
     ...advisors.map((a) => ({ group: 'Advisors', title: a.name, text: `${a.role}, ${a.position}`, more: a.bio, href: '/advisors' })),
     ...team.members.map((m) => ({ group: 'Team', title: m.name, text: `${m.badge}, ${m.team}`, more: m.department, href: '/team' })),
     ...join.positions.map((p) => ({ group: 'Join us', title: p.name, text: p.description, more: p.skills.join(' '), href: '/join' })),
-    ...partners.sponsors.map((x) => ({ group: 'Sponsors', title: x.name, text: '', more: 'sponsor partner', href: '/#sponsors' })),
+    ...partners.sponsors.map((x) => ({ group: 'Sponsors', title: x.name, text: '', more: 'sponsor partner', href: '/#our-sponsors' })),
     ...(partners.proposal?.packages ?? []).map((t) => ({ group: 'Sponsorship', title: `${t.name} package`, text: t.perks.join(', '), href: '/sponsor#packages' })),
     ...partners.tiers.map((t) => ({ group: 'Sponsorship', title: t.name, text: t.perks.join(', '), href: '/#sponsors' })),
     ...vision.items.map((v) => ({ group: vision.title, title: v.title, text: v.description, href: '/#vision' })),
