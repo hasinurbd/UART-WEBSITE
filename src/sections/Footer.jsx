@@ -1,7 +1,6 @@
+/* The footer is a sheet that lifts like a curtain and uncovers the picture behind it */
 import { useLayoutEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { siteContent } from '../data/siteContent'
-import { Reveal } from '../lib/motion'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
 import { Emblem } from '../components/Brand'
@@ -38,7 +37,7 @@ function Wordmark() {
     <div ref={row} style={{ fontSize: size ?? '16vw' }}>
       <div ref={mark} className="flex w-max items-center gap-[.16em] leading-none" role="img" aria-label={siteContent.brand.fullName}>
         <Emblem className="h-[1.02em] max-w-none shrink-0" weight={13} />
-        <span className="shrink-0 translate-y-[.06em] font-display tracking-[-.05em] whitespace-nowrap [-webkit-text-stroke:.022em_currentColor]">{siteContent.brand.name}</span>
+        <span className="shrink-0 translate-y-[.06em] pr-[.08em] font-display tracking-[-.05em] whitespace-nowrap [-webkit-text-stroke:.022em_currentColor]">{siteContent.brand.name}</span>
       </div>
     </div>
   )
@@ -46,20 +45,16 @@ function Wordmark() {
 
 export default function Footer() {
   const { footer: c, contact } = siteContent
-  const scene = useRef(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: scene, offset: ['start end', 'end end'] })
-  const y = useTransform(scrollYProgress, [0, 1], [reduced ? '0%' : '-18%', '0%'])
   return (
-    <footer className="relative bg-paper">
-      <div className="relative z-10 rounded-b-[clamp(36px,5vw,96px)] bg-paper px-5 pt-20 pb-[clamp(32px,4vw,80px)] md:px-16 md:pt-28">
+    <footer className="relative overflow-clip bg-paper [--round:clamp(36px,4.200vw,84px)]">
+      <div className="relative z-10 rounded-b-[var(--round)] bg-paper px-5 pt-20 pb-[clamp(32px,4vw,80px)] md:px-16 md:pt-28">
         <div className="grid gap-14 md:grid-cols-[1.35fr_1fr]">
-          <Reveal>
+          <div>
             <h2 className="display max-w-[8em] text-[clamp(46px,5.2vw,96px)]">{c.title}</h2>
             <p className="mt-5 max-w-[34em] text-[16px] leading-[1.6] text-muted">{c.text}</p>
             <SmartLink href={c.cta.href} className="mt-7 inline-flex h-[38px] items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold text-on-ink transition-transform duration-300 ease-air hover:scale-[1.02]">{c.cta.label} <ArrowRight /></SmartLink>
-          </Reveal>
-          <Reveal as="nav" delay={0.1} aria-label="Footer" className="grid grid-cols-3 gap-6 text-[13px]">
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-3 gap-6 text-[13px]">
             {c.columns.map((col) => (
               <div key={col.title}>
                 <h3 className="text-muted">{col.title}</h3>
@@ -68,7 +63,7 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
-          </Reveal>
+          </nav>
         </div>
         <div className="mt-16 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between md:mt-36">
           <p className="text-[12px] leading-[1.6] font-medium">
@@ -78,11 +73,11 @@ export default function Footer() {
           </p>
           <p className="text-[12px] sm:text-right leading-[1.6] font-medium">{c.legal.map((l) => <span key={l} className="block">{l}</span>)}</p>
         </div>
-        <Reveal amount={0.1} className="mt-10 md:mt-14"><Wordmark /></Reveal>
+        <div className="mt-10 md:mt-14"><Wordmark /></div>
       </div>
-      <div ref={scene} className="relative -mt-[100px] h-[clamp(440px,calc(56vw+70px),960px)] overflow-hidden bg-[#040819]">
-        <motion.div style={{ y }} className="absolute inset-0 top-[30px]"><Media {...c.scene} /></motion.div>
-      </div>
+      {/* The picture stays pinned to the bottom of the screen while the sheet above lifts off it.
+          It reaches up behind the sheet's rounded corners. */}
+      <div className="sticky bottom-0 -mt-[var(--round)] h-[calc(47svh+var(--round))] min-h-[340px] overflow-hidden bg-[#040819]"><Media {...c.scene} /></div>
     </footer>
   )
 }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration, useLocation } from 'react-router'
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import { MotionConfig } from 'framer-motion'
 import { siteContent } from './data/siteContent'
 import { countVisit } from './lib/api'
@@ -20,18 +20,20 @@ const Admin = lazy(() => import('./admin/Admin'))
 
 /** Opening a link such as /join#apply: stays on that section while the page around it settles. */
 function useLanding(pathname, hash) {
+  const navigate = useNavigate()
   const first = useRef(true)
   useEffect(() => {
     const arrived = first.current
     first.current = false
-    if (!hash || !arrived) return
+    if (hash === '#top') navigate(pathname, { replace: true }) // the home address is just /
+    if (!hash || hash === '#top' || !arrived) return
     const go = () => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
     const timers = [0, 120, 400, 900].map((ms) => setTimeout(go, ms))
     const stop = () => timers.forEach(clearTimeout)
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
     events.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }))
     return () => { stop(); events.forEach((e) => window.removeEventListener(e, stop)) }
-  }, [pathname, hash])
+  }, [pathname, hash, navigate])
 }
 
 /** Header, footer and dialogs shared by every public page. */

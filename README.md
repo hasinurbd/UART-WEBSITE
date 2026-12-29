@@ -1,110 +1,82 @@
 # UIU Aerial Robotics Team website
 
-The UART website and its dashboard. React, Tailwind CSS and Framer Motion for the pages; plain PHP for the backend, with no database to set up.
+The public website, a dashboard for editing it, and a PostgreSQL database behind both.
+Built with React, Tailwind CSS and Framer Motion, hosted on Vercel.
 
 ## Put it online
 
-Any web hosting with **PHP 8.1 or newer** works, including the usual cPanel hosting and university servers. PHP needs the `gd`, `fileinfo` and `mbstring` extensions, which most hosts have on.
+1. In [Vercel](https://vercel.com/new), import this repository. Leave the build settings as they are.
+2. In the project, open **Storage**, choose **Neon** (PostgreSQL), pick the region **Singapore**, and connect it to the project. This sets `DATABASE_URL`. The tables create themselves.
+3. Open **Settings, Environment Variables** and add these two for Production, marked as sensitive:
 
-1. Build the site. This makes a folder called `dist`.
+   | Name | Value |
+   | --- | --- |
+   | `ADMIN_EMAIL` | the email address you sign in with |
+   | `ADMIN_PASSWORD` | your password, at least 10 characters |
 
-   ```bash
-   npm install
-   ```
+4. Open **Deployments** and redeploy the latest one.
+5. Sign in at `/admin`.
 
-   ```bash
-   npm run build
-   ```
+Never write the password into a file in this repository, because the repository is public.
 
-2. Upload everything **inside** `dist` to your web folder (often `public_html`). Include the hidden `.htaccess` files.
-3. Open `https://your-site/admin`. It asks for a setup code.
-4. In the hosting file manager, open `data/setup-code.php` and copy the code from its second line.
-5. Create your account. The code stops working after that.
+**Forgot the password?** Put a new value in `ADMIN_PASSWORD` and redeploy. That resets it.
+Other team members get their own accounts under Settings in the dashboard.
 
-The site has to sit at the top of its domain or subdomain, not in a subfolder.
+Until the database is connected, the website shows the content that comes with the code.
 
-**Vercel, Netlify and GitHub Pages do not run PHP.** The pages work there with the built-in content, but the dashboard and forms do not.
+## Edit the website
 
-### Updating later
+Everything is in the dashboard: texts, projects, articles, news, people, sponsors, pictures and
+forms. Nothing changes on the website until you press **Publish**, and the last 40 versions can be
+restored under History. A change can take a few seconds to reach every visitor.
 
-Upload the new `dist` over the old one. Never delete these two folders on the server:
+| Picture | Best size |
+| --- | --- |
+| Projects, articles, news | 1800 px wide or more, landscape |
+| People | 800 × 1000 px, portrait |
+| Sponsor logos | PNG or WebP with a transparent background, light lettering |
 
-- `data/`: everything written in the dashboard, accounts, messages, version history
-- `uploads/`: uploaded pictures and files
-
-Copy both somewhere safe now and then. That is the whole backup.
-
-Content published in the dashboard always wins over the content in the code.
-
-### If the server is not Apache
-
-`.htaccess` only works on Apache and LiteSpeed. On nginx, use:
-
-```nginx
-location ^~ /data/ { deny all; }
-location ~ /\. { deny all; }
-location ~* ^/uploads/.*\.(php|phtml|phar|html|svg|js)$ { deny all; }
-location = /api/page.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/api/page.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
-location ^~ /api/ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/api/index.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
-location = / { rewrite ^ /api/page.php last; }
-location / { try_files $uri /api/page.php; }
-client_max_body_size 68m;
-```
-
-This nginx block has not been tested. The Apache rules have.
-
-## The dashboard
-
-`/admin` edits everything on the site: projects, articles, news, team, advisors, gallery, home page, recruitment, sponsors, contact details and legal pages.
-
-- **Publish** puts your changes online. Until then only you see them. Ctrl+S does the same.
-- **History** keeps the last 40 versions, and any of them can be restored.
-- **Inbox** collects the contact, join and sponsor forms, and downloads as a spreadsheet. No email is sent, so check it regularly.
-- **Pictures & files** takes photos straight from a phone. They are made smaller and lose hidden data such as location.
-- **Overview** counts page views without cookies and without storing who visited.
-- **Settings** has the Google Maps key, your password, and accounts for other members.
-
-**Forgot the password?** Another member with an account can remove yours and add it again. If nobody can get in, delete `data/users.php` on the server and set up again. Nothing else is lost.
-
-**Articles** use simple Markdown: `## Heading`, `**bold**`, `*italic*`, `- list`, `[text](https://…)`, `![caption](/uploads/picture.webp)`. A YouTube link on a line of its own becomes a player.
-
-**Videos** take a YouTube link or an MP4. A project without one shows a “Coming soon” placeholder.
+Photos are made smaller in your browser before upload. Videos and PDFs can be up to 4 MB; put longer
+videos on YouTube and paste the link.
 
 ## Work on the code
 
-Needs Node 22+ and PHP 8.1+.
+You need Node 24.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
 
 ```bash
 npm run dev
 ```
 
-In a second terminal, for the backend:
+The website and the dashboard both run at the address it prints. A small PostgreSQL runs inside Node
+and keeps its data in `local-data/`, so there is no database to install.
 
-```bash
-npm run server
-```
-
-Its data goes to `local-data/`, which git ignores. The setup code is in `local-data/setup-code.php`. `npm start` builds and serves the finished site on <http://localhost:8787>, `npm test` runs the backend tests, `npm run lint` checks the code.
-
-| Where | What |
+| Command | What it does |
 | --- | --- |
-| `src/data/siteData.json` | Content the site ships with, until something is published in the dashboard |
-| `src/data/siteContent.js` | Maps content to sections; menus, search and page links |
-| `src/pages/`, `src/sections/` | Pages, and the sections they are made of |
-| `src/admin/schema.js` | Every field the dashboard can edit |
-| `src/index.css` | Fonts and colors: `@theme` is the white theme, `[data-theme='dark']` the navy one |
-| `public/api/` | The backend |
-| `brand/uart-logo.svg` | The original logo. Its lettering is white, so it needs a dark background |
+| `npm run dev` | Website, dashboard and database, updating as you edit |
+| `npm start` | The finished website, as visitors get it |
+| `npm test` | Checks the backend |
+| `npm run lint` | Checks the code for mistakes |
 
-To add a field: put it in `siteData.json`, show it in a section, and list it in `schema.js`. Saved content gets the new field by itself.
+### Where things are
 
-## Picture sizes
+| Folder | What is in it |
+| --- | --- |
+| `src/data/siteData.json` | The starting content, and the shape saved content must have |
+| `src/data/siteContent.js` | Turns the content into what each section needs |
+| `src/sections/`, `src/pages/` | The parts of the page, and the pages made from them |
+| `src/components/`, `src/lib/` | Shared pieces |
+| `src/admin/` | The dashboard. `schema.js` lists every field it can edit |
+| `server/` | The backend. `db.js` has the SQL tables, `app.js` the addresses it answers |
+| `api/index.js` | Connects the backend to Vercel |
+| `public/media/` | Pictures and videos that come with the code |
 
-| Picture | Shape | Size |
-| --- | --- | --- |
-| Home page opening, footer | wide | 1920 × 1080 |
-| Project main picture | wide, subject near the center | 1800 × 1200 |
-| Article and news covers | any, 3 : 2 fits best | 1300 px wide |
-| Team | nearly square, white background | 760 × 800 |
-| Advisors | 4 : 5 | 1000 × 1250 |
-| Sponsor logos | transparent, light lettering | 500 px wide |
+To add a field, add it to `siteData.json`, list it in `schema.js`, and use it in a section.
+Content saved earlier gets the new field by itself.

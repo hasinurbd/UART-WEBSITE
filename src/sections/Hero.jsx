@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { siteContent } from '../data/siteContent'
 import { heroClip } from '../lib/cloud'
 import { EASE } from '../lib/motion'
-import Crossfade from '../components/Crossfade'
+import Media from '../components/Media'
 
 export default function Hero() {
   const c = siteContent.hero
@@ -21,7 +21,7 @@ export default function Hero() {
     <section ref={ref} id="top" className="relative h-svh min-h-[560px]">
       <motion.div style={{ clipPath }} className="absolute inset-0 overflow-hidden bg-[#2d6696] text-cream">
         <motion.div style={{ y: drift }} className="absolute inset-0">
-          <Crossfade items={c.scenes} seconds={c.secondsPerScene} eager zoom />
+          <Media {...c.scene} eager />
         </motion.div>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(4_8_25/.62),rgb(4_8_25/.12)_52%,rgb(4_8_25/.16)),radial-gradient(ellipse_at_center,rgb(4_8_25/.28),transparent_70%)]" />
         {/* Equal outer rows keep the headline centered; the lower block can grow without overlapping it */}

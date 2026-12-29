@@ -20,9 +20,9 @@ export default function Admin() {
     document.title = 'Dashboard | UART'
     api('/session').then(setSession, (e) => setError(e.message))
   }, [])
-  if (error) return <Gate title="Dashboard"><Notice>{error}</Notice><p className="mt-4 text-[15px] leading-[1.6] text-muted">The dashboard needs the PHP backend in the <code>api</code> folder. If you are developing, start it with <code>npm run server</code>.</p></Gate>
+  if (error) return <Gate title="Dashboard"><Notice>{error}</Notice></Gate>
   if (!session) return null
-  if (!session.user) return <Gate title={session.setup ? 'Set up the dashboard' : 'Sign in'}><SignIn setup={session.setup} onSession={setSession} /></Gate>
+  if (!session.user) return <Gate title="Sign in">{session.missing?.length ? <Setup missing={session.missing} /> : <SignIn onSession={setSession} />}</Gate>
   return <StoreProvider session={session} onSession={setSession}><Shell /></StoreProvider>
 }
 
@@ -38,25 +38,34 @@ const Gate = ({ title, children }) => (
   </main>
 )
 
-function SignIn({ setup = false, onSession }) {
+/** Shown on a new website, until its owner has connected everything the dashboard needs. */
+const STEPS = {
+  database: <>Open <strong>Storage</strong>, choose <strong>Neon</strong> and connect it to this project.</>,
+  login: <>Open <strong>Settings, Environment Variables</strong> and add <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>.</>,
+}
+const Setup = ({ missing }) => (
+  <div className="text-[15px] leading-[1.6]">
+    <p>The dashboard is almost ready. In your Vercel project:</p>
+    <ol className="mt-4 list-decimal space-y-3 pl-5">{missing.map((x) => <li key={x}>{STEPS[x]}</li>)}<li>Open <strong>Deployments</strong> and redeploy the latest one.</li></ol>
+  </div>
+)
+
+function SignIn({ onSession }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true)
     setError('')
-    try { onSession(await api(setup ? '/setup' : '/login', { method: 'POST', body: Object.fromEntries(new FormData(e.currentTarget)) })) } catch (x) { setError(x.message); setBusy(false) }
+    try { onSession(await api('/login', { method: 'POST', body: Object.fromEntries(new FormData(e.currentTarget)) })) } catch (x) { setError(x.message); setBusy(false) }
   }
   const row = (label, props) => <label className="block text-[14px] font-semibold">{label}<input required className={`${input} mt-1.5 font-normal`} {...props} /></label>
   return (
     <form onSubmit={submit} className="space-y-4">
-      {setup && <p className="text-[15px] leading-[1.6] text-muted">This creates the first account. To prove the website is yours, open <strong className="font-semibold text-ink">data/setup-code.php</strong> in your hosting file manager and copy the code from its second line.</p>}
-      {setup && row('Setup code', { name: 'code', autoComplete: 'off', placeholder: 'XXXX-XXXX-XXXX-XXXX', spellCheck: false })}
-      {setup && row('Your name', { name: 'name', autoComplete: 'name' })}
-      {row('Username', { name: 'username', autoComplete: 'username', autoCapitalize: 'none', autoFocus: !setup })}
-      {row(setup ? 'Password, at least 10 characters' : 'Password', { name: 'password', type: 'password', autoComplete: setup ? 'new-password' : 'current-password', minLength: setup ? 10 : undefined })}
+      {row('Email or username', { name: 'username', autoComplete: 'username', autoCapitalize: 'none', autoFocus: true })}
+      {row('Password', { name: 'password', type: 'password', autoComplete: 'current-password' })}
       {error && <Notice>{error}</Notice>}
-      <Button type="submit" look="main" disabled={busy} className="h-12! w-full text-[15px]!">{setup ? 'Create account' : 'Sign in'}</Button>
+      <Button type="submit" look="main" disabled={busy} className="h-12! w-full text-[15px]!">Sign in</Button>
     </form>
   )
 }

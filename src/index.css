@@ -78,7 +78,6 @@
   from { transform: translate3d(0, -7px, 0) rotate(-1.6deg); }
   to { transform: translate3d(3px, 8px, 0) rotate(1.8deg); }
 }
-@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1); } }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

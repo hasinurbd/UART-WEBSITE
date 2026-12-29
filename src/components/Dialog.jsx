@@ -51,7 +51,7 @@ function Panel({ onClose, labelledBy, className, children }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-[#02040d]/60 p-4 backdrop-blur-[14px]"
+      className="fixed inset-0 z-[100] flex overflow-y-auto bg-[#02040d]/60 p-4 backdrop-blur-[14px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -64,7 +64,7 @@ function Panel({ onClose, labelledBy, className, children }) {
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className={`relative outline-none ${className}`}
+        className={`relative m-auto min-w-0 outline-none ${className}`}
         initial={{ opacity: 0, y: 26, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 14, scale: 0.98 }}

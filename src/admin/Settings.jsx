@@ -91,7 +91,7 @@ function Accounts() {
       {(error || problem) && <Notice>{error || problem}</Notice>}
       <ul className="mb-7">{data?.users.map((u) => <li key={u.id} className="flex items-center gap-4 border-b border-line py-3"><span className="mr-auto"><span className="block text-[15px] font-semibold">{u.name}{u.id === session.user.id && ' (you)'}</span><span className="text-[14px] text-muted">{u.username}</span></span>{u.id !== session.user.id && <ConfirmButton label="Remove" confirm="Yes, remove" onConfirm={() => remove(u)} />}</li>)}</ul>
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-3">
-        <Labeled label="Name" name="name" autoComplete="off" /><Labeled label="Username" name="username" autoComplete="off" autoCapitalize="none" /><Labeled label="First password" name="password" type="password" minLength={10} autoComplete="new-password" />
+        <Labeled label="Name" name="name" autoComplete="off" /><Labeled label="Email or username" name="username" autoComplete="off" autoCapitalize="none" /><Labeled label="First password" name="password" type="password" minLength={10} autoComplete="new-password" />
         <div className="flex flex-wrap items-center gap-4 sm:col-span-3"><Button type="submit" look="main" disabled={busy}>Add account</Button>{message}</div>
       </form>
     </Card>

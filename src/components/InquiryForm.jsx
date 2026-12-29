@@ -1,16 +1,23 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { siteContent } from '../data/siteContent'
 import { sendMessage } from '../lib/api'
 import { ArrowRight } from './Icons'
 
 const box = 'mt-2 block w-full rounded-[14px] border border-line bg-panel px-4 py-3 text-[16px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent'
 
-/** A form that lands in the admin inbox. `fields`: { name, label, type?, options?, half?, required? } */
-export default function InquiryForm({ type, fields, button, done }) {
+/** A form that lands in the admin inbox. `fields`: { name, label, type?, options?, half?, required? }
+    `preset` fills in answers chosen elsewhere on the page. */
+export default function InquiryForm({ type, fields, button, done, preset }) {
   const id = useId()
   const [state, setState] = useState('idle') // idle | sending | sent | error
   const [problem, setProblem] = useState('')
   const { email } = siteContent.contact
+
+  const formRef = useRef(null)
+  const chosen = JSON.stringify(preset ?? {})
+  useEffect(() => {
+    for (const [name, value] of Object.entries(JSON.parse(chosen))) if (value && formRef.current) formRef.current.elements[name].value = value
+  }, [chosen])
 
   async function submit(e) {
     e.preventDefault()
@@ -37,7 +44,7 @@ export default function InquiryForm({ type, fields, button, done }) {
     )
   }
   return (
-    <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
       {fields.map((f) => {
         const props = { id: id + f.name, name: f.name, required: f.required !== false, maxLength: f.type === 'textarea' ? 4000 : 160, className: box }
         return (

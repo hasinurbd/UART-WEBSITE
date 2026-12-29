@@ -80,7 +80,7 @@ function gaps(c) {
       if (s.id === 'blog' && !x.body) found.push({ text: `${name}: article text`, to })
     })
   }
-  if (!Array.isArray(c.hero_section.hero_image) ? !c.hero_section.hero_image : !c.hero_section.hero_image.length) found.push({ text: 'Home page: opening video or picture', to: '/admin/home' })
+  if (![c.hero_section.hero_image].flat()[0]) found.push({ text: 'Home page: opening video or picture', to: '/admin/home' })
   c.sponsors_section.sponsors.forEach((s) => !s.logo && found.push({ text: `${s.name || 'Sponsor'}: logo`, to: '/admin/sponsors' }))
   return found.slice(0, 12)
 }

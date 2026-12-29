@@ -1,4 +1,4 @@
-/** Calls the PHP backend. Throws an Error whose message can be shown to the person. */
+/** Calls the backend. Throws an Error whose message can be shown to the person. */
 export async function api(path, { method = 'GET', body, form, csrf } = {}) {
   let res
   try {

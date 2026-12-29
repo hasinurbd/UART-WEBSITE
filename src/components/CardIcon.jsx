@@ -9,11 +9,21 @@ const ICONS = {
   welcome: <><circle cx="9.500" cy="8" r="3.900" /><path d="M2.500 20.500c0-3.900 3.100-6.300 7-6.300 1.300 0 2.500.3 3.500.7" /><path d="m14.800 18.300 2.400 2.400 4.500-4.700" /></>,
   mail: <><rect x="2.500" y="4.500" width="19" height="15" rx="3" /><path d="m3.300 7.300 7.200 5.300a2.500 2.500 0 0 0 3 0l7.200-5.300" /></>,
   phone: <path d="M8.300 3.200H5.500a2.300 2.300 0 0 0-2.300 2.500 17 17 0 0 0 15.100 15.100 2.300 2.300 0 0 0 2.500-2.300v-2.800a1.700 1.700 0 0 0-1.300-1.600l-3-.8a1.700 1.700 0 0 0-1.700.6l-.9 1.200a13 13 0 0 1-5-5l1.200-.9a1.700 1.700 0 0 0 .6-1.700l-.8-3a1.700 1.700 0 0 0-1.600-1.300Z" />,
+  idea: <><path d="M8.500 16.500c-2-1.300-3.300-3.500-3.300-6a6.800 6.800 0 1 1 13.600 0c0 2.500-1.300 4.700-3.300 6v1.700a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zM10 22h4" /><path d="m10 11.500 2 2 2-2M12 13.500v5.500" /></>,
+  megaphone: <><path d="M4.500 9.500h3.300l9.700-5v14l-9.700-5H4.500a2 2 0 0 1 0-4Z" /><path d="m8 14 1.300 5.200a1.500 1.500 0 0 0 1.500 1.100h.7a1.300 1.300 0 0 0 1.200-1.700l-.8-2.500M20.500 9.500a3 3 0 0 1 0 4" /></>,
+  leaf: <><path d="M20.500 3.500c.8 8.700-2.200 15-9 15A6.500 6.500 0 0 1 5 12c0-6 6.500-8 15.500-8.500Z" /><path d="M3.500 21c1.500-4.500 4.500-8 9.500-10" /></>,
+  chip: <><rect x="6" y="6" width="12" height="12" rx="2.500" /><rect x="10" y="10" width="4" height="4" rx="1" /><path d="M9.500 6V3M14.500 6V3M9.500 21v-3M14.500 21v-3M6 9.500H3M6 14.500H3M21 9.500h-3M21 14.500h-3" /></>,
+  truck: <><path d="M2.500 5.500h11v11h-11zM13.500 9.500h4l4 4v3h-8z" /><circle cx="7" cy="18" r="2.200" fill="var(--card, none)" /><circle cx="17" cy="18" r="2.200" fill="var(--card, none)" /></>,
   place: <><path d="M12 21.500c4.700-4.500 7-8.200 7-11.500a7 7 0 1 0-14 0c0 3.300 2.300 7 7 11.500Z" /><circle cx="12" cy="10" r="2.600" /></>,
 }
 
 /* The cards are edited in the dashboard, so the icon follows the wording rather than the position */
 const WORDS = [
+  [/logistic|transport|shipping|cargo/i, 'truck'],
+  [/media|outreach|visib|exposure|brand/i, 'megaphone'],
+  [/sustain|green|environment|energy/i, 'leaf'],
+  [/innovat|idea|research/i, 'idea'],
+  [/tech|industr|hardware|software/i, 'chip'],
   [/intake|recruit|season|calendar|date|year/i, 'calendar'],
   [/welcome|aboard|onboard|joined/i, 'welcome'],
   [/interview|talk|meet/i, 'interview'],

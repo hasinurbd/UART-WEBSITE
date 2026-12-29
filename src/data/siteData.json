@@ -63,11 +63,7 @@
   "hero_section": {
     "headline": "Engineering Tomorrow's Sky",
     "subheadline": "Student-led aerospace engineering team at United International University — designing, building, and flying next-generation autonomous UAVs.",
-    "hero_image": [
-      "/media/site/hero-2.mp4",
-      "/media/site/hero-1.mp4",
-      "/media/site/hero-night.webp"
-    ],
+    "hero_image": "/media/site/hero.mp4",
     "stats": [
       {
         "label": "MEMBERS",
@@ -1458,7 +1454,207 @@
         ]
       }
     ],
-    "contact_note": "Whether you're interested in financial sponsorship, in-kind support, or technical collaboration, we'd love to discuss how we can work together to drive innovation in aerial robotics."
+    "contact_note": "Whether you're interested in financial sponsorship, in-kind support, or technical collaboration, we'd love to discuss how we can work together to drive innovation in aerial robotics.",
+    "proposal": {
+      "title": "About our project",
+      "description": "Our project focuses on developing advanced aerial robotics solutions that address real-world challenges. With a team of talented and passionate individuals, we aim to deliver impactful solutions in aerial technology, renewable energy, and robotics applications.\n\nWe have achieved significant milestones, including successful flight tests, national/international competition participation, and research breakthroughs, and continue to push the boundaries of innovation to create solutions that make a tangible difference.",
+      "packages_title": "Choose your partnership",
+      "packages": [
+        {
+          "name": "Titanium",
+          "price": "10,00,000 BDT",
+          "price_usd": "$8,176",
+          "perks": [
+            "Logo featured in all official media releases for SUAS 2026",
+            "Prominent logo display on the drone body (front and top) for SUAS 2026",
+            "Inclusion on official souvenirs (T-shirts, mugs, etc.)",
+            "Recognition in seminars and workshops hosted by UART",
+            "Highlighted on official website and social media platforms",
+            "Acknowledged in media press releases related to SUAS 2026"
+          ]
+        },
+        {
+          "name": "Platinum",
+          "price": "7,00,000 BDT",
+          "price_usd": "$5,723",
+          "perks": [
+            "Logo featured on official media releases for SUAS 2026",
+            "Prominent logo display on top of the drone for SUAS 2026",
+            "Inclusion on official souvenirs (T-shirts, mugs, etc.)",
+            "Recognition in seminars and workshops hosted by UART",
+            "Highlighted in website & media press releases related to SUAS 2026"
+          ]
+        },
+        {
+          "name": "Gold",
+          "price": "5,00,000 BDT",
+          "price_usd": "$4,088",
+          "perks": [
+            "Company logo on drone body (left/right) for SUAS 2026",
+            "Company logo on official souvenirs (T-shirt, mug)",
+            "Mentioned in seminars and workshops",
+            "Mentioned in website & every media press release for SUAS 2026"
+          ]
+        },
+        {
+          "name": "Silver",
+          "price": "3,00,000 BDT",
+          "price_usd": "$2,400",
+          "perks": [
+            "Company logo on drone body (left/right) for SUAS 2026",
+            "Company logo on official souvenirs (T-shirt, mug)",
+            "Mentioned in seminars and workshops"
+          ]
+        },
+        {
+          "name": "Bronze",
+          "price": "2,00,000 BDT",
+          "price_usd": "$1,600",
+          "perks": [
+            "Company logo on official souvenirs (T-shirt) for SUAS 2026",
+            "Mentioned in seminars",
+            "Mentioned on the website and in media"
+          ]
+        }
+      ],
+      "show_budget": true,
+      "budget_title": "Project budget",
+      "budget_note": "Estimated costs, prepared for SUAS 2026 in Oklahoma, USA.",
+      "budgets": [
+        {
+          "title": "Drone fabrication (UAV) with R&D",
+          "rows": [
+            {
+              "item": "Phase 1 (78 items)",
+              "bdt": "586,084",
+              "usd": "$4,793",
+              "share": "18.46%"
+            },
+            {
+              "item": "Phase 2 (65 items)",
+              "bdt": "2,589,583",
+              "usd": "$21,176",
+              "share": "81.55%"
+            }
+          ],
+          "total_bdt": "3,175,667",
+          "total_usd": "$25,969"
+        },
+        {
+          "title": "Administrative budget (SUAS 2026)",
+          "rows": [
+            {
+              "item": "Flight fare",
+              "bdt": "3,200,000",
+              "usd": "$25,600",
+              "share": "41.29%"
+            },
+            {
+              "item": "Hotel fare",
+              "bdt": "2,500,000",
+              "usd": "$20,000",
+              "share": "32.26%"
+            },
+            {
+              "item": "Vehicle",
+              "bdt": "1,000,000",
+              "usd": "$8,000",
+              "share": "12.90%"
+            },
+            {
+              "item": "Food",
+              "bdt": "700,000",
+              "usd": "$5,600",
+              "share": "9.03%"
+            },
+            {
+              "item": "Cargo",
+              "bdt": "350,000",
+              "usd": "$2,800",
+              "share": "4.52%"
+            }
+          ],
+          "total_bdt": "7,750,000",
+          "total_usd": "$62,000"
+        }
+      ],
+      "funding_title": "Funding plan",
+      "funding": [
+        {
+          "label": "University contribution",
+          "amount": "3,175,667 BDT"
+        },
+        {
+          "label": "Support needed from sponsors",
+          "amount": "7,750,000 BDT"
+        }
+      ],
+      "partners_title": "Specialized partnerships",
+      "partners_text": "We are seeking dedicated partners in key industries to help us scale our impact and ensure operational excellence.",
+      "partners": [
+        {
+          "title": "Industry & tech partners",
+          "points": [
+            "Acknowledged in all official media releases",
+            "Logo prominently on the drone body",
+            "Logo on souvenirs (T-shirts, mugs)",
+            "Highlighted in industry seminars"
+          ]
+        },
+        {
+          "title": "Media & outreach partners",
+          "points": [
+            "Document the project journey through articles",
+            "Provide photo and video support",
+            "Assist with media outreach events",
+            "Content collaboration features"
+          ]
+        },
+        {
+          "title": "Logistics & infrastructure partners",
+          "points": [
+            "Seamless UAV transport to the USA",
+            "Customs handling and overall support",
+            "Exclusive branding opportunities",
+            "Featured on the official website"
+          ]
+        }
+      ],
+      "placements_title": "Where your logo goes",
+      "placements_note": "Logos are applied using high-durability aerospace-grade vinyl to ensure visibility in all flight conditions.",
+      "placements": [
+        {
+          "title": "Shirt front, chest and sleeve",
+          "image": "/media/sponsors/placement/shirt-front.webp"
+        },
+        {
+          "title": "Shirt back, center",
+          "image": "/media/sponsors/placement/shirt-back.webp"
+        },
+        {
+          "title": "Drone body",
+          "image": "/media/sponsors/placement/drone-body.webp"
+        },
+        {
+          "title": "Drone arms",
+          "image": "/media/sponsors/placement/drone-arm.webp"
+        },
+        {
+          "title": "Drone, back view",
+          "image": "/media/sponsors/placement/drone-back.webp"
+        },
+        {
+          "title": "Drone, front view",
+          "image": "/media/sponsors/placement/drone-front.webp"
+        }
+      ],
+      "contacts_title": "Talk to us",
+      "contacts": [
+        "T M Al Anam",
+        "Maysoon Zahir",
+        "Dr. A.K.M. Muzahidul Islam"
+      ]
+    }
   },
   "contact_info": {
     "address": "United International University, United City, Madani Ave 100ft, Dhaka, Bangladesh",

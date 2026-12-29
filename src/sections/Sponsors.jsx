@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { siteContent } from '../data/siteContent'
 import { Reveal } from '../lib/motion'
 import { PageContext, SmartLink } from '../lib/ui'
+import CardIcon from '../components/CardIcon'
 import Media from '../components/Media'
 import { ArrowRight } from '../components/Icons'
 
@@ -30,7 +31,8 @@ export default function Sponsors() {
           <Reveal as="p" className="text-[clamp(16px,1.2vw,18px)] leading-[1.7] text-muted">{c.partnerText}</Reveal>
           <dl className="mt-7">
             {c.benefits.map((b) => (
-              <Reveal key={b.title} className="border-t border-line py-4">
+              <Reveal key={b.title} className="relative border-t border-line py-5 pl-14">
+                <CardIcon title={b.title} className="absolute top-5 left-0 h-9 w-9 text-accent" />
                 <dt className="text-[17px] font-semibold">{b.title}</dt>
                 <dd className="mt-1 text-[15px] leading-[1.55] text-muted">{b.description}</dd>
               </Reveal>
@@ -39,7 +41,8 @@ export default function Sponsors() {
         </div>
       </div>
 
-      <ul className="mt-12 grid gap-3 md:mt-16 md:grid-cols-3">
+      {/* The sponsor page goes on with the full packages instead */}
+      {!(onPage && c.proposal) && <><ul className="mt-12 grid gap-3 md:mt-16 md:grid-cols-3">
         {c.tiers.map((t, i) => (
           <Reveal as="li" key={t.name} delay={i * 0.08} className={`flex flex-col rounded-[26px] p-7 md:p-8 ${t.badge ? 'bg-mist' : 'bg-stone'}`}>
             <h4 className="display flex flex-wrap items-center justify-between gap-2 text-[30px]">{t.name}{t.badge && <span className="rounded-full bg-ink px-3 py-1.5 font-sans text-[12px] leading-none font-semibold tracking-normal text-on-ink">{t.badge}</span>}</h4>
@@ -53,7 +56,7 @@ export default function Sponsors() {
       <Reveal className="mt-12 text-center">
         <p className="mx-auto max-w-[40em] text-[16px] leading-[1.7] text-balance text-muted">{c.contactNote}</p>
         <SmartLink href={cta} className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-5 text-[15px] font-semibold text-on-ink transition-transform duration-300 ease-air hover:scale-[1.02]">{c.cta.label} <ArrowRight /></SmartLink>
-      </Reveal>
+      </Reveal></>}
     </section>
   )
 }

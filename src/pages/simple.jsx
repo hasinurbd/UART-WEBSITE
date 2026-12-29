@@ -1,4 +1,5 @@
 /* Pages made of one or two existing sections */
+import { useState } from 'react'
 import { siteContent } from '../data/siteContent'
 import { Markdown } from '../lib/markdown'
 import { Reveal } from '../lib/motion'
@@ -9,6 +10,7 @@ import Advisors from '../sections/Advisors'
 import Contact from '../sections/Contact'
 import Join from '../sections/Join'
 import Projects from '../sections/Projects'
+import Proposal from '../sections/Proposal'
 import Sponsors from '../sections/Sponsors'
 import Team from '../sections/Team'
 import Page from './Page'
@@ -44,14 +46,19 @@ export const ContactPage = () => (
   </Page>
 )
 
-export const SponsorPage = () => (
-  <Page title={c.nav.cta.label} description={c.sponsors.partnerText}>
-    <Sponsors />
-    <FormPanel id="inquiry" title={c.nav.cta.label} text={c.sponsors.contactNote}>
-      <InquiryForm type="sponsor" button="Send inquiry" done={{ title: 'Inquiry sent', text: 'Thank you for your interest. The team will get back to you by email.' }} fields={[...person, { name: 'organization', label: 'Organization', half: true, autoComplete: 'organization' }, { name: 'level', label: 'Partnership level', type: 'select', half: true, options: [...c.sponsors.tiers.map((t) => t.name), 'Not sure yet'] }, { name: 'message', label: 'How would you like to support the team?', type: 'textarea' }]} />
-    </FormPanel>
-  </Page>
-)
+export function SponsorPage() {
+  const { proposal, tiers, partnerText, contactNote } = c.sponsors
+  const [level, setLevel] = useState('')
+  return (
+    <Page title={c.nav.cta.label} description={partnerText}>
+      <Sponsors />
+      {proposal && <Proposal onSelect={setLevel} />}
+      <FormPanel id="inquiry" title={c.nav.cta.label} text={contactNote}>
+        <InquiryForm type="sponsor" button="Send inquiry" preset={{ level }} done={{ title: 'Inquiry sent', text: 'Thank you for your interest. The team will get back to you by email.' }} fields={[...person, { name: 'organization', label: 'Organization', half: true, autoComplete: 'organization' }, { name: 'level', label: 'Partnership level', type: 'select', half: true, options: [...(proposal?.packages ?? tiers).map((t) => t.name), 'Not sure yet'] }, { name: 'message', label: 'How would you like to support the team?', type: 'textarea' }]} />
+      </FormPanel>
+    </Page>
+  )
+}
 
 export function JoinPage() {
   const j = c.join

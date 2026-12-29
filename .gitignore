@@ -23,11 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Backend: saved content, accounts and uploads never go into git
+# Saved content, accounts and passwords never go into git
 local-data/
-/data/
-public/data/
-public/api/config.php
-public/uploads/*
-!public/uploads/.htaccess
 .env
+.env.*
+!.env.example
+.vercel

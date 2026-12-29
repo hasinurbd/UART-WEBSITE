@@ -23,7 +23,7 @@ export function StoreProvider({ session, onSession, children }) {
   const [saved, setSaved] = useState(null) // the content as it is on the website
   const [status, setStatus] = useState({ kind: 'idle' }) // idle | saving | saved | error
   const [expired, setExpired] = useState(false)
-  const version = useRef('')
+  const version = useRef(0)
   const latest = useRef(null)
   // Signing in again brings a new token. It must not reload the content, or unsaved edits would go.
   const csrf = useRef(session.csrf)
@@ -38,13 +38,19 @@ export function StoreProvider({ session, onSession, children }) {
     }
   }, [])
 
+  /** Remembers the published version, so this browser skips copies of older ones. */
+  const published = useCallback((v) => {
+    version.current = v
+    try { localStorage.setItem('content-version', v) } catch { /* storage blocked */ }
+  }, [])
+
   const load = useCallback(async () => {
     const r = await call('/content')
-    version.current = r.version
+    published(r.version)
     setContent(r.content)
     setSaved(r.content)
     setStatus({ kind: 'idle' })
-  }, [call])
+  }, [call, published])
   useEffect(() => { load().catch((e) => setStatus({ kind: 'error', text: e.message })) }, [load])
 
   const update = useCallback((path, value) => {
@@ -62,7 +68,7 @@ export function StoreProvider({ session, onSession, children }) {
     setStatus({ kind: 'saving' })
     try {
       const r = await call('/content', { method: 'PUT', body: { content: next, version: version.current } })
-      version.current = r.version
+      published(r.version)
       setSaved(next)
       // Keep anything typed while saving
       setContent((c) => (c === latest.current ? next : c))
@@ -70,7 +76,7 @@ export function StoreProvider({ session, onSession, children }) {
     } catch (error) {
       setStatus({ kind: 'error', text: error.message, conflict: error.status === 409 })
     }
-  }, [call])
+  }, [call, published])
 
   useEffect(() => {
     if (!dirty) return

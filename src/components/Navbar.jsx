@@ -54,7 +54,7 @@ export default function Navbar() {
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && closeAll()}
     >
       <nav aria-label="Main" onPointerLeave={mouse(() => hide())} className="pointer-events-auto flex w-full max-w-[1130px] items-center justify-between rounded-full border border-line bg-panel/85 py-1.5 pr-1.5 pl-4 shadow-[0_10px_34px_-12px_rgb(0_0_0/.22)] backdrop-blur-xl">
-        <SmartLink href="/#top" onClick={closeAll} className="flex shrink-0 items-center gap-1.5" aria-label={`${brand.fullName}, home`}>
+        <SmartLink href="/" onClick={closeAll} className="flex shrink-0 items-center gap-1.5" aria-label={`${brand.fullName}, home`}>
           <Emblem className="h-[34px]" weight={9} />
           <span className="display text-[25px] leading-none!">{brand.name}</span>
         </SmartLink>

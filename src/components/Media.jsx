@@ -4,7 +4,7 @@ const VIDEO = /\.(mp4|webm|mov|m4v)(\?.*)?$/i
 
 /** One slot: an image, a muted looping video, or a placeholder while `src` is empty.
     Placeholder look: `tint` = dark gradient pair, `tone` = light flat color, `mark` = show the emblem. */
-export default function Media({ src, alt = '', focus = '50% 50%', tint, tone, mark = true, className = '', eager = false, style, ...rest }) {
+export default function Media({ src, alt = '', focus = '50% 50%', tint, tone, mark = true, className = '', eager = false, poster, style, ...rest }) {
   if (!src) {
     return (
       <span
@@ -19,7 +19,7 @@ export default function Media({ src, alt = '', focus = '50% 50%', tint, tone, ma
   }
   const props = { className: `h-full w-full object-cover ${className}`, style: { objectPosition: focus, ...style }, ...rest }
   if (VIDEO.test(src)) {
-    return <video src={src} autoPlay muted loop playsInline preload={eager ? 'auto' : 'metadata'} aria-label={alt || undefined} aria-hidden={!alt || undefined} {...props} />
+    return <video src={src} poster={poster} autoPlay muted loop playsInline preload={eager ? 'auto' : 'metadata'} aria-label={alt || undefined} aria-hidden={!alt || undefined} {...props} />
   }
   return <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" draggable={false} {...props} />
 }

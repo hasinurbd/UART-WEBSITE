@@ -9,18 +9,22 @@ const PICTURE = /\.(webp|png|jpe?g|gif|svg)$/i
 const VIDEO = /\.(mp4|webm)$/i
 const ACCEPT = { image: 'image/jpeg,image/png,image/webp,image/gif', media: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm', video: 'video/mp4,video/webm', file: 'application/pdf', all: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf' }
 
-/** Phone photos are shrunk in the browser first, so they upload fast and fit any server limit. */
-async function shrink(file, side = 2400) {
-  if (!file.type.startsWith('image/') || file.type === 'image/gif') return file
-  try {
-    const picture = await createImageBitmap(file, { imageOrientation: 'from-image' })
-    const scale = Math.min(1, side / Math.max(picture.width, picture.height))
-    if (scale === 1 && file.size < 1.5e6) return file
-    const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(picture.width * scale), height: Math.round(picture.height * scale) })
-    canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height)
-    const blob = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.9))
-    return blob && blob.size < file.size ? new File([blob], file.name, { type: blob.type }) : file
-  } catch { return file }
+const MAX_MB = 4
+
+/** Shrinks photos in the browser, so they upload fast. This also drops the place where a photo was taken. */
+async function shrink(file, side = 2000) {
+  const picture = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null)
+  if (!picture) return { file } // a video or document
+  const scale = Math.min(1, side / Math.max(picture.width, picture.height))
+  const size = { width: Math.round(picture.width * scale), height: Math.round(picture.height * scale) }
+  if (file.type === 'image/gif') return { file, width: picture.width, height: picture.height } // may be animated
+  const canvas = Object.assign(document.createElement('canvas'), size)
+  canvas.getContext('2d').drawImage(picture, 0, 0, size.width, size.height)
+  const save = (type) => new Promise((done) => canvas.toBlob((b) => done(b?.type === type ? b : null), type, 0.88))
+  // Safari cannot write WebP
+  const small = (await save('image/webp')) ?? (await save(file.type === 'image/png' ? 'image/png' : 'image/jpeg'))
+  const keep = !small || (file.type !== 'image/jpeg' && scale === 1 && file.size <= small.size)
+  return keep ? { file, ...size } : { file: small, ...size }
 }
 
 export function useUpload() {
@@ -33,8 +37,11 @@ export function useUpload() {
     setBusy(files.length)
     for (const file of files) {
       try {
+        const { file: ready, width, height } = await shrink(file)
+        if (ready.size > MAX_MB * 1024 * 1024) throw new Error(`larger than ${MAX_MB} MB. Put long videos on YouTube and paste the link.`)
         const form = new FormData()
-        form.append('file', await shrink(file), file.name)
+        form.append('file', ready, file.name)
+        if (width) { form.append('width', width); form.append('height', height) }
         done.push(await call('/media', { method: 'POST', form }))
       } catch (e) { setError(`${file.name}: ${e.message}`) }
       setBusy((n) => n - 1)
@@ -145,7 +152,7 @@ export function MediaScreen() {
   return (
     <DropZone onFiles={add} className="space-y-5 rounded-[22px]">
       <div className="flex flex-wrap items-center gap-4 rounded-[22px] bg-stone p-5 md:p-6">
-        <p className="mr-auto max-w-[46em] text-[15px] leading-[1.55]">Drop pictures, short videos or PDFs here. Large photos are made smaller automatically. Files over {data.max.replace(/M$/, ' MB')} do not fit on this server.</p>
+        <p className="mr-auto max-w-[46em] text-[15px] leading-[1.55]">Drop pictures, short videos or PDFs here. Large photos are made smaller automatically. Videos and PDFs can be up to {MAX_MB} MB. Longer videos belong on YouTube.</p>
         <UploadButton kind="all" multiple label="Upload files" busy={busy} onFiles={add} />
       </div>
       {(error || failed) && <Notice>{error || failed}</Notice>}

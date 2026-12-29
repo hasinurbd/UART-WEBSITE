@@ -6,7 +6,7 @@
  *                    Image slots also accept .mp4 / .webm / .mov.
  * Links and layout → this file.
  */
-import { bundledData, getData } from './loadContent'
+import { fallBack, getData } from './loadContent'
 
 /* Placeholder colors, used only while an image field is empty */
 const TINT = { navy: ['#35598f', '#12264c'], teal: ['#2f7f88', '#0d4350'], orange: ['#c76a30', '#74340f'], sky: ['#5b93c4', '#285a8c'], slate: ['#56617c', '#262e45'] }
@@ -19,7 +19,7 @@ function build(data) {
   const { site_meta: site, navigation, objective_section: objective, timeline_section: timeline, gallery_section: gallery, legal_pages: legal, hero_section: hero, who_we_are_section: who, flagship_specs_section: flagship, vision_section: vision, projects_section: lab, news_and_blog: news, advisors_mentioned: advisors, contact_info: contact, engineering_section: engineering, news_section: newsHead, blog_section: blog, advisors_section: advisorsHead, team_section: team, join_section: join, sponsors_section: partners } = data
 
   const linkFor = (href) => navigation.primary_links.find((l) => l.href === href) ?? { label: href.slice(1), href }
-  const heroImages = [hero.hero_image].flat().filter(Boolean)
+  const heroImage = [hero.hero_image].flat()[0] ?? '' // older saves kept a list here
 
   const projects = lab.projects.map((p, i) => ({ ...p, href: `/projects/${p.slug || slug(p.name)}`, tint: [TINT.navy, TINT.orange, TINT.teal][i % 3] }))
 
@@ -77,9 +77,8 @@ function build(data) {
       title: hero.headline,
       subtitle: hero.subheadline,
       stats: hero.stats,
-      secondsPerScene: 6,
-      // hero_image can be one URL or a list of URLs; a list crossfades. Tints cycle while it is empty.
-      scenes: heroImages.length ? heroImages.map((src) => ({ src })) : [TINT.navy, TINT.sky, TINT.teal].map((tint) => ({ tint, mark: false })),
+      // Our own clips have a still picture next to them, shown until the video starts
+      scene: { src: heroImage, poster: /^\/media\/.*\.mp4$/.test(heroImage) ? heroImage.replace('.mp4', '.webp') : undefined, tint: TINT.navy, mark: false },
     },
 
     /* x / y = center of the item in % of the section; depth = parallax strength; scale = text size */
@@ -185,6 +184,13 @@ function build(data) {
       tiers: partners.tiers,
       contactNote: partners.contact_note,
       cta: sponsor,
+      proposal: partners.proposal && {
+        ...partners.proposal,
+        contacts: partners.proposal.contacts
+          .map((name) => people.get(name) ?? advisorCards.find((a) => a.name === name))
+          .filter(Boolean)
+          .map((x) => ({ name: x.name, role: x.badge ?? x.role, image: x.image, email: x.email, linkedin: x.linkedin })),
+      },
     },
 
     footer: {
@@ -198,7 +204,7 @@ function build(data) {
       ],
       social: Object.entries(site.social_links ?? {}).filter(([, url]) => url).map(([name, url]) => ({ label: { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }[name] ?? name, url })),
       legal: [site.copyright, site.institution],
-      scene: { src: site.footer_image, focus: '50% 72%', tint: TINT.navy },
+      scene: { src: site.footer_image, focus: '50% 62%', tint: TINT.navy },
     },
 
     sponsorModal: {
@@ -236,6 +242,7 @@ function build(data) {
     ...team.members.map((m) => ({ group: 'Team', title: m.name, text: `${m.badge}, ${m.team}`, more: m.department, href: '/team' })),
     ...join.positions.map((p) => ({ group: 'Join us', title: p.name, text: p.description, more: p.skills.join(' '), href: '/join' })),
     ...partners.sponsors.map((x) => ({ group: 'Sponsors', title: x.name, text: '', more: 'sponsor partner', href: '/#sponsors' })),
+    ...(partners.proposal?.packages ?? []).map((t) => ({ group: 'Sponsorship', title: `${t.name} package`, text: t.price, more: t.perks.join(' '), href: '/sponsor#packages' })),
     ...partners.tiers.map((t) => ({ group: 'Sponsorship', title: t.name, text: t.perks.join(', '), href: '/#sponsors' })),
     ...vision.items.map((v) => ({ group: vision.title, title: v.title, text: v.description, href: '/#vision' })),
     ...flagship.specs.map((x) => ({ group: 'Drone specs', title: x.label, text: x.value, href: '/#flagship' })),
@@ -248,11 +255,10 @@ function build(data) {
   return { siteContent, searchIndex }
 }
 
-function buildSafely() {
-  try { return build(getData()) } catch (error) {
-    console.error('The API content could not be used, so the built-in content is shown.', error)
-    return build(bundledData)
-  }
+let built
+try { built = build(getData()) } catch (error) {
+  console.error('The saved content could not be used, so the built-in content is shown.', error)
+  await fallBack()
+  built = build(getData())
 }
-
-export const { siteContent, searchIndex } = buildSafely()
+export const { siteContent, searchIndex } = built

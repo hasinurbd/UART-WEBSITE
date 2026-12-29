@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "UART_DATA_DIR=local-data UART_UPLOADS_DIR=local-data/uploads PHP_CLI_SERVER_WORKERS=4 php -d upload_max_filesize=64M -d post_max_size=68M -S localhost:8787 -t public scripts/router.php",
     "build": "vite build",
-    "start": "npm run build && UART_DATA_DIR=local-data UART_UPLOADS_DIR=local-data/uploads PHP_CLI_SERVER_WORKERS=4 php -d upload_max_filesize=64M -d post_max_size=68M -S localhost:8787 -t dist scripts/router.php",
-    "test": "php tests/run.php",
+    "start": "vite build && vite preview",
+    "test": "node --test tests/*.test.js",
     "lint": "oxlint"
   },
   "dependencies": {
@@ -16,12 +15,14 @@
     "@fontsource/corben": "^6.0.0",
     "@fontsource/young-serif": "^6.0.1",
     "framer-motion": "^15.0.3",
+    "postgres": "^4.4.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.8"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -31,6 +32,6 @@
     "vite": "^8.4.5"
   },
   "engines": {
-    "node": ">=22.9"
+    "node": "24.x"
   }
 }

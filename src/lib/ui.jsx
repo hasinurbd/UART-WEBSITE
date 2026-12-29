@@ -27,10 +27,10 @@ export function SmartLink({ href = '/', page = false, onClick, children, ...rest
     onClick?.(e)
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || (path || pathname) !== pathname) return
     // Already on this page: glide there instead of reloading the view
-    const target = id && id !== 'top' ? document.getElementById(id) : document.documentElement
+    const target = id ? document.getElementById(id) : document.documentElement
     if (!target) return
     e.preventDefault()
-    if (id) navigate(`#${id}`, { preventScrollReset: true, replace: true })
+    navigate(id ? `#${id}` : pathname, { preventScrollReset: true, replace: true })
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
   }
