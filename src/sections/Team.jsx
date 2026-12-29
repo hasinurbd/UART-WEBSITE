@@ -32,7 +32,7 @@ export default function Team() {
               viewport={{ once: true, amount: 0.1 }}
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
               transition={{ duration: 0.6, delay: (i % 6) * 0.04, ease: EASE }}
-              className="group"
+              className="group flex flex-col"
             >
               <div className="relative aspect-[.95] overflow-hidden rounded-[20px] bg-stone dark:bg-[#e6ebf4]">
                 <div className="h-full transition-transform duration-700 ease-air group-hover:scale-[1.05]"><Media src={m.image} alt={m.name} focus="50% 0%" tone="#e2e8f0" className="mix-blend-multiply" /></div>
