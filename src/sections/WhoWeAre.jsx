@@ -1,3 +1,4 @@
+import Media from '../components/Media'
 import { siteContent } from '../data/siteContent'
 import { Reveal } from '../lib/motion'
 import { SmartLink } from '../lib/ui'
@@ -32,9 +33,18 @@ export default function WhoWeAre() {
           <SmartLink href={c.gallery.href} className="inline-flex items-center gap-2 border-b border-ink/30 pb-1.5 text-[14px] font-semibold transition-colors hover:border-ink">{c.gallery.label} <ArrowUp /></SmartLink>
         </Reveal>
       </div>
-      <Reveal amount={0.15} className="relative aspect-[4/5] w-full max-w-[572px] overflow-hidden rounded-[26px] bg-stone md:justify-self-end">
-        <Crossfade items={c.photos} seconds={c.secondsPerPhoto} fade={1} />
-      </Reveal>
+      <div>
+        <Reveal amount={0.15} className="relative aspect-[3/2] w-full overflow-hidden rounded-[26px] bg-stone">
+          <Crossfade items={c.photos} seconds={c.secondsPerPhoto} fade={1} />
+        </Reveal>
+        <ul className="mt-3 hidden grid-cols-2 gap-3 md:grid">
+          {siteContent.gallery.items.slice(0, 2).map((g, i) => (
+            <Reveal as="li" key={g.image} delay={0.08 * (i + 1)} amount={0.1} className="aspect-[4/3] overflow-hidden rounded-[20px] bg-stone">
+              <SmartLink href={c.gallery.href} className="block h-full"><Media src={g.image} alt={g.caption} /></SmartLink>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

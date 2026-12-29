@@ -260,6 +260,7 @@
         },
         "about": "The UART UAV is designed around a simple philosophy: build a reliable, modular, and intelligent autonomous aerial platform. Every component is selected and integrated to maximize endurance, adaptability, and mission performance while remaining easy to maintain and upgrade.",
         "gallery": [
+          "/media/projects/raven-9.webp",
           "/media/projects/raven-1.webp",
           "/media/projects/raven-2.webp",
           "/media/projects/raven-3.webp",
@@ -1517,6 +1518,74 @@
     "title": "Our moments",
     "subtitle": "Field tests, workshops and the people behind them.",
     "items": [
+      {
+        "image": "/media/gallery/welcome-home.webp",
+        "caption": "Welcome home, Team UART"
+      },
+      {
+        "image": "/media/gallery/suas-inspection.webp",
+        "caption": "Preparing the drone at SUAS 2026"
+      },
+      {
+        "image": "/media/gallery/team-2026.webp",
+        "caption": "Team UART, 2026"
+      },
+      {
+        "image": "/media/gallery/suas-pit.webp",
+        "caption": "At our table, SUAS 2026"
+      },
+      {
+        "image": "/media/gallery/uiu-tower-flight.webp",
+        "caption": "Flying past the UIU tower"
+      },
+      {
+        "image": "/media/gallery/departure.webp",
+        "caption": "Leaving Dhaka for the USA"
+      },
+      {
+        "image": "/media/gallery/suas-tent.webp",
+        "caption": "In the SUAS 2026 team tent"
+      },
+      {
+        "image": "/media/gallery/innovation-fair.webp",
+        "caption": "UIU stand at the Innovation Fair"
+      },
+      {
+        "image": "/media/gallery/dusk-flight.webp",
+        "caption": "Test flight at sunset"
+      },
+      {
+        "image": "/media/gallery/departure-campus.webp",
+        "caption": "On campus before the flight to the USA"
+      },
+      {
+        "image": "/media/gallery/innovation-fair-drone.webp",
+        "caption": "Showing the drone at the Innovation Fair"
+      },
+      {
+        "image": "/media/gallery/cair-meetup.webp",
+        "caption": "CAIR Meetup 2026"
+      },
+      {
+        "image": "/media/gallery/workshop.webp",
+        "caption": "Building in the workshop"
+      },
+      {
+        "image": "/media/gallery/field-day.webp",
+        "caption": "Flight day on campus"
+      },
+      {
+        "image": "/media/gallery/lab-review.webp",
+        "caption": "Reviewing the drone in the lab"
+      },
+      {
+        "image": "/media/gallery/irn-seminar.webp",
+        "caption": "IRN Seminar"
+      },
+      {
+        "image": "/media/gallery/irn-lab.webp",
+        "caption": "Seminar guests visiting the lab"
+      },
       {
         "image": "/media/gallery/team.webp",
         "caption": "Annual Team Meeting"
