@@ -1,5 +1,6 @@
 /* One line icon per menu card, on a 24 × 24 grid */
 const ICONS = {
+  projects: <><path d="M2.500 17.500v-11A2.500 2.500 0 0 1 5 4h3.600a2 2 0 0 1 1.500.7l1.100 1.300H19a2.500 2.500 0 0 1 2.500 2.500v9A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500Z" /><path d="M6 10.300h4M14 10.300h4M8 10.300v2.500h8v-2.500M10 12.800v1.400a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1.400M9.700 16.900l1-1.700M14.300 16.900l-1-1.700" /></>,
   teams: <><rect x="8.5" y="2.800" width="7" height="5.500" rx="1.600" /><rect x="2" y="15.700" width="6" height="5.500" rx="1.600" /><rect x="9" y="15.700" width="6" height="5.500" rx="1.600" /><rect x="16" y="15.700" width="6" height="5.500" rx="1.600" /><path d="M12 8.300v7.400M5 15.700V13.500A1.500 1.500 0 0 1 6.500 12h11a1.500 1.500 0 0 1 1.500 1.500v2.200" /></>,
   people: <><circle cx="9" cy="8" r="3.700" /><path d="M2.300 20.200c0-3.700 3-6 6.700-6s6.700 2.300 6.700 6" /><path d="M15.700 4.700a3.700 3.700 0 0 1 0 6.600M18.200 14.900c2.100.8 3.500 2.700 3.500 5.300" /></>,
   calendar: <><rect x="3" y="4.800" width="18" height="16.200" rx="3" /><path d="M3 10h18M8 2.800v4M16 2.800v4M8.500 15.300l2.400 2.300 4.600-4.400" /></>,
@@ -33,6 +34,7 @@ const WORDS = [
   [/mail/i, 'mail'],
   [/phone|call/i, 'phone'],
   [/address|location|visit/i, 'place'],
+  [/project/i, 'projects'],
 ]
 
 export default function CardIcon({ title, className = '' }) {

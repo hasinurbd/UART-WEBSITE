@@ -1,5 +1,4 @@
 import { SmartLink } from '../lib/ui'
-import { DroneMark } from './Brand'
 import CardIcon from './CardIcon'
 import { ArrowRight } from './Icons'
 import Media from './Media'
@@ -73,7 +72,7 @@ function Projects({ item, onNavigate }) {
             <span className="mt-2 block text-[14px] leading-[1.45] font-medium text-muted">{item.all.text}</span>
           </span>
           <span className="flex items-end justify-between">
-            <DroneMark className="h-14 w-14 text-accent transition-transform duration-500 ease-air group-hover:-rotate-12" weight={8} />
+            <CardIcon title={item.all.title} className="h-14 w-14 origin-bottom-left text-accent transition-transform duration-500 ease-air group-hover:-rotate-6 group-hover:scale-110" />
             <span className="grid h-8 w-8 place-items-center rounded-full border border-line text-[13px]"><ArrowRight /></span>
           </span>
         </SmartLink>
