@@ -1462,8 +1462,6 @@
       "packages": [
         {
           "name": "Titanium",
-          "price": "10,00,000 BDT",
-          "price_usd": "$8,176",
           "perks": [
             "Logo featured in all official media releases for SUAS 2026",
             "Prominent logo display on the drone body (front and top) for SUAS 2026",
@@ -1475,8 +1473,6 @@
         },
         {
           "name": "Platinum",
-          "price": "7,00,000 BDT",
-          "price_usd": "$5,723",
           "perks": [
             "Logo featured on official media releases for SUAS 2026",
             "Prominent logo display on top of the drone for SUAS 2026",
@@ -1487,8 +1483,6 @@
         },
         {
           "name": "Gold",
-          "price": "5,00,000 BDT",
-          "price_usd": "$4,088",
           "perks": [
             "Company logo on drone body (left/right) for SUAS 2026",
             "Company logo on official souvenirs (T-shirt, mug)",
@@ -1498,8 +1492,6 @@
         },
         {
           "name": "Silver",
-          "price": "3,00,000 BDT",
-          "price_usd": "$2,400",
           "perks": [
             "Company logo on drone body (left/right) for SUAS 2026",
             "Company logo on official souvenirs (T-shirt, mug)",
@@ -1508,85 +1500,11 @@
         },
         {
           "name": "Bronze",
-          "price": "2,00,000 BDT",
-          "price_usd": "$1,600",
           "perks": [
             "Company logo on official souvenirs (T-shirt) for SUAS 2026",
             "Mentioned in seminars",
             "Mentioned on the website and in media"
           ]
-        }
-      ],
-      "show_budget": true,
-      "budget_title": "Project budget",
-      "budget_note": "Estimated costs, prepared for SUAS 2026 in Oklahoma, USA.",
-      "budgets": [
-        {
-          "title": "Drone fabrication (UAV) with R&D",
-          "rows": [
-            {
-              "item": "Phase 1 (78 items)",
-              "bdt": "586,084",
-              "usd": "$4,793",
-              "share": "18.46%"
-            },
-            {
-              "item": "Phase 2 (65 items)",
-              "bdt": "2,589,583",
-              "usd": "$21,176",
-              "share": "81.55%"
-            }
-          ],
-          "total_bdt": "3,175,667",
-          "total_usd": "$25,969"
-        },
-        {
-          "title": "Administrative budget (SUAS 2026)",
-          "rows": [
-            {
-              "item": "Flight fare",
-              "bdt": "3,200,000",
-              "usd": "$25,600",
-              "share": "41.29%"
-            },
-            {
-              "item": "Hotel fare",
-              "bdt": "2,500,000",
-              "usd": "$20,000",
-              "share": "32.26%"
-            },
-            {
-              "item": "Vehicle",
-              "bdt": "1,000,000",
-              "usd": "$8,000",
-              "share": "12.90%"
-            },
-            {
-              "item": "Food",
-              "bdt": "700,000",
-              "usd": "$5,600",
-              "share": "9.03%"
-            },
-            {
-              "item": "Cargo",
-              "bdt": "350,000",
-              "usd": "$2,800",
-              "share": "4.52%"
-            }
-          ],
-          "total_bdt": "7,750,000",
-          "total_usd": "$62,000"
-        }
-      ],
-      "funding_title": "Funding plan",
-      "funding": [
-        {
-          "label": "University contribution",
-          "amount": "3,175,667 BDT"
-        },
-        {
-          "label": "Support needed from sponsors",
-          "amount": "7,750,000 BDT"
         }
       ],
       "partners_title": "Specialized partnerships",

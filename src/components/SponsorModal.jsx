@@ -43,7 +43,7 @@ export default function SponsorModal({ open, onClose }) {
           {benefits.map((b) => <li key={b.title} className="flex gap-3.5"><CardIcon title={b.title} className="h-7 w-7 shrink-0 text-[#7fd0d9]" /><span><span className="block text-[15px] font-semibold">{b.title}</span><span className="mt-0.5 block text-[13px] leading-[1.5] opacity-85">{b.description}</span></span></li>)}
         </ul>
         <ul className="text-[15px]">
-          {(proposal?.packages ?? tiers).map((p) => <li key={p.name}><SmartLink page href="/sponsor#packages" onClick={onClose} className="flex justify-between gap-4 border-b border-white/15 py-2.5 font-semibold underline-offset-4 hover:underline"><span>{p.name}</span><span className="font-medium opacity-85">{p.price ?? `${p.perks.length} benefits`}</span></SmartLink></li>)}
+          {(proposal?.packages ?? tiers).map((p) => <li key={p.name}><SmartLink page href="/sponsor#packages" onClick={onClose} className="flex justify-between gap-4 border-b border-white/15 py-2.5 font-semibold underline-offset-4 hover:underline"><span>{p.name}</span><span className="font-medium opacity-85">{p.perks.length} benefits</span></SmartLink></li>)}
         </ul>
       </div>
     </Dialog>

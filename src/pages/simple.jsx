@@ -1,5 +1,4 @@
 /* Pages made of one or two existing sections */
-import { useState } from 'react'
 import { siteContent } from '../data/siteContent'
 import { Markdown } from '../lib/markdown'
 import { Reveal } from '../lib/motion'
@@ -48,13 +47,12 @@ export const ContactPage = () => (
 
 export function SponsorPage() {
   const { proposal, tiers, partnerText, contactNote } = c.sponsors
-  const [level, setLevel] = useState('')
   return (
     <Page title={c.nav.cta.label} description={partnerText}>
       <Sponsors />
-      {proposal && <Proposal onSelect={setLevel} />}
+      {proposal && <Proposal />}
       <FormPanel id="inquiry" title={c.nav.cta.label} text={contactNote}>
-        <InquiryForm type="sponsor" button="Send inquiry" preset={{ level }} done={{ title: 'Inquiry sent', text: 'Thank you for your interest. The team will get back to you by email.' }} fields={[...person, { name: 'organization', label: 'Organization', half: true, autoComplete: 'organization' }, { name: 'level', label: 'Partnership level', type: 'select', half: true, options: [...(proposal?.packages ?? tiers).map((t) => t.name), 'Not sure yet'] }, { name: 'message', label: 'How would you like to support the team?', type: 'textarea' }]} />
+        <InquiryForm type="sponsor" button="Send inquiry" done={{ title: 'Inquiry sent', text: 'Thank you for your interest. The team will get back to you by email.' }} fields={[...person, { name: 'organization', label: 'Organization', half: true, autoComplete: 'organization' }, { name: 'level', label: 'Partnership level', type: 'select', half: true, options: [...(proposal?.packages ?? tiers).map((t) => t.name), 'Not sure yet'] }, { name: 'message', label: 'How would you like to support the team?', type: 'textarea' }]} />
       </FormPanel>
     </Page>
   )
