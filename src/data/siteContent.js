@@ -129,7 +129,7 @@ function build(data) {
       phone: contact.phone,
       phoneHref,
       link: { label: withoutArrow(contact.maps_cta), href: mapsUrl },
-      marker: [90.45, 23.8], // [longitude, latitude] on the dotted map
+      marker: [90.4497, 23.7978], // [longitude, latitude] of UIU, Madani Avenue, Badda
       mapsKey: data.integrations?.google_maps_api_key || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
     },
 

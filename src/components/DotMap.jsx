@@ -88,7 +88,13 @@ export default function DotMap({ markers = [], className = '' }) {
       <canvas ref={ref} className="block w-full" style={{ aspectRatio: 1 / RATIO }} />
       {markers.map((m) => {
         const [x, y] = project(m)
-        return <span key={m.join()} className="absolute w-[27%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone p-[2%]" style={{ left: `${x * 100}%`, top: `${(y / RATIO) * 100}%` }}><Emblem className="block w-full!" weight={9} /></span>
+        // The tip of the pin stands on the exact spot; the dots are drawn 3px in from the corner
+        return (
+          <span key={m.join()} className="absolute grid aspect-square w-[14%] -translate-x-1/2 -translate-y-[120%] place-items-center" style={{ left: `calc(${x * 100}% + 3px)`, top: `calc(${(y / RATIO) * 100}% + 3px)` }}>
+            <span className="absolute inset-0 rotate-45 rounded-full rounded-br-[2px] border-2 border-accent bg-panel" />
+            <Emblem className="relative block w-[84%]!" weight={9} />
+          </span>
+        )
       })}
     </div>
   )
