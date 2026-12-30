@@ -14,9 +14,9 @@ export default function Contact({ className = '' }) {
         <div>
           <Title className="display text-[clamp(44px,5vw,82px)] leading-[.98]!">{contact.title}</Title>
           <p className="mt-8 max-w-[31ch] text-[clamp(16px,1.3vw,19px)] leading-[1.5] text-muted">{contact.address}</p>
-          <ul className="mt-6 space-y-1.5 text-[clamp(16px,1.3vw,19px)] font-medium">
-            <li><a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:underline">{contact.email}</a></li>
-            <li><a href={contact.phoneHref} className="underline-offset-4 hover:underline">{contact.phone}</a></li>
+          <ul className="mt-5 text-[clamp(16px,1.3vw,19px)] font-medium">
+            <li><a href={`mailto:${contact.email}`} className="inline-block py-1 break-all underline-offset-4 hover:underline">{contact.email}</a></li>
+            <li><a href={contact.phoneHref} className="inline-block py-1 underline-offset-4 hover:underline">{contact.phone}</a></li>
           </ul>
           <SmartLink href={contact.link.href} className="mt-8 inline-flex items-center gap-1.5 text-[14px] font-bold">{contact.link.label} <ArrowUp /></SmartLink>
         </div>

@@ -5,7 +5,9 @@ import { siteContent } from '../data/siteContent'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
 import { Emblem } from '../components/Brand'
-import { ArrowRight, ToTop } from '../components/Icons'
+import { ArrowRight, Facebook, Instagram, Mail, Phone, ToTop, YouTube } from '../components/Icons'
+
+const SOCIAL = { Facebook, Instagram, YouTube }
 
 /** Sizes the wordmark so logo + name always span the full width, whatever their proportions. */
 function Wordmark() {
@@ -57,22 +59,28 @@ export default function Footer() {
             <SmartLink href={c.cta.href} className="mt-7 inline-flex h-[38px] items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold text-on-ink transition-transform duration-300 ease-air hover:scale-[1.02]">{c.cta.label} <ArrowRight /></SmartLink>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-3 gap-6 text-[13px]">
-            {c.columns.map((col) => (
+            {c.columns.map((col, i) => (
               <div key={col.title}>
                 <h3 className="text-muted">{col.title}</h3>
-                <ul className="mt-3 space-y-2">
-                  {col.links.map((l) => <li key={l.label}><SmartLink href={l.href} className="text-left font-semibold underline-offset-4 hover:underline">{l.label}</SmartLink></li>)}
+                <ul className="mt-2 md:mt-3 md:space-y-2">
+                  {col.links.map((l) => <li key={l.label}><SmartLink href={l.href} className="inline-block py-[7px] text-left font-semibold md:py-0 underline-offset-4 hover:underline">{l.label}</SmartLink></li>)}
+                  {i === c.columns.length - 1 && <li className="lg:hidden"><SmartLink href="#cookies" className="inline-block py-[7px] text-left md:py-0 font-semibold">{siteContent.cookies.title}</SmartLink></li>}
                 </ul>
               </div>
             ))}
           </nav>
         </div>
         <div className="mt-16 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between md:mt-36">
-          <p className="text-[12px] leading-[1.6] font-medium">
-            <a href={`mailto:${contact.email}`} className="block break-all underline-offset-4 hover:underline">{contact.email}</a>
-            <a href={contact.phoneHref} className="block underline-offset-4 hover:underline">{contact.phone}</a>
-            {c.social.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="mt-2 mr-4 inline-block underline-offset-4 hover:underline">{s.label}</a>)}
-          </p>
+          <div className="text-[14px] leading-[1.5] font-medium">
+            <a href={`mailto:${contact.email}`} className="flex w-fit items-center gap-2.5 py-1 break-all underline-offset-4 hover:underline"><Mail className="h-[18px] w-[18px] shrink-0" /> {contact.email}</a>
+            <a href={contact.phoneHref} className="flex w-fit items-center gap-2.5 py-1 underline-offset-4 hover:underline"><Phone className="h-[18px] w-[18px] shrink-0" /> {contact.phone}</a>
+            <p className="mt-3 flex gap-2.5">
+              {c.social.map(({ label, url }) => {
+                const Icon = SOCIAL[label]
+                return <a key={label} href={url} target="_blank" rel="noreferrer" title={label} aria-label={label} className="grid h-11 min-w-11 place-items-center rounded-full border border-line bg-stone transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-on-ink">{Icon ? <Icon className="h-5 w-5" /> : <span className="px-4">{label}</span>}</a>
+              })}
+            </p>
+          </div>
           <p className="text-[12px] sm:text-right leading-[1.6] font-medium">{c.legal.map((l) => <span key={l} className="block">{l}</span>)}</p>
         </div>
         <div className="mt-10 md:mt-14"><Wordmark /></div>

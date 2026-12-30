@@ -20,8 +20,8 @@ export default function NotFound() {
           <SmartLink href="/" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-on-ink transition-transform duration-300 ease-air hover:scale-[1.02]">Go to the home page</SmartLink>
           <button type="button" aria-haspopup="dialog" onClick={() => open('search')} className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 transition-transform duration-300 ease-air hover:scale-[1.02]"><Search className="h-4 w-4" /> Search</button>
         </div>
-        <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-muted">
-          {siteContent.nav.items.map((l) => <li key={l.href}><SmartLink page href={l.href} className="underline-offset-4 hover:text-ink hover:underline">{l.label}</SmartLink></li>)}
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-6 text-[15px] text-muted">
+          {siteContent.nav.items.map((l) => <li key={l.href}><SmartLink page href={l.href} className="inline-block py-2 underline-offset-4 hover:text-ink hover:underline">{l.label}</SmartLink></li>)}
         </ul>
       </div>
     </Page>

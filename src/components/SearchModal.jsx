@@ -21,7 +21,7 @@ function find(query) {
 
 export default function SearchModal({ open, onClose }) {
   return (
-    <Dialog open={open} onClose={onClose} labelledBy="search-label" className="w-full max-w-[640px] self-start overflow-hidden rounded-[28px] bg-panel shadow-2xl sm:mt-[10vh]">
+    <Dialog open={open} onClose={onClose} labelledBy="search-label" className="w-full max-w-[640px] mt-0! overflow-hidden rounded-[28px] bg-panel shadow-2xl sm:mt-[10vh]!">
       <SearchPanel onClose={onClose} />
     </Dialog>
   )

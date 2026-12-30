@@ -28,7 +28,7 @@ export default function ProjectPage() {
       <ReadingProgress target={article} />
       <article ref={article}>
         <header className="relative h-[clamp(480px,86svh,900px)] overflow-hidden rounded-b-[clamp(28px,4vw,64px)] text-cream">
-          <Media src={p.image} tint={p.tint} alt="" eager style={{ animation: 'kenburns 16s ease-in-out infinite alternate' }} />
+          <Media src={p.image} focus={p.focus} tint={p.tint} alt="" eager style={{ animation: 'kenburns 16s ease-in-out infinite alternate' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#040819]/45 via-[#040819]/15 to-[#040819]/75" />
           <div className="shell absolute inset-x-0 bottom-[clamp(36px,7vh,84px)]">
             <h1 className="display text-[clamp(56px,10vw,168px)] leading-[.98]!">{p.name}</h1>

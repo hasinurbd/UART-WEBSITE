@@ -65,7 +65,7 @@
   background: var(--tone);
   [data-theme='dark'] & { background: color-mix(in srgb, var(--tone) 13%, var(--color-page)); }
 }
-/* Pages cross-fade; the header stays put */
+/* Pages cross-fade; the header stays put. Keep the name on the frosted bar itself: on a parent it switches the blur off. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 .site-header { view-transition-name: site-header; }
 

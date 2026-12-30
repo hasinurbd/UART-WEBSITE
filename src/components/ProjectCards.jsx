@@ -23,7 +23,7 @@ export default function ProjectCards({ items, compact = false, onNavigate }) {
             <SmartLink href={p.href} onClick={onNavigate} className="group absolute inset-0 block w-full text-center text-white">
               {/* Fixed-width artwork: the card is a window onto it, so nothing rescales while it widens */}
               <span className={`absolute top-0 left-1/2 h-full -translate-x-1/2 transition-transform duration-[900ms] ease-air group-hover:scale-[1.02] ${compact ? 'w-[340px]' : 'w-full md:w-[660px]'}`}>
-                <Media src={p.image} tint={p.tint} mark={false} />
+                <Media src={p.image} focus={p.focus} tint={p.tint} mark={false} />
               </span>
               <span className={`absolute inset-0 bg-gradient-to-b from-[#15263c]/45 via-[#15263c]/30 to-[#15120e]/45 transition-opacity duration-700 ${on ? 'opacity-85' : 'opacity-100'}`} />
               <span className="absolute inset-x-1 top-1/2 flex -translate-y-1/2 flex-col items-center">

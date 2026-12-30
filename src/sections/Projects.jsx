@@ -20,7 +20,7 @@ export default function Projects({ className = '' }) {
       <Reveal delay={0.08} className="mt-6 flex flex-col gap-7 md:mt-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="max-w-[34em] text-[clamp(16px,1.3vw,19px)] leading-[1.6] text-muted">{c.subtitle}</p>
-          <dl className="mt-6 flex flex-wrap gap-x-9 gap-y-4">
+          <dl className="mt-6 grid grid-cols-2 gap-x-9 gap-y-4 sm:flex sm:flex-wrap">
             {c.counters.map((n) => (
               <div key={n.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-[13px] text-muted first-letter:uppercase">{n.label}</dt>

@@ -45,11 +45,11 @@ function Story({ kind, story: s, more }) {
       <ReadingProgress target={article} />
       <article ref={article} className="shell">
         <header className="mx-auto max-w-[900px] text-center">
-          <SmartLink href={`/${kind}`} className="text-[15px] font-semibold text-accent underline-offset-4 hover:underline">{LISTS[kind].back}</SmartLink>
-          <h1 className="display mx-auto mt-5 text-[clamp(36px,5.200vw,80px)] leading-[1.06]! text-balance">{s.title}</h1>
+          <SmartLink href={`/${kind}`} className="inline-block py-2 text-[15px] font-semibold text-accent underline-offset-4 hover:underline">{LISTS[kind].back}</SmartLink>
+          <h1 className="display mx-auto mt-3 text-[clamp(36px,5.200vw,80px)] leading-[1.06]! text-balance">{s.title}</h1>
           {s.excerpt && <p className="mx-auto mt-6 max-w-[38em] text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-balance text-muted">{s.excerpt}</p>}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[15px] font-medium">
-            {people.length > 0 && <span className="flex -space-x-2.5">{people.filter((x) => x.image).map((x) => <span key={x.name} className="h-9 w-9 overflow-hidden rounded-full border-2 border-page bg-stone"><Media src={x.image} focus="50% 0%" /></span>)}</span>}
+            {people.length > 0 && <span className="flex -space-x-2.5">{people.filter((x) => x.image).map((x) => <span key={x.name} className="h-9 w-9 overflow-hidden rounded-full border-2 border-page bg-stone"><Media src={x.image} focus="50% 0%" className="origin-[50%_14%] scale-[1.9]" /></span>)}</span>}
             <span>{people.length ? new Intl.ListFormat('en').format(people.map((x) => x.name)) : s.author && `By ${s.author}`}</span>
             <span className="text-muted">{[s.category, s.note].filter(Boolean).join(', ')}</span>
             <ShareButton title={s.title} />
@@ -79,7 +79,7 @@ function Story({ kind, story: s, more }) {
                 <ul className="mt-5 grid gap-5 sm:grid-cols-3">
                   {people.map((x) => (
                     <li key={x.name} className="flex items-center gap-3 sm:block">
-                      <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-[16px] bg-[#e6ebf4]"><Media src={x.image} alt="" focus="50% 0%" /></span>
+                      <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-[16px] bg-[#e6ebf4]"><Media src={x.image} alt="" focus="50% 0%" className="origin-[50%_14%] scale-[1.7]" /></span>
                       <span><span className="block text-[15px] leading-snug font-semibold sm:mt-3">{x.name}</span>{x.team && <span className="mt-0.5 block text-[13px] leading-snug text-muted">{x.team}</span>}</span>
                     </li>
                   ))}

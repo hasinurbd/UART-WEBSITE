@@ -50,10 +50,10 @@ export default function Navbar() {
       initial={{ opacity: 0, y: -24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-      className="site-header pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center px-4"
+      className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center px-4"
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && closeAll()}
     >
-      <nav aria-label="Main" onPointerLeave={mouse(() => hide())} className="pointer-events-auto flex w-full max-w-[1130px] items-center justify-between rounded-full border border-line bg-panel/85 py-1.5 pr-1.5 pl-4 shadow-[0_10px_34px_-12px_rgb(0_0_0/.22)] backdrop-blur-xl">
+      <nav aria-label="Main" onPointerLeave={mouse(() => hide())} className="site-header pointer-events-auto flex w-full max-w-[1130px] items-center justify-between rounded-full border border-line bg-panel/85 py-1.5 pr-1.5 pl-4 shadow-[0_10px_34px_-12px_rgb(0_0_0/.22)] backdrop-blur-xl">
         <SmartLink href="/" onClick={closeAll} className="flex shrink-0 items-center gap-1.5" aria-label={`${brand.fullName}, home`}>
           <Emblem className="h-[34px]" weight={9} />
           <span className="display text-[25px] leading-none!">{brand.name}</span>
@@ -159,7 +159,7 @@ function MobileProjects({ item, onNavigate }) {
       <div className="grid gap-1.5 pb-3">
         {rows.map((r) => (
           <SmartLink key={r.title} href={r.href} onClick={onNavigate} className="flex w-full items-center gap-3 rounded-[14px] bg-stone p-2.5 text-left">
-            {r.tint && <span className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px]"><Media src={r.image} tint={r.tint} /></span>}
+            {r.tint && <span className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px]"><Media src={r.image} focus={r.focus} tint={r.tint} /></span>}
             <span className="min-w-0">
               <span className="block text-[15px] font-semibold">{r.title}</span>
               {r.text && <span className="block text-[13px] leading-snug text-muted">{r.text}</span>}

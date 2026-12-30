@@ -10,9 +10,10 @@ const read = () => {
   try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} }
 }
 
+/** Phones and tablets have a link in the footer instead, so that nothing covers the text */
 export function CookieButton({ onOpen }) {
   return (
-    <button type="button" onClick={onOpen} aria-haspopup="dialog" className="fixed right-4 bottom-4 z-40 rounded-full border border-line bg-panel/90 px-3.5 py-[7px] text-[10px] font-semibold tracking-[.14em] text-muted uppercase shadow-sm backdrop-blur transition hover:bg-panel hover:text-ink">
+    <button type="button" onClick={onOpen} aria-haspopup="dialog" className="fixed right-4 bottom-4 z-40 hidden rounded-full lg:block border border-line bg-panel/90 px-3.5 py-[7px] text-[10px] font-semibold tracking-[.14em] text-muted uppercase shadow-sm backdrop-blur transition hover:bg-panel hover:text-ink">
       {c.button}
     </button>
   )

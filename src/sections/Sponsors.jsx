@@ -59,7 +59,7 @@ function Logos({ as, className }) {
   const c = siteContent.sponsors
   return (
     <div id="our-sponsors" className={`scroll-mt-24 rounded-[26px] bg-[#040819] px-6 py-14 text-white md:px-14 md:py-20 dark:bg-panel ${className}`}>
-      <Reveal as={as} className="display text-center text-[clamp(36px,4.4vw,72px)]">{c.title}</Reveal>
+      <Reveal as={as} className="display text-center text-[clamp(36px,4.4vw,72px)] text-balance">{c.title}</Reveal>
       <ul className="mt-12 grid grid-cols-2 items-center gap-x-6 gap-y-12 md:mt-16 md:grid-cols-4 md:gap-y-16">
         {c.logos.map((s, i) => (
           <Reveal as="li" key={s.name} delay={(i % 4) * 0.06} className="grid h-20 place-items-center">

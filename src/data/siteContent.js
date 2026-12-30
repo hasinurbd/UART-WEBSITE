@@ -12,6 +12,9 @@ import { fallBack, getData } from './loadContent'
 const TINT = { navy: ['#35598f', '#12264c'], teal: ['#2f7f88', '#0d4350'], orange: ['#c76a30', '#74340f'], sky: ['#5b93c4', '#285a8c'], slate: ['#56617c', '#262e45'] }
 const TONE = ['#e2e8f0', '#d3e2f0', '#d2e6e6', '#f3ddcd', '#dcdcee', '#dfe5dd']
 
+/* Where the drone is in our own project pictures, so that a narrow crop on phones keeps it in view */
+const FOCUS = { '/media/projects/raven.webp': '87% 50%', '/media/projects/aether.webp': '27% 50%' }
+
 export const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const withoutArrow = (s) => s.replace(/\s*[→↗]\s*$/, '')
 
@@ -21,7 +24,7 @@ function build(data) {
   const linkFor = (href) => navigation.primary_links.find((l) => l.href === href) ?? { label: href.slice(1), href }
   const heroImage = [hero.hero_image].flat()[0] ?? '' // older saves kept a list here
 
-  const projects = lab.projects.map((p, i) => ({ ...p, href: `/projects/${p.slug || slug(p.name)}`, tint: [TINT.navy, TINT.orange, TINT.teal][i % 3] }))
+  const projects = lab.projects.map((p, i) => ({ ...p, href: `/projects/${p.slug || slug(p.name)}`, focus: FOCUS[p.image], tint: [TINT.navy, TINT.orange, TINT.teal][i % 3] }))
 
   const people = new Map(team.members.map((m) => [m.name, m]))
   const posts = blog.posts.map((p, i) => ({
