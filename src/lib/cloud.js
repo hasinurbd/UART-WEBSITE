@@ -35,26 +35,32 @@ export function cardClip(t, width, height, radius) {
   return `polygon(${[...top, ...bottom].join(',')})`
 }
 
-/* Hero: the bottom edge starts flat and gathers into hanging cloud lobes. */
-const LOBES = [[0, 0.36, 0], [0.1, 0.3, 0], [0.19, 0.27, 0], [0.225, 0.2, 0], [0.27, 0.06, 0], [0.35, -0.03, 0], [0.43, -0.01, 0], [0.485, 0.07, 1], [0.54, 0.02, 0], [0.61, 0.02, 0], [0.69, 0.1, 0], [0.77, 0.19, 0], [0.88, 0.24, 0], [1, 0.34, 0]]
-const HERO = Array.from({ length: 97 }, (_, i) => {
-  const x = i / 96
-  let k = 0
-  while (k < LOBES.length - 2 && x > LOBES[k + 1][0]) k++
-  const p = (j) => LOBES[clamp(j, 0, LOBES.length - 1)]
-  const [a, b] = [p(k), p(k + 1)]
-  const h = b[0] - a[0]
-  const slope = (j) => (p(j)[2] ? 0 : (p(j + 1)[1] - p(j - 1)[1]) / (p(j + 1)[0] - p(j - 1)[0]))
-  const u = (x - a[0]) / h
-  const [u2, u3] = [u * u, u * u * u]
-  // Hermite spline through the lobe points
-  const y = (2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * h * slope(k) + (-2 * u3 + 3 * u2) * b[1] + (u3 - u2) * h * slope(k + 1)
-  return [x, y]
-})
+/* Hero: the bottom edge starts flat and gathers into round puffs that hang like the underside of a cloud.
+   [center, radius] in parts of the width, then how far above the bottom edge the puff ends. Neighbors must overlap. Phones and tablets get fewer, larger ones. */
+const WIDE = [[0, 0.17, 0.29], [0.19, 0.14, 0.165], [0.395, 0.17, 0], [0.62, 0.15, 0.05], [0.81, 0.13, 0.17], [1, 0.16, 0.29]]
+const UPRIGHT = [[0.13, 0.2, 0.11], [0.47, 0.24, 0], [0.84, 0.22, 0.07]]
+const STEPS = 200
 
-/** t = 0 flat edge at the bottom of the hero, t = 1 full cloud */
-export function heroClip(t) {
+/** Height of the edge above the bottom, left to right. `round` turns a radius in widths into heights, so the puffs stay circles. */
+function underside(puffs, round) {
+  let edge = Array.from({ length: STEPS + 1 }, (_, i) => Math.min(...puffs.map(([cx, r, end]) => {
+    const d = Math.abs(i / STEPS - cx) / r
+    return d < 1 ? end + r * round * (1 - Math.sqrt(1 - d * d)) : Infinity
+  })))
+  // Softens the notches where two puffs meet
+  for (let pass = 0; pass < 6; pass++) edge = edge.map((y, i) => (edge[Math.max(0, i - 1)] + 2 * y + edge[Math.min(STEPS, i + 1)]) / 4)
+  const lowest = Math.min(...edge)
+  return edge.map((y) => y - lowest)
+}
+
+let drawn = {}
+
+/** t = 0 flat edge at the bottom of the hero, t = 1 full cloud; `aspect` = width / height */
+export function heroClip(t, aspect) {
   if (t <= 0) return 'none'
-  const edge = HERO.map(([x, y]) => `${pct(x)} ${pct(1 - Math.max(0, y + 0.03) * t)}`).reverse()
-  return `polygon(0% 0%,100% 0%,${edge.join(',')})`
+  if (drawn.aspect !== aspect) {
+    const depth = Math.min(1, aspect * 0.62 + 0.2) // a narrow screen gets a shallower cloud
+    drawn = { aspect, edge: underside(aspect < 1.1 ? UPRIGHT : WIDE, Math.min(1.8, aspect) / depth).map((y) => y * depth) }
+  }
+  return `polygon(0% 0%,100% 0%,${drawn.edge.map((y, i) => `${pct(i / STEPS)} ${pct(1 - y * clamp(t))}`).reverse().join(',')})`
 }

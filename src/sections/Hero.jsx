@@ -11,7 +11,7 @@ export default function Hero() {
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   // The flat bottom edge gathers into a cloud over the first ~60% of the scroll
-  const clipPath = useTransform(scrollYProgress, (p) => heroClip(Math.min(1, p / 0.6) * Math.min(1, (window.innerWidth / window.innerHeight) * 0.62 + 0.2)))
+  const clipPath = useTransform(scrollYProgress, (p) => heroClip(p / 0.6, window.innerWidth / window.innerHeight))
   const drift = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '16%'])
 
   // Clear the lower text before the cloud edge reaches it
