@@ -25,6 +25,7 @@ dist-ssr
 
 # Saved content, accounts and passwords never go into git
 local-data/
+backups/
 .env
 .env.*
 !.env.example

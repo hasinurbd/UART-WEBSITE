@@ -1,7 +1,8 @@
 # UIU Aerial Robotics Team website
 
 The public website, a dashboard for editing it, and a PostgreSQL database behind both.
-Built with React, Tailwind CSS and Framer Motion, hosted on Vercel.
+Built with React, Tailwind CSS and Framer Motion. Hosted on Vercel, and ready for other hosts:
+see [HOSTING.md](HOSTING.md).
 
 ## Put it online
 
@@ -61,8 +62,10 @@ and keeps its data in `local-data/`, so there is no database to install.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Website, dashboard and database, updating as you edit |
-| `npm start` | The finished website, as visitors get it |
-| `npm test` | Checks the backend |
+| `npm run preview` | The finished website, with the database on your computer |
+| `npm run build`, then `npm start` | The finished website, as on a host. It needs `DATABASE_URL` |
+| `npm run backup` | Saves everything in the database in one file |
+| `npm test` | Checks the backend and the server |
 | `npm run lint` | Checks the code for mistakes |
 
 ### Where things are
@@ -76,6 +79,7 @@ and keeps its data in `local-data/`, so there is no database to install.
 | `src/admin/` | The dashboard. `schema.js` lists every field it can edit |
 | `server/` | The backend. `db.js` has the SQL tables, `app.js` the addresses it answers |
 | `api/index.js` | Connects the backend to Vercel |
+| `server/start.js` | Runs the website on any other host |
 | `public/media/` | Pictures and videos that come with the code |
 
 To add a field, add it to `siteData.json`, list it in `schema.js`, and use it in a section.

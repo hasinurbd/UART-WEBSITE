@@ -1,0 +1,42 @@
+# The whole website on your own server: site, database and https. See HOSTING.md.
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://uart:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/uart?sslmode=disable
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    volumes:
+      - ./backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: uart
+      POSTGRES_DB: uart
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uart -d uart"]
+      interval: 5s
+      retries: 20
+
+  # Gets the https certificate by itself, once the domain points to this server
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?Set DOMAIN in .env} --to site:3000
+    ports: ["80:80", "443:443"]
+    volumes:
+      - certificates:/data
+    depends_on: [site]
+
+volumes:
+  database:
+  certificates:

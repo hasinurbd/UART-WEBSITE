@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
-/** Runs the backend inside `npm run dev` and `npm start`, and gives the home page its share tags. */
+/** Runs the backend inside `npm run dev` and `npm run preview`, and gives the home page its share tags. */
 function backend(mode) {
   const load = async () => {
     for (const [k, v] of Object.entries(loadEnv(mode, process.cwd(), ''))) process.env[k] ??= v

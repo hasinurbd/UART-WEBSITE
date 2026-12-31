@@ -1,4 +1,4 @@
-/* The SQL database. On Vercel this is PostgreSQL (Neon); on your computer it is the same
+/* The SQL database. On a host this is the PostgreSQL that DATABASE_URL names; on your computer it is the same
    PostgreSQL running inside Node, saved in local-data/. The tables create themselves. */
 
 /** An error whose message can be shown to the person. */
@@ -63,15 +63,18 @@ const TABLES = `
   );`
 
 const address = process.env.DATABASE_URL || process.env.POSTGRES_URL
-export const connected = Boolean(address) || !process.env.VERCEL
+export const connected = Boolean(address) || !(process.env.VERCEL || process.env.UART_SERVER)
 
 async function open() {
   if (address) {
     const { default: postgres } = await import('postgres')
     const url = new URL(address)
     const local = /^(localhost|127\.0\.0\.1)$/.test(url.hostname)
+    // Connections are encrypted, except on the same machine or when the address ends in ?sslmode=disable
+    const mode = url.searchParams.get('sslmode')
+    const ssl = local || mode === 'disable' ? false : mode === 'verify-full' ? mode : 'require'
     url.search = '' // hosts add options here that not every driver understands
-    const sql = postgres(url.href, { ssl: local ? false : 'require', max: 5, idle_timeout: 20, connect_timeout: 15, prepare: false, onnotice: () => {} })
+    const sql = postgres(url.href, { ssl, max: 5, idle_timeout: 20, connect_timeout: 15, prepare: false, onnotice: () => {} })
     const runner = (q) => (text, values = []) => q.unsafe(text, values)
     return { query: runner(sql), script: (text) => sql.unsafe(text), begin: (work) => sql.begin((tx) => work(runner(tx))) }
   }
@@ -83,7 +86,7 @@ async function open() {
 
 let opening
 async function database() {
-  if (!connected) throw new Problem('The database is not connected yet. In Vercel, open Storage and connect Neon to this project.', 503)
+  if (!connected) throw new Problem('The database is not connected yet. Open /admin to see how to connect it.', 503)
   opening ??= open().then(async (db) => {
     // The lock keeps two servers that start together from creating the same table twice
     await db.script(`begin; select pg_advisory_xact_lock(72101); ${TABLES} commit;`)

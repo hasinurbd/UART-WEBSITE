@@ -57,7 +57,7 @@ async function sendContent(req) {
   const { version, content } = await getContent()
   const key = connected ? await getSetting('google_maps_api_key') : ''
   // Vercel keeps a copy for a few seconds and refreshes it in the background, so the database gets little work
-  const headers = { ETag: `"${version}-${process.env.VERCEL_DEPLOYMENT_ID ?? 'local'}-${key.slice(-6)}"`, 'Cache-Control': 'no-cache', 'Vercel-CDN-Cache-Control': 'max-age=10, stale-while-revalidate=86400' }
+  const headers = { ETag: `"${version}-${process.env.VERCEL_DEPLOYMENT_ID ?? process.env.UART_BUILD ?? 'local'}-${key.slice(-6)}"`, 'Cache-Control': 'no-cache', 'Vercel-CDN-Cache-Control': 'max-age=10, stale-while-revalidate=86400' }
   if (req.headers.get('if-none-match')?.includes(headers.ETag)) return new Response(null, { status: 304, headers })
   return json({ ...content, integrations: { google_maps_api_key: key } }, 200, headers)
 }

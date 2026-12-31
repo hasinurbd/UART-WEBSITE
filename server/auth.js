@@ -103,7 +103,7 @@ export async function sessionInfo(req) {
   const user = connected && (await current(req))
   if (user) return { user: shown(user), csrf: user.csrf }
   const login = (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) || (connected && (await people()).length)
-  return { user: null, csrf: null, missing: [!connected && 'database', !login && 'login'].filter(Boolean) }
+  return { user: null, csrf: null, missing: [!connected && 'database', !login && 'login'].filter(Boolean), vercel: Boolean(process.env.VERCEL) }
 }
 
 export async function requireUser(req) {

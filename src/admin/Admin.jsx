@@ -22,7 +22,7 @@ export default function Admin() {
   }, [])
   if (error) return <Gate title="Dashboard"><Notice>{error}</Notice></Gate>
   if (!session) return null
-  if (!session.user) return <Gate title="Sign in">{session.missing?.length ? <Setup missing={session.missing} /> : <SignIn onSession={setSession} />}</Gate>
+  if (!session.user) return <Gate title="Sign in">{session.missing?.length ? <Setup {...session} /> : <SignIn onSession={setSession} />}</Gate>
   return <StoreProvider session={session} onSession={setSession}><Shell /></StoreProvider>
 }
 
@@ -40,13 +40,23 @@ const Gate = ({ title, children }) => (
 
 /** Shown on a new website, until its owner has connected everything the dashboard needs. */
 const STEPS = {
-  database: <>Open <strong>Storage</strong>, choose <strong>Neon</strong> and connect it to this project.</>,
-  login: <>Open <strong>Settings, Environment Variables</strong> and add <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>.</>,
+  vercel: {
+    intro: 'In your Vercel project:',
+    database: <>Open <strong>Storage</strong>, choose <strong>Neon</strong> and connect it to this project.</>,
+    login: <>Open <strong>Settings, Environment Variables</strong> and add <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>.</>,
+    last: <>Open <strong>Deployments</strong> and redeploy the latest one.</>,
+  },
+  other: {
+    intro: 'In your host’s environment variables, or in the .env file on your server:',
+    database: <>Add <code>DATABASE_URL</code>, the address of your PostgreSQL database.</>,
+    login: <>Add <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>.</>,
+    last: 'Restart the website.',
+  },
 }
-const Setup = ({ missing }) => (
+const Setup = ({ missing, vercel, steps = STEPS[vercel ? 'vercel' : 'other'] }) => (
   <div className="text-[15px] leading-[1.6]">
-    <p>The dashboard is almost ready. In your Vercel project:</p>
-    <ol className="mt-4 list-decimal space-y-3 pl-5">{missing.map((x) => <li key={x}>{STEPS[x]}</li>)}<li>Open <strong>Deployments</strong> and redeploy the latest one.</li></ol>
+    <p>The dashboard is almost ready. {steps.intro}</p>
+    <ol className="mt-4 list-decimal space-y-3 pl-5">{missing.map((x) => <li key={x}>{steps[x]}</li>)}<li>{steps.last}</li></ol>
   </div>
 )
 
