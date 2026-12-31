@@ -161,6 +161,9 @@ test('pictures are stored, renamed and served', async () => {
 
 test('other files are refused, whatever they are called', async () => {
   for (const [name, text] of Object.entries({ 'x.jpg': '<?php echo 1;', 'x.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>', 'x.html': '<!doctype html>' })) same((await upload(name, text)).status, 415, name)
+  // An iPhone photo begins like an MP4 video does
+  for (const brand of ['heic', 'mif1', 'avif']) same((await upload('IMG_3080.HEIC', Buffer.from(`\0\0\0\x28ftyp${brand}`))).status, 415, brand)
+  same((await upload('clip.mp4', Buffer.from('\0\0\0\x20ftypisom'))).json.mime, 'video/mp4')
   same((await upload('big.jpg', Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(4.2 * 1024 * 1024)]))).status, 413)
 })
 

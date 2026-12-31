@@ -26,6 +26,8 @@ export default function ProjectCards({ items, compact = false, onNavigate }) {
                 <Media src={p.image} focus={p.focus} tint={p.tint} mark={false} />
               </span>
               <span className={`absolute inset-0 bg-gradient-to-b from-[#15263c]/45 via-[#15263c]/30 to-[#15120e]/45 transition-opacity duration-700 ${on ? 'opacity-85' : 'opacity-100'}`} />
+              {/* Keeps the white text readable on bright pictures */}
+              <span className="absolute inset-0 bg-[radial-gradient(ellipse_70%_48%_at_50%_50%,rgb(8_12_20/.66),rgb(8_12_20/.4)_50%,transparent),linear-gradient(to_top,rgb(8_12_20/.6),transparent_38%)]" />
               <span className="absolute inset-x-1 top-1/2 flex -translate-y-1/2 flex-col items-center">
                 <span className={`font-semibold tracking-[.1em] uppercase ${compact ? 'text-[10px]' : 'text-[11px]'}`}>{p.status}</span>
                 <span className={`display mt-2 block leading-[1.05]! whitespace-nowrap transition-[font-size] duration-[900ms] ease-air [text-shadow:0_1px_18px_rgb(0_0_0/.25)] ${on ? big : small}`}>{p.name}</span>

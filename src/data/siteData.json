@@ -236,7 +236,7 @@
         "status": "Active",
         "badge": "LATEST",
         "description": "An autonomous Unmanned Aerial Vehicle (UAV) developed for the SUAS 2026 competition.",
-        "image": "/media/projects/raven.webp",
+        "image": "/media/projects/raven-field.webp",
         "specs": {
           "Weight": "7 kg",
           "Max Takeoff Weight": "13 kg",

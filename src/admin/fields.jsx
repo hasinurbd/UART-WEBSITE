@@ -105,7 +105,7 @@ function ReadTime({ value, onChange, field, owner, ...p }) {
 const KIND = { image: 'image', media: 'media', file: 'file' }
 function Picture({ value, onChange, field, compact = false, kind = KIND[field?.type] ?? 'image', ...p }) {
   const [picking, setPicking] = useState(false)
-  const { upload, busy, error } = useUpload()
+  const { upload, busy, error } = useUpload(kind)
   const add = async (files) => { const [one] = await upload(files.slice(0, 1)); if (one) onChange(one.url) }
   return (
     <DropZone onFiles={add} className="rounded-[16px]">
@@ -130,8 +130,8 @@ function Picture({ value, onChange, field, compact = false, kind = KIND[field?.t
 function Pictures({ value, onChange, field }) {
   const items = [value].flat().filter(Boolean)
   const [picking, setPicking] = useState(false)
-  const { upload, busy, error } = useUpload()
   const kind = field.video ? 'media' : 'image'
+  const { upload, busy, error } = useUpload(kind)
   const add = async (files) => { const done = await upload(files); if (done.length) onChange([...items, ...done.map((d) => d.url)]) }
   const move = (i, by) => { const next = [...items]; next.splice(i + by, 0, ...next.splice(i, 1)); onChange(next) }
   return (
@@ -267,7 +267,7 @@ function MarkdownField({ value, onChange, ...p }) {
   const [preview, setPreview] = useState(false)
   const [picking, setPicking] = useState(false)
   const area = useRef(null)
-  const { upload, busy, error } = useUpload()
+  const { upload, busy, error } = useUpload('image')
 
   /** Puts text around, or in place of, the selection. */
   const insert = (before, after = '', block = false) => {

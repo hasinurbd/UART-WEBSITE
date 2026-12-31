@@ -7,13 +7,15 @@ const MAX_MB = 4 // Vercel accepts requests up to 4.5 MB
 const SHOWN = 'url, name, mime, bytes, width, height, author as by, created_at as added'
 const starts = (...bytes) => (b) => bytes.every((x, i) => b[i] === x)
 const says = (text, at) => (b) => b.subarray(at, at + text.length).toString('latin1') === text
+// iPhone photos (HEIC) and AVIF pictures begin like an MP4 video does
+const stillPicture = (b) => says('ftyp', 4)(b) && /^(hei[cxms]|hev[cxms]|mif1|msf1|avi[fs])/.test(b.subarray(8, 12).toString('latin1'))
 // What a file is, judged by its contents and not by its name
 const TYPES = [
   ['webp', 'image/webp', (b) => says('RIFF', 0)(b) && says('WEBP', 8)(b)],
   ['jpg', 'image/jpeg', starts(0xff, 0xd8, 0xff)],
   ['png', 'image/png', starts(0x89, 0x50, 0x4e, 0x47)],
   ['gif', 'image/gif', says('GIF8', 0)],
-  ['mp4', 'video/mp4', says('ftyp', 4)],
+  ['mp4', 'video/mp4', (b) => says('ftyp', 4)(b) && !stillPicture(b)],
   ['webm', 'video/webm', starts(0x1a, 0x45, 0xdf, 0xa3)],
   ['pdf', 'application/pdf', says('%PDF-', 0)],
 ]
@@ -23,6 +25,7 @@ export async function storeUpload(form, author) {
   if (!(file instanceof Blob)) throw new Problem('The upload was interrupted. Try again.')
   if (file.size > MAX_MB * 1024 * 1024) throw new Problem(`That file is larger than ${MAX_MB} MB. Put long videos on YouTube instead.`, 413)
   const bytes = Buffer.from(await file.arrayBuffer())
+  if (stillPicture(bytes)) throw new Problem('This photo could not be converted. Save it as a JPG, then upload that.', 415)
   const [ending, mime] = TYPES.find(([, , fits]) => fits(bytes)) ?? []
   if (!mime) throw new Problem('Use a JPG, PNG, WebP or GIF picture, an MP4 or WebM video, or a PDF.', 415)
 

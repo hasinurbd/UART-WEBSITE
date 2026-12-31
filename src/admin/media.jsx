@@ -7,27 +7,43 @@ import { Button, ConfirmButton, Notice, bytes, input, useLoad } from './ui'
 
 const PICTURE = /\.(webp|png|jpe?g|gif|svg)$/i
 const VIDEO = /\.(mp4|webm)$/i
-const ACCEPT = { image: 'image/jpeg,image/png,image/webp,image/gif', media: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm', video: 'video/mp4,video/webm', file: 'application/pdf', all: 'image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf' }
+const PICTURES = 'image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif'
+const VIDEOS = 'video/mp4,video/webm'
+const ACCEPT = { image: PICTURES, media: `${PICTURES},${VIDEOS}`, video: VIDEOS, file: 'application/pdf', all: `${PICTURES},${VIDEOS},application/pdf` }
 
 const MAX_MB = 4
 
+/** Opens a picture. Most browsers cannot read iPhone photos (HEIC), so a converter is loaded for those only. */
+async function open(file) {
+  const picture = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null)
+  if (picture || !/^ftyp(hei[cxms]|hev[cxms]|mif1|msf1)/.test(await file.slice(4, 12).text())) return picture
+  try {
+    const { heicTo } = await import('heic-to')
+    return await heicTo({ blob: file, type: 'bitmap' })
+  } catch { throw new Error('this iPhone photo could not be converted. Save it as a JPG, then upload that.') }
+}
+
 /** Shrinks photos in the browser, so they upload fast. This also drops the place where a photo was taken. */
 async function shrink(file, side = 2000) {
-  const picture = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null)
+  const picture = await open(file)
   if (!picture) return { file } // a video or document
   const scale = Math.min(1, side / Math.max(picture.width, picture.height))
   const size = { width: Math.round(picture.width * scale), height: Math.round(picture.height * scale) }
   if (file.type === 'image/gif') return { file, width: picture.width, height: picture.height } // may be animated
   const canvas = Object.assign(document.createElement('canvas'), size)
-  canvas.getContext('2d').drawImage(picture, 0, 0, size.width, size.height)
-  const save = (type) => new Promise((done) => canvas.toBlob((b) => done(b?.type === type ? b : null), type, 0.88))
+  const pen = canvas.getContext('2d')
+  pen.imageSmoothingQuality = 'high'
+  pen.drawImage(picture, 0, 0, size.width, size.height)
+  const write = (type, quality) => new Promise((done) => canvas.toBlob((b) => done(b?.type === type ? b : null), type, quality))
+  // Photos full of fine detail, such as grass, stay heavy unless saved a little lighter
+  const save = async (type) => { const best = await write(type, 0.88); return best?.size > 700_000 ? write(type, 0.7) : best }
   // Safari cannot write WebP
   const small = (await save('image/webp')) ?? (await save(file.type === 'image/png' ? 'image/png' : 'image/jpeg'))
   const keep = !small || (file.type !== 'image/jpeg' && scale === 1 && file.size <= small.size)
   return keep ? { file, ...size } : { file: small, ...size }
 }
 
-export function useUpload() {
+export function useUpload(kind) {
   const { call } = useStore()
   const [busy, setBusy] = useState(0)
   const [error, setError] = useState('')
@@ -38,6 +54,7 @@ export function useUpload() {
     for (const file of files) {
       try {
         const { file: ready, width, height } = await shrink(file)
+        if (kind === 'image' && !width) throw new Error('this is not a picture. Use a JPG, PNG, WebP, GIF or HEIC file.')
         if (ready.size > MAX_MB * 1024 * 1024) throw new Error(`larger than ${MAX_MB} MB. Put long videos on YouTube and paste the link.`)
         const form = new FormData()
         form.append('file', ready, file.name)
@@ -104,7 +121,7 @@ export function MediaPicker({ open, kind, onPick, onClose }) {
 function Picker({ kind, onPick, onClose }) {
   const { call, content } = useStore()
   const [data, problem] = useLoad(() => call('/media'))
-  const { upload, busy, error } = useUpload()
+  const { upload, busy, error } = useUpload(kind)
   const [search, setSearch] = useState('')
   const urls = useMemo(() => {
     const fits = (u) => (kind === 'image' ? PICTURE.test(u) : kind === 'video' ? VIDEO.test(u) : kind === 'file' ? /\.pdf$/i.test(u) : PICTURE.test(u) || VIDEO.test(u))
@@ -152,7 +169,7 @@ export function MediaScreen() {
   return (
     <DropZone onFiles={add} className="space-y-5 rounded-[22px]">
       <div className="flex flex-wrap items-center gap-4 rounded-[22px] bg-stone p-5 md:p-6">
-        <p className="mr-auto max-w-[46em] text-[15px] leading-[1.55]">Drop pictures, short videos or PDFs here. Large photos are made smaller automatically. Videos and PDFs can be up to {MAX_MB} MB. Longer videos belong on YouTube.</p>
+        <p className="mr-auto max-w-[46em] text-[15px] leading-[1.55]">Drop pictures, short videos or PDFs here. Photos, also from an iPhone (HEIC), become small WebP pictures automatically. Videos and PDFs can be up to {MAX_MB} MB. Longer videos belong on YouTube.</p>
         <UploadButton kind="all" multiple label="Upload files" busy={busy} onFiles={add} />
       </div>
       {(error || failed) && <Notice>{error || failed}</Notice>}
