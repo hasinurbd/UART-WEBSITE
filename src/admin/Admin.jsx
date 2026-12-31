@@ -11,7 +11,7 @@ import { MediaScreen, Thumb } from './media'
 import { SCREENS } from './schema'
 import { History, Settings } from './Settings'
 import { getIn, StoreProvider, useStore } from './store'
-import { Button, Card, ConfirmButton, input, Notice } from './ui'
+import { Button, Card, ConfirmButton, input, Notice, PasswordInput } from './ui'
 
 export default function Admin() {
   const [session, setSession] = useState(null)
@@ -65,15 +65,22 @@ function SignIn({ onSession }) {
   const [busy, setBusy] = useState(false)
   const submit = async (e) => {
     e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget))
     setBusy(true)
     setError('')
-    try { onSession(await api('/login', { method: 'POST', body: Object.fromEntries(new FormData(e.currentTarget)) })) } catch (x) { setError(x.message); setBusy(false) }
+    try { onSession(await api('/login', { method: 'POST', body: { ...f, save: f.save === 'on' } })) } catch (x) { setError(x.message); setBusy(false) }
   }
-  const row = (label, props) => <label className="block text-[14px] font-semibold">{label}<input required className={`${input} mt-1.5 font-normal`} {...props} /></label>
   return (
     <form onSubmit={submit} className="space-y-4">
-      {row('Email or username', { name: 'username', autoComplete: 'username', autoCapitalize: 'none', autoFocus: true })}
-      {row('Password', { name: 'password', type: 'password', autoComplete: 'current-password' })}
+      <label className="block text-[14px] font-semibold">Email or username<input required name="username" autoComplete="username" autoCapitalize="none" autoFocus className={`${input} mt-1.5 font-normal`} /></label>
+      <div>
+        <label htmlFor="password" className="block text-[14px] font-semibold">Password</label>
+        <PasswordInput id="password" name="password" autoComplete="current-password" className="mt-1.5" />
+      </div>
+      <label className="flex cursor-pointer items-start gap-3 py-1 text-[14px]">
+        <input type="checkbox" name="save" className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--color-accent)]" />
+        <span><span className="block font-semibold">Save my login on this device</span><span className="block text-muted">You stay signed in for 30 days. Don’t use this on a shared computer.</span></span>
+      </label>
       {error && <Notice>{error}</Notice>}
       <Button type="submit" look="main" disabled={busy} className="h-12! w-full text-[15px]!">Sign in</Button>
     </form>

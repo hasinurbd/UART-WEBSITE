@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Eye, EyeOff } from '../components/Icons'
 
 export const input = 'block w-full rounded-[12px] border border-line bg-panel px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-muted/80 focus:border-accent'
 
@@ -10,6 +11,18 @@ const LOOK = {
 }
 export function Button({ look = 'soft', small = false, className = '', ...rest }) {
   return <button type="button" className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition disabled:cursor-default disabled:opacity-45 ${small ? 'h-8 px-3.5 text-[13px]' : 'h-10 px-5 text-[14px]'} ${LOOK[look]} ${className}`} {...rest} />
+}
+
+/** A password box with an eye button that shows what was typed. */
+export function PasswordInput({ className = '', ...rest }) {
+  const [shown, setShown] = useState(false)
+  const Icon = shown ? EyeOff : Eye
+  return (
+    <span className={`relative block ${className}`}>
+      <input required {...rest} type={shown ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} className={`${input} pr-12! font-normal`} />
+      <button type="button" onClick={() => setShown(!shown)} aria-label={shown ? 'Hide password' : 'Show password'} title={shown ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 grid w-12 place-items-center rounded-[12px] text-muted transition-colors hover:text-ink"><Icon className="h-5 w-5" /></button>
+    </span>
+  )
 }
 
 /** Asks once more before doing something that cannot be undone. */

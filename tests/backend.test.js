@@ -240,3 +240,15 @@ test('guessing passwords is slowed down, and signing out works', async () => {
   for (let i = 0; i < 8; i++) await logIn('lead@example.com', 'guess', 'thief')
   same((await logIn('lead@example.com', 'set again in vercel', 'thief')).status, 429)
 })
+
+test('a saved login lasts 30 days, also after changing the password', async () => {
+  const days = (res) => Number(/Max-Age=(\d+)/.exec(res.headers.get('set-cookie'))[1]) / 86400
+  const lead = { username: 'lead@example.com', password: 'set again in vercel' }
+  await query('delete from attempts')
+  same(days(await call('POST', '/api/login', lead, { who: 'saver' })), 1 / 3)
+  same(days(await call('PUT', '/api/admin/password', { current: lead.password, password: 'short stay 4711' }, { who: 'saver' })), 1 / 3)
+  same(days(await call('POST', '/api/login', { ...lead, password: 'short stay 4711', save: true }, { who: 'saver' })), 30)
+  same(days(await call('PUT', '/api/admin/password', { current: 'short stay 4711', password: 'long stay 47110' }, { who: 'saver' })), 30)
+  const [{ left }] = await query("select max(extract(day from expires_at - now()))::int as left from sessions")
+  same(left, 29)
+})

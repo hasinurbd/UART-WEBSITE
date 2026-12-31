@@ -4,6 +4,7 @@ import { promisify } from 'node:util'
 import { connected, first, getSetting, Problem, query } from './db.js'
 
 const HOURS = 8
+const SAVED_HOURS = 30 * 24 // with "Save my login" ticked
 const COST = { N: 32768, r: 8, p: 1, maxmem: 96 * 1024 * 1024 }
 const derive = promisify(scrypt)
 const sha = (text) => createHash('sha256').update(text).digest('hex')
@@ -87,16 +88,17 @@ const cookie = (req, value, age) => {
 }
 const sessionId = (req) => sha(/(?:^|;\s*)uart_admin=([a-f0-9]{64})/.exec(req.headers.get('cookie') ?? '')?.[1] ?? '')
 
-async function startSession(req, user) {
+async function startSession(req, user, save) {
+  const hours = save ? SAVED_HOURS : HOURS
   const id = randomBytes(32).toString('hex')
   const csrf = randomBytes(24).toString('hex')
   await query('delete from sessions where expires_at < now()')
   await query('delete from attempts where expires_at < now()')
-  await query("insert into sessions values ($1, $2, $3, now() + $4::int * interval '1 hour')", [sha(id), user.id, csrf, HOURS])
-  return { info: { user: shown(user), csrf }, cookie: cookie(req, id, HOURS * 3600) }
+  await query("insert into sessions values ($1, $2, $3, now() + $4::int * interval '1 hour')", [sha(id), user.id, csrf, hours])
+  return { info: { user: shown(user), csrf }, cookie: cookie(req, id, hours * 3600) }
 }
 
-const current = (req) => first('select users.*, sessions.csrf from sessions join users on users.id = sessions.user_id where sessions.id = $1 and sessions.expires_at > now()', [sessionId(req)])
+const current = (req) => first('select users.*, sessions.csrf, sessions.expires_at from sessions join users on users.id = sessions.user_id where sessions.id = $1 and sessions.expires_at > now()', [sessionId(req)])
 
 /** For the sign-in page: who is signed in, and what the site's owner still has to set up. */
 export async function sessionInfo(req) {
@@ -123,7 +125,7 @@ export async function logIn(req, data) {
   const user = (await matches(password, known?.password_hash)) ? known : await ownerFromSettings(username, password, known)
   if (!user) throw new Problem('That email and password do not match.', 401)
   await query('delete from attempts where key = $1 or key = $2', tries)
-  return startSession(req, user)
+  return startSession(req, user, data.save === true)
 }
 
 export async function logOut(req) {
@@ -138,5 +140,5 @@ export async function changePassword(req, user, data) {
   check(next, user.username)
   await query('update users set password_hash = $2 where id = $1', [user.id, await hash(next)])
   await query('delete from sessions where user_id = $1', [user.id]) // signs out every other device
-  return startSession(req, user)
+  return startSession(req, user, user.expires_at - Date.now() > HOURS * 3600_000)
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useStore } from './store'
-import { ago, Button, Card, ConfirmButton, input, Notice, useLoad } from './ui'
+import { ago, Button, Card, ConfirmButton, input, Notice, PasswordInput, useLoad } from './ui'
 
 export function History() {
   const { call, load, dirty } = useStore()
@@ -50,7 +50,15 @@ function useForm(run) {
   }
   return [submit, state.busy, state.text && <Notice tone={state.tone}>{state.text}</Notice>]
 }
-const Labeled = ({ label, ...p }) => <label className="block text-[14px] font-semibold">{label}<input className={`${input} mt-1.5 font-normal`} required {...p} /></label>
+function Labeled({ label, ...props }) {
+  const id = useId()
+  return (
+    <div>
+      <label htmlFor={id} className="block text-[14px] font-semibold">{label}</label>
+      {props.type === 'password' ? <PasswordInput id={id} className="mt-1.5" {...props} /> : <input id={id} required className={`${input} mt-1.5 font-normal`} {...props} />}
+    </div>
+  )
+}
 
 function MapsKey() {
   const { call } = useStore()
