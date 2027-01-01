@@ -1,7 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { siteContent } from '../data/siteContent'
 import { heroClip } from '../lib/cloud'
+import { opening } from '../lib/intro'
 import { EASE } from '../lib/motion'
 import Media from '../components/Media'
 
@@ -9,6 +10,7 @@ export default function Hero() {
   const c = siteContent.hero
   const ref = useRef(null)
   const reduced = useReducedMotion()
+  const [late] = useState(opening)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   // The flat bottom edge gathers into a cloud over the first ~60% of the scroll
   const clipPath = useTransform(scrollYProgress, (p) => heroClip(p / 0.6, window.innerWidth / window.innerHeight))
@@ -29,7 +31,7 @@ export default function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.25, ease: EASE }}
+            transition={{ duration: 1.2, delay: late + 0.25, ease: EASE }}
             className="display row-start-2 mx-auto max-w-[8em] text-[clamp(48px,min(8.600vw,17vh),180px)] leading-[1.02]! text-balance"
           >
             {c.title}
@@ -37,7 +39,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6, ease: EASE }}
+            transition={{ duration: 1, delay: late + 0.6, ease: EASE }}
             className="row-start-3"
           >
             <motion.div style={{ opacity: fade }} className="flex h-full flex-col items-center justify-end gap-6 pt-6 pb-20 md:gap-7 md:pb-[clamp(28px,6vh,72px)]"

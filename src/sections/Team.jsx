@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { siteContent } from '../data/siteContent'
 import { EASE, Reveal } from '../lib/motion'
+import { DroneMark } from '../components/Brand'
 import Media from '../components/Media'
 import PersonLinks from '../components/PersonLinks'
 import SectionHead from '../components/SectionHead'
@@ -34,11 +35,16 @@ export default function Team() {
               transition={{ duration: 0.6, delay: (i % 6) * 0.04, ease: EASE }}
               className="group flex flex-col"
             >
-              <div className="relative aspect-[.95] overflow-hidden rounded-[20px] bg-stone dark:bg-[#e6ebf4]">
-                <div className="h-full transition-transform duration-700 ease-air group-hover:scale-[1.05]"><Media src={m.image} alt={m.name} focus="50% 0%" tone="#e2e8f0" className="mix-blend-multiply" /></div>
+              <div className="relative aspect-[.84] overflow-hidden rounded-[20px] bg-stone dark:bg-[#e6ebf4]">
+                {/* The space above the head is for the role */}
+                <div className="absolute inset-x-0 top-[13%] bottom-0 origin-bottom mix-blend-multiply transition-transform duration-700 ease-air [mask-image:linear-gradient(transparent,#000_7%)] group-hover:scale-[1.05]"><Media src={m.image} alt={m.name} focus="50% 0%" tone="#e2e8f0" /></div>
+                {m.badge !== 'Member' && (
+                  <p className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full py-1 text-[12px] leading-[1.35] font-semibold shadow-[0_6px_16px_-8px_rgb(4_8_25/.5)] ${/^(co-?)?\s*team lead/i.test(m.badge) ? 'bg-[#040819] pr-2.5 pl-2 text-white' : 'bg-white px-2.5 text-[#1f5b63]'}`}>
+                    {/^(co-?)?\s*team lead/i.test(m.badge) && <DroneMark weight={11} className="h-3 w-3 text-[#5fb4bd]" />}{m.badge}
+                  </p>
+                )}
               </div>
               <h3 className="mt-3.5 text-[15px] leading-snug font-semibold">{m.name}</h3>
-              {m.badge !== 'Member' && <p className="mt-0.5 text-[13px] font-semibold text-accent">{m.badge}</p>}
               <p className="mt-1 text-[13px] leading-[1.45] text-muted">{m.team}</p>
               <p className="mt-0.5 text-[13px] leading-[1.45] text-muted">{m.department}</p>
               <PersonLinks {...m} />
