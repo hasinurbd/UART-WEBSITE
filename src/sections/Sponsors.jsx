@@ -34,8 +34,8 @@ export default function Sponsors() {
       {/* The sponsor page goes on with the full packages instead */}
       {!(onPage && c.proposal) && <><ul className="mt-12 grid gap-3 md:mt-16 md:grid-cols-3">
         {c.tiers.map((t, i) => (
-          <Reveal as="li" key={t.name} delay={i * 0.08} className={`flex flex-col rounded-[26px] p-7 md:p-8 ${t.badge ? 'bg-mist' : 'bg-stone'}`}>
-            <h3 className="display flex flex-wrap items-center justify-between gap-2 text-[30px]">{t.name}{t.badge && <span className="rounded-full bg-ink px-3 py-1.5 font-sans text-[12px] leading-none font-semibold tracking-normal text-on-ink">{t.badge}</span>}</h3>
+          <Reveal as="li" key={t.name} delay={i * 0.08} className="flex flex-col rounded-[26px] bg-stone p-7 md:p-8">
+            <h3 className="display text-[30px]">{t.name}</h3>
             <ul className="mt-6 mb-8 space-y-2.5 text-[16px] leading-[1.45]">
               {t.perks.map((p) => <li key={p}>{p}</li>)}
             </ul>

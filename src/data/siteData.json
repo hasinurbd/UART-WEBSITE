@@ -119,45 +119,7 @@
   "flagship_specs_section": {
     "badge": "BUILT TO DOMINATE THE SKY",
     "description": "Every gram optimized for endurance. Every line of code written for autonomy. UART's drone is engineered to lead both in the air and on the scoreboard.",
-    "image": "/media/projects/raven-cutout.webp",
-    "specs": [
-      {
-        "label": "Weight",
-        "value": "7 Kg"
-      },
-      {
-        "label": "Max Takeoff Weight",
-        "value": "13 Kg"
-      },
-      {
-        "label": "Wheelbase",
-        "value": "32 cm"
-      },
-      {
-        "label": "Telemetry Range",
-        "value": "20 km"
-      },
-      {
-        "label": "Endurance",
-        "value": "50 min"
-      },
-      {
-        "label": "Cruise Speed",
-        "value": "12 m/s"
-      },
-      {
-        "label": "Payload",
-        "value": "4 kg"
-      },
-      {
-        "label": "Top Speed",
-        "value": "20 m/s"
-      },
-      {
-        "label": "Max Altitude (Tested)",
-        "value": "120 m AGL"
-      }
-    ]
+    "image": "/media/projects/raven-cutout.webp"
   },
   "engineering_section": {
     "title": "Engineering Meets Precision",
@@ -1425,7 +1387,6 @@
     "tiers": [
       {
         "name": "Bronze Partner",
-        "badge": "",
         "perks": [
           "Logo on website",
           "Social media mention",
@@ -1434,7 +1395,6 @@
       },
       {
         "name": "Silver Partner",
-        "badge": "Most popular",
         "perks": [
           "Logo on website & events",
           "Social media features",
@@ -1444,7 +1404,6 @@
       },
       {
         "name": "Gold Partner",
-        "badge": "",
         "perks": [
           "Prominent logo placement",
           "Social media & press coverage",

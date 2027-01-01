@@ -19,7 +19,7 @@ function useWide() {
 // The dark drone needs a faint light edge to stand out on the dark theme
 const CUTOUT = 'object-contain! dark:[filter:brightness(1.35)_drop-shadow(0_0_1px_rgb(190_208_240/.75))_drop-shadow(0_0_26px_rgb(110_145_215/.45))]'
 
-/* Drawn parts of the drone float around the headline, with the drone below it and the specs in a row at the end. */
+/* Drawn parts of the drone float around the headline, with the drone below it. */
 export default function Showcase() {
   const c = siteContent.showcase
   const ref = useRef(null)
@@ -46,14 +46,6 @@ export default function Showcase() {
           <div className={c.image.cutout ? 'aspect-[4/3]' : 'aspect-[16/9] overflow-hidden rounded-[26px]'}><Media src={c.image.src} alt={c.image.alt} className={c.image.cutout ? CUTOUT : ''} /></div>
         </Floater>
       </div>
-      <Reveal as="dl" amount={0.1} className="mx-auto mt-4 flex max-w-[1600px] flex-wrap justify-center gap-2 px-5 md:px-16">
-        {c.specs.map((s) => (
-          <div key={s.label} className="flex min-w-[30%] flex-1 flex-col-reverse justify-end rounded-[16px] bg-stone px-2 py-3.5 text-center sm:min-w-[18%] lg:min-w-0 lg:py-5">
-            <dt className="mt-1 text-[12px] leading-tight text-balance text-muted lg:text-[13px]">{s.label}</dt>
-            <dd className="display text-[clamp(16px,5vw,22px)] whitespace-nowrap lg:text-[clamp(16px,1.55vw,26px)]">{s.value}</dd>
-          </div>
-        ))}
-      </Reveal>
     </section>
   )
 }

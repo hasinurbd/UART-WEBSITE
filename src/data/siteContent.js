@@ -89,7 +89,6 @@ function build(data) {
       title: flagship.badge.charAt(0) + flagship.badge.slice(1).toLowerCase(),
       text: flagship.description,
       image: { src: flagship.image, alt: `${site.short_name} drone`, x: 50, y: 83, depth: 0.3, cutout: /cutout|\.png/.test(flagship.image) },
-      specs: flagship.specs,
       // x, y: center in % of the section. w: width in vw. small: [x in %, y and w in vw] on phones, where only these float.
       parts: [
         { part: 'propeller', x: 12, y: 20, w: 15, depth: 0.55, rotate: -6, small: [21, 20, 34] },
@@ -251,7 +250,6 @@ function build(data) {
     ...(partners.proposal?.packages ?? []).map((t) => ({ group: 'Sponsorship', title: `${t.name} package`, text: t.perks.join(', '), href: '/sponsor#packages' })),
     ...partners.tiers.map((t) => ({ group: 'Sponsorship', title: t.name, text: t.perks.join(', '), href: '/#sponsors' })),
     ...vision.items.map((v) => ({ group: vision.title, title: v.title, text: v.description, href: '/#vision' })),
-    ...flagship.specs.map((x) => ({ group: 'Drone specs', title: x.label, text: x.value, href: '/#flagship' })),
     ...engineering.points.map((p) => ({ group: 'Engineering', title: engineering.title, text: p, href: '/#engineering' })),
     ...timeline.items.map((t) => ({ group: timeline.title, title: t.title, text: `${t.date}. ${t.description}`, href: '/#timeline' })),
     ...legal.map((l) => ({ group: 'Legal', title: l.title, text: '', href: `/${l.slug || slug(l.title)}` })),
