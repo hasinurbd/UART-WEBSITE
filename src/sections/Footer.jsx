@@ -1,50 +1,12 @@
 /* The footer is a sheet that lifts like a curtain and uncovers the picture behind it */
-import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { siteContent } from '../data/siteContent'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
-import { Emblem, Lettering } from '../components/Brand'
+import { FullLogo } from '../components/Brand'
 import { ArrowRight, Facebook, Instagram, Mail, Phone, ToTop, YouTube } from '../components/Icons'
 
 const SOCIAL = { Facebook, Instagram, YouTube }
-
-/** Sizes the wordmark so logo + name always span the full width, whatever their proportions. */
-function Wordmark() {
-  const row = useRef(null)
-  const mark = useRef(null)
-  const [size, setSize] = useState(null)
-  useLayoutEffect(() => {
-    let alive = true
-    let width = 0
-    const fit = () => {
-      if (!alive || !row.current) return
-      const probe = 100
-      mark.current.style.fontSize = `${probe}px`
-      const perPx = mark.current.getBoundingClientRect().width / probe
-      mark.current.style.fontSize = ''
-      setSize(Math.min(row.current.clientWidth / perPx, window.innerHeight * 0.75))
-    }
-    const ro = new ResizeObserver(([e]) => {
-      if (e.contentRect.width === width) return // our own height change, not a new layout
-      width = e.contentRect.width
-      fit()
-    })
-    ro.observe(row.current)
-    const img = mark.current.querySelector('img')
-    img?.addEventListener('load', fit)
-    document.fonts.load('900 100px Tomorrow').then(fit, fit)
-    return () => { alive = false; ro.disconnect(); img?.removeEventListener('load', fit) }
-  }, [])
-  return (
-    <div ref={row} style={{ fontSize: size ?? '16vw' }}>
-      <div ref={mark} className="flex w-max items-center gap-[.14em] leading-none" role="img" aria-label={siteContent.brand.fullName}>
-        <Emblem className="h-[1.02em] max-w-none shrink-0" weight={13} />
-        <Lettering />
-      </div>
-    </div>
-  )
-}
 
 export default function Footer() {
   const { footer: c, contact } = siteContent
@@ -83,7 +45,8 @@ export default function Footer() {
           </div>
           <p className="text-[12px] sm:text-right leading-[1.6] font-medium">{c.legal.map((l) => <span key={l} className="block">{l}</span>)}</p>
         </div>
-        <div className="mt-10 md:mt-14"><Wordmark /></div>
+        {/* The header's logo, as wide as the page: it is 5.4 times as wide as its font-size */}
+        <div className="@container mt-10 md:mt-14" role="img" aria-label={siteContent.brand.fullName}><FullLogo className="text-[18.5cqw]" /></div>
       </div>
       {/* The picture stays pinned to the bottom of the screen while the sheet above lifts off it.
           It reaches up behind the sheet's rounded corners. */}
