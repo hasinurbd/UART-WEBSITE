@@ -37,10 +37,13 @@ export function parse(source = '') {
 
 export const headings = (source) => parse(source).filter((b) => b.type === 'heading' && b.level === 2)
 
+/** Groups: 1 bold, 2 italic, 3 code, 4 and 5 link */
+export const INLINE = /\*\*(.+?)\*\*|\*([^*\n]+)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\n/g
+
 function inline(text) {
   const out = []
   let last = 0
-  for (const m of text.matchAll(/\*\*(.+?)\*\*|\*([^*\n]+)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\n/g)) {
+  for (const m of text.matchAll(INLINE)) {
     if (m.index > last) out.push(text.slice(last, m.index))
     const key = m.index
     if (m[1]) out.push(<strong key={key}>{inline(m[1])}</strong>)

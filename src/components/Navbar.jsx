@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { siteContent } from '../data/siteContent'
 import { EASE } from '../lib/motion'
 import { toggleTheme, useTheme } from '../lib/theme'
@@ -45,7 +46,7 @@ export default function Navbar() {
   const mouse = (fn) => (e) => e.pointerType === 'mouse' && fn()
 
   return (
-    <motion.header
+    <m.header
       ref={root}
       initial={{ opacity: 0, y: -24 }}
       animate={{ opacity: 1, y: 0 }}
@@ -84,9 +85,9 @@ export default function Navbar() {
         <div className="flex items-center gap-1">
           <button type="button" className={iconButton} aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" onClick={() => { closeAll(); openDialog('search') }}><Search className="h-4 w-4" /></button>
           <button type="button" className={iconButton} aria-label="Dark theme" aria-pressed={dark} onClick={toggleTheme}>
-            <motion.span key={dark ? 'sun' : 'moon'} initial={{ rotate: -60, scale: 0.5, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ duration: 0.4, ease: EASE }}>
+            <m.span key={dark ? 'sun' : 'moon'} initial={{ rotate: -60, scale: 0.5, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ duration: 0.4, ease: EASE }}>
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </motion.span>
+            </m.span>
           </button>
           <SmartLink href={nav.cta.href} onClick={closeAll} className="ml-1 hidden h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold whitespace-nowrap text-on-ink sm:flex transition-transform duration-300 ease-air hover:scale-[1.02]">
             {nav.cta.label} <ArrowRight />
@@ -100,7 +101,7 @@ export default function Navbar() {
       {/* Desktop mega-menu: one panel shell that resizes as you move between items */}
       <AnimatePresence>
         {open !== null && nav.items[open]?.panel && (
-          <motion.div
+          <m.div
             id="mega-menu"
             data-panel
             onPointerEnter={mouse(() => show(open))}
@@ -112,17 +113,17 @@ export default function Navbar() {
             className="pointer-events-auto relative mt-4 hidden origin-top before:absolute before:inset-x-0 before:-top-4 before:h-4 nav:block"
           >
             <div className="max-h-[calc(100vh-6.5rem)] overflow-y-auto rounded-[24px] border border-line bg-panel/95 p-2 shadow-[0_30px_70px_-24px_rgb(0_0_0/.4)] backdrop-blur-xl">
-              <motion.div key={open} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }}>
+              <m.div key={open} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }}>
                 <MegaMenu item={nav.items[open].panel} onNavigate={closeAll} />
-              </motion.div>
+              </m.div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {mobile && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -10, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -139,10 +140,10 @@ export default function Navbar() {
               ))}
             </ul>
             <SmartLink href={nav.cta.href} onClick={closeAll} className="mt-2 flex h-12 w-full items-center justify-center gap-1.5 rounded-[16px] bg-ink text-[15px] font-semibold text-on-ink sm:hidden">{nav.cta.label} <ArrowRight /></SmartLink>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   )
 }
 

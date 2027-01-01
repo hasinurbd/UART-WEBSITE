@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { siteContent } from '../data/siteContent'
 import { EASE, Reveal } from '../lib/motion'
 import DronePart from '../components/DroneParts'
@@ -56,22 +57,22 @@ function Floater({ as = 'div', item, index, progress, floats, className = '', st
   const reduced = useReducedMotion()
   const range = reduced || !floats ? 0 : item.depth * 190
   const y = useTransform(progress, (p) => range - 2 * range * p)
-  const Tag = motion[as]
+  const Tag = m[as]
   return (
     <Tag className={`lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2 ${className}`} style={{ y, ...(floats && { left: `${item.x}%`, top: `${item.y}%` }), ...style }}>
-      <motion.div
+      <m.div
         className="h-full"
         initial={{ opacity: 0, scale: 0.86, y: 40 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 1, delay: (index % 5) * 0.08, ease: EASE }}
       >
-        <motion.div className="h-full" whileHover={floats ? { scale: 1.06, rotate: 2 } : undefined} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
+        <m.div className="h-full" whileHover={floats ? { scale: 1.06, rotate: 2 } : undefined} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
           <div className="h-full" style={floats || item.small ? { animation: `drift ${5 + (index % 4) * 1.1}s ease-in-out ${-index * 1.3}s infinite alternate` } : undefined}>
             <div className="h-full" style={item.rotate ? { rotate: `${item.rotate}deg` } : undefined}>{children}</div>
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </Tag>
   )
 }

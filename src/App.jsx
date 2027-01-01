@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration, useLocation, useNavigate } from 'react-router'
-import { MotionConfig } from 'framer-motion'
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { siteContent } from './data/siteContent'
 import { countVisit } from './lib/api'
 import { UIContext } from './lib/ui'
@@ -105,5 +105,5 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <MotionConfig reducedMotion="user"><RouterProvider router={router} /></MotionConfig>
+  return <LazyMotion features={domAnimation} strict><MotionConfig reducedMotion="user"><RouterProvider router={router} /></MotionConfig></LazyMotion>
 }

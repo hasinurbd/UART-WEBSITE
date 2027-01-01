@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { EASE } from '../lib/motion'
 
 /* One dialog can open while another is still closing (search → project), so the page is
@@ -50,7 +51,7 @@ function Panel({ onClose, labelledBy, className, children }) {
   }, [])
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[100] flex overflow-y-auto bg-[#02040d]/60 p-4 backdrop-blur-[14px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -58,7 +59,7 @@ function Panel({ onClose, labelledBy, className, children }) {
       transition={{ duration: 0.35 }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <motion.div
+      <m.div
         ref={panel}
         role="dialog"
         aria-modal="true"
@@ -71,7 +72,7 @@ function Panel({ onClose, labelledBy, className, children }) {
         transition={{ duration: 0.5, ease: EASE }}
       >
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }

@@ -7,7 +7,7 @@ export const useStore = () => useContext(Store)
 export const slugify = (s = '') => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').slice(0, 70).replace(/^-|-$/g, '')
 const keys = (path) => (Array.isArray(path) ? path : path.split('.'))
 export const getIn = (o, path) => keys(path).reduce((v, k) => v?.[k], o)
-export function setIn(o, path, value) {
+function setIn(o, path, value) {
   const [k, ...rest] = keys(path)
   const next = Array.isArray(o) ? [...o] : { ...o }
   next[k] = rest.length ? setIn(o[k], rest, value) : value
@@ -15,7 +15,7 @@ export function setIn(o, path, value) {
 }
 
 /** Where entries with their own page live, and which field names them. */
-export const PAGED = [['projects_section.projects', 'name'], ['blog_section.posts', 'title'], ['news_and_blog', 'title'], ['legal_pages', 'title']]
+const PAGED = [['projects_section.projects', 'name'], ['blog_section.posts', 'title'], ['news_and_blog', 'title'], ['legal_pages', 'title']]
 
 /** Holds the signed-in person, the content being edited, and everything that talks to the backend. */
 export function StoreProvider({ session, onSession, children }) {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { siteContent } from '../data/siteContent'
 import { EASE, Reveal } from '../lib/motion'
 import { DroneMark } from '../components/Brand'
@@ -10,7 +11,7 @@ import SectionHead from '../components/SectionHead'
 export default function Team() {
   const c = siteContent.team
   const [filter, setFilter] = useState(0)
-  const shown = c.members.filter((m) => filter === 0 || m.groups.includes(c.filters[filter]))
+  const shown = c.members.filter((x) => filter === 0 || x.groups.includes(c.filters[filter]))
   return (
     <section id="team" className="shell pb-28 md:pb-40">
       <SectionHead title={c.title} text={c.text} />
@@ -24,9 +25,9 @@ export default function Team() {
       <p role="status" className="sr-only">{shown.length} people</p>
       <ul className="mt-9 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
         <AnimatePresence mode="popLayout">
-          {shown.map((m, i) => (
-            <motion.li
-              key={m.name}
+          {shown.map((x, i) => (
+            <m.li
+              key={x.name}
               layout
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -37,18 +38,18 @@ export default function Team() {
             >
               <div className="relative aspect-[.84] overflow-hidden rounded-[20px] bg-stone dark:bg-[#e6ebf4]">
                 {/* The space above the head is for the role */}
-                <div className="absolute inset-x-0 top-[13%] bottom-0 origin-bottom mix-blend-multiply transition-transform duration-700 ease-air [mask-image:linear-gradient(transparent,#000_7%)] group-hover:scale-[1.05]"><Media src={m.image} alt={m.name} focus="50% 0%" tone="#e2e8f0" /></div>
-                {m.badge !== 'Member' && (
-                  <p className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full py-1 text-[12px] leading-[1.35] font-semibold shadow-[0_6px_16px_-8px_rgb(4_8_25/.5)] ${/^(co-?)?\s*team lead/i.test(m.badge) ? 'bg-[#040819] pr-2.5 pl-2 text-white' : 'bg-white px-2.5 text-[#1f5b63]'}`}>
-                    {/^(co-?)?\s*team lead/i.test(m.badge) && <DroneMark weight={11} className="h-3 w-3 text-[#5fb4bd]" />}{m.badge}
+                <div className="absolute inset-x-0 top-[13%] bottom-0 origin-bottom mix-blend-multiply transition-transform duration-700 ease-air [mask-image:linear-gradient(transparent,#000_7%)] group-hover:scale-[1.05]"><Media src={x.image} alt={x.name} focus="50% 0%" tone="#e2e8f0" /></div>
+                {x.badge !== 'Member' && (
+                  <p className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full py-1 text-[12px] leading-[1.35] font-semibold shadow-[0_6px_16px_-8px_rgb(4_8_25/.5)] ${/^(co-?)?\s*team lead/i.test(x.badge) ? 'bg-[#040819] pr-2.5 pl-2 text-white' : 'bg-white px-2.5 text-[#1f5b63]'}`}>
+                    {/^(co-?)?\s*team lead/i.test(x.badge) && <DroneMark weight={11} className="h-3 w-3 text-[#5fb4bd]" />}{x.badge}
                   </p>
                 )}
               </div>
-              <h3 className="mt-3.5 text-[15px] leading-snug font-semibold">{m.name}</h3>
-              <p className="mt-1 text-[13px] leading-[1.45] text-muted">{m.team}</p>
-              <p className="mt-0.5 text-[13px] leading-[1.45] text-muted">{m.department}</p>
-              <PersonLinks {...m} />
-            </motion.li>
+              <h3 className="mt-3.5 text-[15px] leading-snug font-semibold">{x.name}</h3>
+              <p className="mt-1 text-[13px] leading-[1.45] text-muted">{x.team}</p>
+              <p className="mt-0.5 text-[13px] leading-[1.45] text-muted">{x.department}</p>
+              <PersonLinks {...x} />
+            </m.li>
           ))}
         </AnimatePresence>
       </ul>

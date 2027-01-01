@@ -15,7 +15,7 @@ const TONE = ['#e2e8f0', '#d3e2f0', '#d2e6e6', '#f3ddcd', '#dcdcee', '#dfe5dd']
 /* Where the drone is in our own project pictures, so that a narrow crop on phones keeps it in view */
 const FOCUS = { '/media/projects/raven-field.webp': '46% 45%', '/media/projects/raven.webp': '87% 50%', '/media/projects/aether.webp': '27% 50%' }
 
-export const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const withoutArrow = (s) => s.replace(/\s*[→↗]\s*$/, '')
 
 function build(data) {

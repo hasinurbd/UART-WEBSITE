@@ -13,7 +13,7 @@ const MARKDOWN_HELP = 'Start a line with ## for a heading or - for a list. **bol
 const blankVideo = { title: '', url: '', poster: '' }
 const part = { title: '', text: '', points: [], image: '' }
 
-export const TODAY = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const TODAY = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export const SCREENS = [
   {

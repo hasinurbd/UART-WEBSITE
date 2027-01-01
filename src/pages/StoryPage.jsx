@@ -5,10 +5,11 @@ import { headings, Markdown } from '../lib/markdown'
 import { Reveal } from '../lib/motion'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
+import StoryActions from '../components/StoryActions'
 import ReadingProgress from '../components/ReadingProgress'
 import StoryGrid from '../components/StoryGrid'
 import VideoPlayer from '../components/VideoPlayer'
-import { ArrowRight, Share } from '../components/Icons'
+import { ArrowRight } from '../components/Icons'
 import Page from './Page'
 import NotFound from './NotFound'
 
@@ -40,6 +41,8 @@ function Story({ kind, story: s, more }) {
 
   const people = s.people ?? []
   const short = s.body.length < 900
+  // The PDF's font has every Latin letter, but Bangla needs joining that the PDF library cannot do
+  const pdf = kind === 'blog' && !/\p{Script=Bengali}/u.test(s.title + s.body)
   return (
     <Page title={s.title} description={s.excerpt || s.body.slice(0, 160)}>
       <ReadingProgress target={article} />
@@ -52,8 +55,8 @@ function Story({ kind, story: s, more }) {
             {people.length > 0 && <span className="flex -space-x-2.5">{people.filter((x) => x.image).map((x) => <span key={x.name} className="h-9 w-9 overflow-hidden rounded-full border-2 border-page bg-stone"><Media src={x.image} focus="50% 0%" className="origin-[50%_14%] scale-[1.9]" /></span>)}</span>}
             <span>{people.length ? new Intl.ListFormat('en').format(people.map((x) => x.name)) : s.author && `By ${s.author}`}</span>
             <span className="text-muted">{[s.category, s.note].filter(Boolean).join(', ')}</span>
-            <ShareButton title={s.title} />
           </div>
+          <StoryActions story={s} pdf={pdf} className="mt-6 justify-center" />
         </header>
 
         {s.image && (
@@ -73,6 +76,7 @@ function Story({ kind, story: s, more }) {
           <div className="max-w-[720px] text-[clamp(17px,1.25vw,18.500px)] leading-[1.78] wrap-break-word">
             <Markdown>{s.body}</Markdown>
             {s.video?.url && <VideoPlayer {...s.video} poster={s.video.poster || s.image} className="mt-10" />}
+            {kind === 'blog' && <StoryActions story={s} pdf={pdf} className="mt-12" />}
             {people.length > 0 && (
               <section className="mt-16 rounded-[26px] bg-stone p-7" aria-labelledby="authors">
                 <h2 id="authors" className="text-[20px] font-semibold tracking-[-.02em]">Written by</h2>
@@ -101,18 +105,4 @@ function Story({ kind, story: s, more }) {
       )}
     </Page>
   )
-}
-
-function ShareButton({ title }) {
-  const [copied, setCopied] = useState(false)
-  const share = async () => {
-    const url = window.location.href.split('#')[0]
-    try {
-      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) return await navigator.share({ title, url })
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2500)
-    } catch { /* cancelled */ }
-  }
-  return <button type="button" onClick={share} className="inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 text-[14px] font-semibold transition-colors hover:bg-stone"><Share className="h-4 w-4" /><span role="status">{copied ? 'Link copied' : 'Share'}</span></button>
 }

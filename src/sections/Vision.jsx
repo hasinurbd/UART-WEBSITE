@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { siteContent } from '../data/siteContent'
 import { cardClip } from '../lib/cloud'
 import { Reveal } from '../lib/motion'
@@ -63,9 +64,9 @@ function Photo({ step, i, count, progress, intro, size: [w, h] }) {
   const y = useTransform(source, (p) => (i === 0 ? 0 : (1 - at(p)) * (window.innerHeight * 0.85)))
   const clipPath = useTransform(source, (p) => cardClip(reduced ? 1 : clamp01((at(p) - 0.12) / 0.5), w, h, RADIUS))
   return (
-    <motion.div style={{ y, clipPath }} className="absolute inset-0 overflow-hidden will-change-transform">
+    <m.div style={{ y, clipPath }} className="absolute inset-0 overflow-hidden will-change-transform">
       <Media {...step.media} />
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -79,10 +80,10 @@ function StepText({ step, i, count, progress }) {
   const y = useTransform(progress, (p) => (1 - inn(p)) * (stacked() ? 24 : 70) - out(p) * 28)
   const visibility = useTransform(opacity, (o) => (o < 0.02 ? 'hidden' : 'visible'))
   return (
-    <motion.div style={{ opacity, y, visibility }} className="absolute inset-x-0 top-0 md:top-10">
+    <m.div style={{ opacity, y, visibility }} className="absolute inset-x-0 top-0 md:top-10">
       <span className="inline-block rounded-full border border-line bg-stone px-3 py-1.5 text-[11px] leading-none font-semibold tracking-wide">{step.number}</span>
       <h3 className="mt-4 max-w-[10em] text-[clamp(28px,2.7vw,46px)] leading-[1.12] font-medium tracking-[-.035em]">{step.title}</h3>
       <p className="mt-5 max-w-[42ch] text-[15px] leading-[1.6] text-muted md:mt-8">{step.text}</p>
-    </motion.div>
+    </m.div>
   )
 }

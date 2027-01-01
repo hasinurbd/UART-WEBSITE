@@ -83,8 +83,8 @@
   --p-orange-1: #ff8b3d; --p-orange-2: #f66d1c; --p-orange-3: #cf500e;
   --p-teal-1: #58b3bc; --p-teal-2: #2f7f88; --p-teal-3: #1f5b63;
   --p-pale-1: #e9eff8; --p-pale-2: #cfdbec; --p-pale-3: #adbed8;
-  --p-copper-1: #e9955a; --p-copper-2: #cf7436; --p-copper-3: #a85822;
-  --p-gold-1: #ffd166; --p-gold-2: #eab23a; --p-gold-3: #c48f1f; --p-gold: #f2bd48;
+  --p-copper-2: #cf7436; --p-copper-3: #a85822;
+  --p-gold-2: #eab23a; --p-gold-3: #c48f1f; --p-gold: #f2bd48;
   --p-red: #d63d33; --p-field: #a9d8c4;
 }
 [data-theme='dark'] .drone-part { --p-navy-1: #6a7fb8; --p-navy-2: #47598f; --p-navy-3: #2f3e6c; --p-field: #86c3ac; --p-pale-1: #ffffff; --p-pale-2: #dbe4f1; --p-pale-3: #b9c7dd; }
