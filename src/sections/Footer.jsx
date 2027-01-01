@@ -4,7 +4,7 @@ import { useLocation } from 'react-router'
 import { siteContent } from '../data/siteContent'
 import { SmartLink } from '../lib/ui'
 import Media from '../components/Media'
-import { Emblem } from '../components/Brand'
+import { Emblem, Lettering } from '../components/Brand'
 import { ArrowRight, Facebook, Instagram, Mail, Phone, ToTop, YouTube } from '../components/Icons'
 
 const SOCIAL = { Facebook, Instagram, YouTube }
@@ -33,14 +33,14 @@ function Wordmark() {
     ro.observe(row.current)
     const img = mark.current.querySelector('img')
     img?.addEventListener('load', fit)
-    document.fonts.load('400 100px Corben').then(fit, fit)
+    document.fonts.load('900 100px Tomorrow').then(fit, fit)
     return () => { alive = false; ro.disconnect(); img?.removeEventListener('load', fit) }
   }, [])
   return (
     <div ref={row} style={{ fontSize: size ?? '16vw' }}>
-      <div ref={mark} className="flex w-max items-center gap-[.16em] leading-none" role="img" aria-label={siteContent.brand.fullName}>
+      <div ref={mark} className="flex w-max items-center gap-[.14em] leading-none" role="img" aria-label={siteContent.brand.fullName}>
         <Emblem className="h-[1.02em] max-w-none shrink-0" weight={13} />
-        <span className="shrink-0 translate-y-[.06em] pr-[.08em] font-display tracking-[-.05em] whitespace-nowrap [-webkit-text-stroke:.022em_currentColor]">{siteContent.brand.name}</span>
+        <Lettering />
       </div>
     </div>
   )

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useParams, Routes, Route } from 'react-router'
 import { api } from '../lib/api'
 import { toggleTheme, useTheme } from '../lib/theme'
-import { Emblem } from '../components/Brand'
+import { Emblem, Lettering } from '../components/Brand'
 import { ArrowUp, Close, Moon, Sun } from '../components/Icons'
 import Dashboard from './Dashboard'
 import { Fields } from './fields'
@@ -118,7 +118,7 @@ function Shell() {
   return (
     <div className="min-h-svh bg-paper lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-svh flex-col overflow-y-auto border-r border-line bg-stone p-4 lg:flex">
-        <a href="/" target="_blank" rel="noreferrer" className="mb-6 flex items-center gap-2 px-2 pt-1"><Emblem className="h-9" /><span className="display text-[23px] leading-none!">{content.site_meta.short_name}</span><span className="ml-auto text-muted"><ArrowUp /></span></a>
+        <a href="/" target="_blank" rel="noreferrer" className="mb-6 flex items-center gap-2 px-2 pt-1"><Emblem className="h-9" /><Lettering className="text-[23px]" /><span className="ml-auto text-muted"><ArrowUp /></span></a>
         {nav}
       </aside>
       <div className="min-w-0">

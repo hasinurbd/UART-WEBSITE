@@ -2,11 +2,13 @@
 @import '@fontsource/corben/latin-400.css';
 @import '@fontsource/corben/latin-ext-400.css';
 @import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource/tomorrow/latin-900.css';
 @import '@fontsource-variable/plus-jakarta-sans';
 
 @theme {
   /* Swap the headline face here: e.g. 'Plus Jakarta Sans Variable' for an all-sans site. */
   --font-display: 'Corben', 'Cooper Lt BT', Georgia, serif;
+  --font-logo: 'Tomorrow', 'Plus Jakarta Sans Variable', sans-serif; /* close to the UART letters in the logo */
   --font-condensed: 'Young Serif', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans Variable', 'Inter', system-ui, sans-serif;
 
@@ -74,6 +76,40 @@
 :where(a, button):hover > .arrow-right, .group:hover .arrow-right { transform: translateX(4px); }
 :where(a, button):hover > .arrow-top { transform: translateY(-3px); }
 :where(a, button):hover > .arrow-up, .group:hover .arrow-up { transform: translate(3px, -3px); }
+
+/* Drawn drone parts: three shades each (top, left, right) */
+.drone-part {
+  --p-navy-1: #33446f; --p-navy-2: #1f2c50; --p-navy-3: #121b38;
+  --p-orange-1: #ff8b3d; --p-orange-2: #f66d1c; --p-orange-3: #cf500e;
+  --p-teal-1: #58b3bc; --p-teal-2: #2f7f88; --p-teal-3: #1f5b63;
+  --p-pale-1: #e9eff8; --p-pale-2: #cfdbec; --p-pale-3: #adbed8;
+  --p-copper-1: #e9955a; --p-copper-2: #cf7436; --p-copper-3: #a85822;
+  --p-gold-1: #ffd166; --p-gold-2: #eab23a; --p-gold-3: #c48f1f; --p-gold: #f2bd48;
+  --p-red: #d63d33; --p-field: #a9d8c4;
+}
+[data-theme='dark'] .drone-part { --p-navy-1: #6a7fb8; --p-navy-2: #47598f; --p-navy-3: #2f3e6c; --p-field: #86c3ac; --p-pale-1: #ffffff; --p-pale-2: #dbe4f1; --p-pale-3: #b9c7dd; }
+.part-spin { transform-origin: 0 0; animation: part-spin 1.6s linear infinite; }
+.part-spin.mid { animation-duration: 3s; }
+.part-spin.slow { animation-duration: 5s; }
+.part-ping { transform-origin: 0 0; animation: part-ping 3s linear infinite; }
+.part-blink { animation: part-blink 1.6s steps(2, jump-none) infinite alternate; }
+.part-wave { animation: part-wave 1.5s ease-out infinite; }
+.part-charge { animation: part-charge 3.2s ease-out infinite; }
+.part-route { stroke-dasharray: 100; animation: part-route 6s ease-in-out infinite; }
+.part-hop { animation: part-hop 1.5s cubic-bezier(.4, 0, .6, 1) infinite alternate; }
+.part-sway { transform-origin: 0 -118px; animation: part-sway 3s ease-in-out infinite alternate; }
+.part-iris { transform-origin: 0 22px; animation: part-iris 2.4s ease-in-out infinite alternate; }
+.part-focus { transform-origin: 0 22px; animation: part-focus 2.4s ease-in-out infinite alternate; }
+@keyframes part-spin { to { transform: rotate(360deg); } }
+@keyframes part-ping { from { transform: scale(.3); opacity: 1; } to { transform: translateY(-96px) scale(1.5); opacity: 0; } }
+@keyframes part-blink { from { opacity: 1; } to { opacity: .2; } }
+@keyframes part-wave { 0%, 100% { opacity: .15; } 35% { opacity: 1; } }
+@keyframes part-charge { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes part-route { from { stroke-dashoffset: 100; } 70%, to { stroke-dashoffset: 0; } }
+@keyframes part-hop { to { transform: translateY(-12px); } }
+@keyframes part-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes part-iris { from { transform: scale(1); } to { transform: scale(.68); } }
+@keyframes part-focus { from { transform: scale(1.06); } to { transform: scale(.94); } }
 
 @keyframes drift {
   from { transform: translate3d(0, -7px, 0) rotate(-1.6deg); }

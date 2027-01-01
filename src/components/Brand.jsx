@@ -18,3 +18,6 @@ export function Emblem({ className = '', weight }) {
   if (emblem) return <img src={emblem} alt="" draggable={false} className={`w-auto object-contain ${className}`} />
   return <DroneMark className={className} weight={weight} />
 }
+
+/** The team name in a font that matches the letters of the logo. Size it with font-size. */
+export const Lettering = ({ className = '' }) => <span className={`shrink-0 font-logo leading-none font-black whitespace-nowrap ${className}`}>{siteContent.brand.name}</span>

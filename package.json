@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@fontsource/corben": "^6.0.0",
+    "@fontsource/tomorrow": "^6.0.2",
     "@fontsource/young-serif": "^6.0.1",
     "framer-motion": "^15.0.3",
     "heic-to": "^1.6.7",

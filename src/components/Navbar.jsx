@@ -5,7 +5,7 @@ import { siteContent } from '../data/siteContent'
 import { EASE } from '../lib/motion'
 import { toggleTheme, useTheme } from '../lib/theme'
 import { SmartLink, useUI } from '../lib/ui'
-import { Emblem } from './Brand'
+import { Emblem, Lettering } from './Brand'
 import { ArrowRight, Chevron, Close, Moon, Search, Sun } from './Icons'
 import MegaMenu from './MegaMenu'
 import Media from './Media'
@@ -54,9 +54,9 @@ export default function Navbar() {
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && closeAll()}
     >
       <nav aria-label="Main" onPointerLeave={mouse(() => hide())} className="site-header pointer-events-auto flex w-full max-w-[1130px] items-center justify-between rounded-full border border-line bg-panel/85 py-1.5 pr-1.5 pl-4 shadow-[0_10px_34px_-12px_rgb(0_0_0/.22)] backdrop-blur-xl">
-        <SmartLink href="/" onClick={closeAll} className="flex shrink-0 items-center gap-1.5" aria-label={`${brand.fullName}, home`}>
+        <SmartLink href="/" onClick={closeAll} className="flex shrink-0 items-center gap-2" aria-label={`${brand.fullName}, home`}>
           <Emblem className="h-[34px]" weight={9} />
-          <span className="display text-[25px] leading-none!">{brand.name}</span>
+          <Lettering className="text-[25px]" />
         </SmartLink>
 
         <ul className="hidden items-center gap-0.5 nav:flex">
