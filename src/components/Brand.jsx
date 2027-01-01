@@ -21,3 +21,13 @@ export function Emblem({ className = '', weight }) {
 
 /** The team name in a font that matches the letters of the logo. Size it with font-size. */
 export const Lettering = ({ className = '' }) => <span className={`shrink-0 font-logo leading-none font-black whitespace-nowrap ${className}`}>{siteContent.brand.name}</span>
+
+/** The whole logo: badge and full name. The name is drawn in index.html, and any other name is set as text. */
+export function FullLogo({ className = '' }) {
+  return (
+    <span className={`full-logo shrink-0 ${className}`}>
+      <Emblem weight={9} />
+      {siteContent.brand.fullName === 'UIU Aerial Robotics Team' ? <svg fill="currentColor" aria-hidden="true"><use href="#uart-name" /></svg> : <Lettering className="text-[.7em]" />}
+    </span>
+  )
+}
